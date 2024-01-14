@@ -1,6 +1,7 @@
 import apollo from './handlers/apollo.js'
 import playground from './handlers/playground.js'
 import setCors from './utils/setCors.js'
+import {serializeError} from 'serialize-error';
 
 const graphQLOptions = {
   // Set the path for the GraphQL server
@@ -32,6 +33,9 @@ const graphQLOptions = {
   // WORKERS_GRAPHQL_CACHE in your wrangler.toml file for this to
   // work! See the project README for more information.
   kvCache: false,
+
+  // disable to prevent DOS attacks
+  persistedQueries: false
 }
 
 const handleRequest = async (request) => {
