@@ -1,7 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import path_browserify from 'path-browserify';
-import pkg from '@babel/polyfill';
+import crypto_browserify from 'crypto-browserify';
 import stream_browserify from 'stream-browserify';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -30,8 +30,8 @@ export default {
     resolve: {
       fallback: {
         path: path_browserify,
-        "babel-polyfill": pkg,
+        crypto: crypto_browserify,
         stream: stream_browserify,
-      }
+      },
     }
   };
