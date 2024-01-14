@@ -63,6 +63,18 @@ const handleRequest = async (request) => {
   }
 }
 
-addEventListener('fetch', (event) => {
-  event.respondWith(handleRequest(event.request))
-})
+export default {
+  async fetch(request, env, context) {
+    try {
+      return await handleRequest(request, env, context);
+    } catch (e) {
+      const responseError = serializeError(e);
+      return new Response(JSON.stringify(responseError), {
+        status: 500,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+    }
+  }
+}
