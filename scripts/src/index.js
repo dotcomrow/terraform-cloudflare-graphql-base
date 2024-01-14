@@ -38,7 +38,7 @@ const graphQLOptions = {
   persistedQueries: false
 };
 
-const handleRequest = async (request) => {
+const handleRequest = async (request, env, context) => {
   const url = new URL(request.url);
 
   if (url.pathname === graphQLOptions.baseEndpoint) {
