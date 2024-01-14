@@ -21,7 +21,7 @@ resource "cloudflare_workers_kv_namespace" "mapping" {
 resource "cloudflare_worker_script" "graphql_base" {
   account_id = var.cloudflare_account_id
   name       = "graphql_base"
-  content    = file("${path.module}/scripts/dist/index.mjs")
+  content    = file("${path.module}/scripts/dist/index.js")
   compatibility_date = "2023-08-28"
   module = true
 
