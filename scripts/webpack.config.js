@@ -31,6 +31,9 @@ export default {
         path: require.resolve("path-browserify"),
         crypto: require.resolve("crypto-browserify"),
         stream: require.resolve("stream-browserify"),
+        https: require.resolve("https-browserify"),
+        os: require.resolve("os-browserify/browser"),
+        zlib: require.resolve("browserify-zlib")
       }
     }
   };
