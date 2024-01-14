@@ -51,7 +51,8 @@ jobs:
     - name: Commit
       run: |
         cd release
-        mv .gitignore .gitignore.bak
+        rm -rf .gitignore
+        echo "scripts/node_modules" >> .gitignore
         cd scripts
         git config --global user.name "${{ github.actor }}"
         git config --global user.email "${{ github.actor }}@users.noreply.github.com"
