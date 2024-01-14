@@ -17,6 +17,7 @@ const createServer = (graphQLOptions) =>
     resolvers,
     introspection: true,
     dataSources,
+    persistedQueries: graphQLOptions.persistedQueries,
     ...(graphQLOptions.kvCache ? kvCache : {}),
   })
 

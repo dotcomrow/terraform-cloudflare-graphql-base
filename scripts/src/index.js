@@ -35,9 +35,7 @@ const graphQLOptions = {
   kvCache: false,
 
   // disable to prevent DOS attacks
-  persistedQueries: false,
-
-  cache: "bounded",
+  persistedQueries: false
 };
 
 const handleRequest = async (request) => {
