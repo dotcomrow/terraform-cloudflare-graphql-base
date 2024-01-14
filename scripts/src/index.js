@@ -1,6 +1,6 @@
-import { apollo } from './handlers/apollo'
-import { playground } from './handlers/playground'
-import { setCors } from './utils/setCors'
+import { apollo } from './handlers/apollo.js'
+import { playground } from './handlers/playground.js'
+import { setCors } from './utils/setCors.js'
 
 const graphQLOptions = {
   // Set the path for the GraphQL server

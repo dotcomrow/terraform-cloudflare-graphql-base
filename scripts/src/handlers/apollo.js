@@ -1,9 +1,9 @@
 import { ApolloServer } from 'apollo-server-cloudflare'
 import { graphqlCloudflare } from 'apollo-server-cloudflare/dist/cloudflareApollo'
-import KVCache from '../kv-cache'
-import PokemonAPI from '../datasources/pokeapi'
-import resolvers from '../resolvers'
-import typeDefs from '../schema'
+import KVCache from '../kv-cache.js'
+import PokemonAPI from '../datasources/pokeapi.js'
+import resolvers from '../resolvers.js'
+import typeDefs from '../schema.js'
 
 const dataSources = () => ({
   pokemonAPI: new PokemonAPI(),
