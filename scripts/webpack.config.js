@@ -3,7 +3,7 @@ import { fileURLToPath } from 'url';
 import { path_browserify } from 'path-browserify';
 import { crypto } from 'crypto-browserify';
 import { babel_polyfill } from '@babel/polyfill';
-import { buffer } from 'buffer/';
+import { buffer } from 'buffer';
 import { stream_browserify } from 'stream-browserify';
 
 const __filename = fileURLToPath(import.meta.url);
