@@ -33,7 +33,11 @@ export default {
         stream: require.resolve("stream-browserify"),
         https: require.resolve("https-browserify"),
         os: require.resolve("os-browserify/browser"),
-        zlib: require.resolve("browserify-zlib")
+        zlib: require.resolve("browserify-zlib"),
+        util: require.resolve("util/"),
+        url: require.resolve("url/"),
+        http: require.resolve("stream-http"),
+        assert: require.resolve("assert/")
       }
     }
   };
