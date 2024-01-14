@@ -1,5 +1,5 @@
 import { ApolloServer } from 'apollo-server-cloudflare'
-import { graphqlCloudflare } from 'apollo-server-cloudflare/dist/cloudflareApollo'
+import { graphqlCloudflare } from 'apollo-server-cloudflare/dist/cloudflareApollo.js'
 import KVCache from '../kv-cache.js'
 import PokemonAPI from '../datasources/pokeapi.js'
 import resolvers from '../resolvers.js'
