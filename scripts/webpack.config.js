@@ -25,11 +25,12 @@ export default {
       outputModule: true,
     },
     resolve: {
-      ...config.resolve,
       fallback: {
-        ...(config.resolve || {}).fallback,
-        buffer: require.resolve('buffer'),
-        stream: require.resolve('stream-browserify'),
-      },
+        path: require.resolve("path-browserify"),
+        crypto: require.resolve("crypto-browserify"),
+        "babel-polyfill": require.resolve("@babel/polyfill"),
+        buffer: require.resolve("buffer/"),
+        stream: require.resolve("stream-browserify"),
+      }
     }
   };
