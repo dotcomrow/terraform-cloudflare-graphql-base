@@ -1,8 +1,8 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { path_browserify } from 'path-browserify';
+import path_browserify from 'path-browserify';
 import pkg from '@babel/polyfill';
-import { stream_browserify } from 'stream-browserify';
+import stream_browserify from 'stream-browserify';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
