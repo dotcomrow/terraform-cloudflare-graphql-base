@@ -2,7 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { path_browserify } from 'path-browserify';
 import { crypto } from 'crypto-browserify';
-import { babel_polyfill } from '@babel/polyfill';
+import pkg from '@babel/polyfill';
 import { buffer } from 'buffer';
 import { stream_browserify } from 'stream-browserify';
 
@@ -33,7 +33,7 @@ export default {
       fallback: {
         path: path_browserify,
         crypto: crypto,
-        "babel-polyfill": babel_polyfill,
+        "babel-polyfill": pkg,
         buffer: buffer,
         stream: stream_browserify,
       }
