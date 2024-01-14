@@ -1,12 +1,9 @@
-const { ApolloServer } = require('apollo-server-cloudflare')
-const {
-  graphqlCloudflare,
-} = require('apollo-server-cloudflare/dist/cloudflareApollo')
-
-const KVCache = require('../kv-cache')
-const PokemonAPI = require('../datasources/pokeapi')
-const resolvers = require('../resolvers')
-const typeDefs = require('../schema')
+import { ApolloServer } from 'apollo-server-cloudflare'
+import { graphqlCloudflare } from 'apollo-server-cloudflare/dist/cloudflareApollo'
+import KVCache from '../kv-cache'
+import PokemonAPI from '../datasources/pokeapi'
+import resolvers from '../resolvers'
+import typeDefs from '../schema'
 
 const dataSources = () => ({
   pokemonAPI: new PokemonAPI(),
@@ -31,4 +28,4 @@ const handler = async (request, graphQLOptions) => {
   )
 }
 
-module.exports = handler
+export default handler

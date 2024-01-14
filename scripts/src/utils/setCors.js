@@ -20,4 +20,4 @@ const setCorsHeaders = (response, config) => {
   response.headers.set('X-Content-Type-Options', 'nosniff')
 }
 
-module.exports = setCorsHeaders
+export default setCorsHeaders

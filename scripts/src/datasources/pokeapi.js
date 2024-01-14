@@ -1,4 +1,4 @@
-const { RESTDataSource } = require('apollo-datasource-rest')
+import { RESTDataSource } from 'apollo-datasource-rest';
 
 class PokemonAPI extends RESTDataSource {
   constructor() {
@@ -11,4 +11,4 @@ class PokemonAPI extends RESTDataSource {
   }
 }
 
-module.exports = PokemonAPI
+export default PokemonAPI
