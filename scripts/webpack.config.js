@@ -31,5 +31,5 @@ export default {
         buffer: require.resolve('buffer'),
         stream: require.resolve('stream-browserify'),
       },
-    };
+    }
   };
