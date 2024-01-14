@@ -31,7 +31,6 @@ export default {
       fallback: {
         path: path_browserify,
         "babel-polyfill": pkg,
-        buffer: buffer,
         stream: stream_browserify,
       }
     }
