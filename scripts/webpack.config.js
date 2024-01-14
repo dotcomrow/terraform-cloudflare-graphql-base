@@ -1,8 +1,6 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import path_browserify from 'path-browserify';
-import crypto_browserify from 'crypto-browserify';
-import stream_browserify from 'stream-browserify';
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -29,9 +27,9 @@ export default {
     },
     resolve: {
       fallback: {
-        path: path_browserify,
-        crypto: crypto_browserify,
-        stream: stream_browserify,
-      },
+        path: require.resolve("path-browserify"),
+        crypto: require.resolve("crypto-browserify"),
+        stream: require.resolve("stream-browserify"),
+      }
     }
   };
