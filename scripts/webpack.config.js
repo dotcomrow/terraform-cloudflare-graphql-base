@@ -1,6 +1,6 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { path } from 'path-browserify';
+import { path_browserify } from 'path-browserify';
 import { crypto } from 'crypto-browserify';
 import { babel_polyfill } from '@babel/polyfill';
 import { buffer } from 'buffer/';
@@ -31,7 +31,7 @@ export default {
     },
     resolve: {
       fallback: {
-        path: path,
+        path: path_browserify,
         crypto: crypto,
         "babel-polyfill": babel_polyfill,
         buffer: buffer,
