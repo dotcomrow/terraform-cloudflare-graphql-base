@@ -1,6 +1,6 @@
-import { gql } from 'apollo-server-cloudflare';
+const typeDefs = `
+#graphql
 
-const typeDefs = gql`
 type PokemonSprites {
   front_default: String!
   front_shiny: String!
@@ -11,7 +11,6 @@ type PokemonSprites {
   back_female: String!
   back_shiny_female: String!
 }
-
 type Pokemon {
   id: ID!
   name: String!
@@ -19,10 +18,9 @@ type Pokemon {
   weight: Int!
   sprites: PokemonSprites!
 }
-
 type Query {
   pokemon(id: ID!): Pokemon
 }
-`;
+`
 
 export default typeDefs;

@@ -18,7 +18,7 @@ export default {
     output: {
       path: __dirname + "/dist",
       publicPath: "dist",
-      filename: "index.mjs",
+      filename: "index.js",
       library: {
         type: 'module',
       },
