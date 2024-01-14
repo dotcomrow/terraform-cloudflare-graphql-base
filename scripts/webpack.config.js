@@ -1,5 +1,10 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { path } from 'path-browserify';
+import { crypto } from 'crypto-browserify';
+import { babel_polyfill } from '@babel/polyfill';
+import { buffer } from 'buffer/';
+import { stream_browserify } from 'stream-browserify';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,11 +31,11 @@ export default {
     },
     resolve: {
       fallback: {
-        path: require.resolve("path-browserify"),
-        crypto: require.resolve("crypto-browserify"),
-        "babel-polyfill": require.resolve("@babel/polyfill"),
-        buffer: require.resolve("buffer/"),
-        stream: require.resolve("stream-browserify"),
+        path: path,
+        crypto: crypto,
+        "babel-polyfill": babel_polyfill,
+        buffer: buffer,
+        stream: stream_browserify,
       }
     }
   };
