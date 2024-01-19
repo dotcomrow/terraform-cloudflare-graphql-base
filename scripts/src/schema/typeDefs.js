@@ -20,6 +20,7 @@ type Pokemon {
 }
 type Query {
   pokemon(id: ID!): Pokemon
+  ecomm: String
 }
 `
 
