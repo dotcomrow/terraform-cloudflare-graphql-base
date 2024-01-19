@@ -1,5 +1,5 @@
 {
-  "name": "user-preferences",
+  "name": "graphql-base",
   "version": "1.0.0",
   "dependencies": {
     "graphql-yoga":"^5.1.1",
@@ -23,13 +23,19 @@
     "util":"^0.12.5",
     "url":"^0.11.3",
     "stream-http":"^3.2.0",
-    "assert":"^2.1.0"
+    "assert":"^2.1.0",
+    "@google-cloud/bigquery":"^7.3.0",
+    "fs":"^0.0.1-security",
+    "querystring-es3":"^0.2.1",
+    "net-browserify":"^0.2.4",
+    "process":"^0.11.10",
+    "buffer":"^6.0.3"
   },
   "private": true,
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "dev": "npx wrangler dev",
+    "dev": "clear && npx wrangler dev",
     "build": "npm install && webpack  --config webpack.config.js"
   }
 }

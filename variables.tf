@@ -27,3 +27,15 @@ variable "cloudflare_cors_domains" {
   type        = string
   nullable = false
 }
+
+variable "google_credentials" {
+  description = "google credentials"
+  type        = string
+  nullable = false
+}
+
+variable "google_project_id" {
+  description = "google project id"
+  type        = string
+  nullable = false
+}

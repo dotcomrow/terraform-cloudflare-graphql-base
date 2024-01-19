@@ -18,6 +18,15 @@ resource "cloudflare_workers_kv_namespace" "mapping" {
   title      = "graphql_base_mapping"
 }
 
+resource "cloudflare_worker_secret" "google_credentials" {
+  account_id = var.cloudflare_account_id
+  script_name = "graphql_base"
+  name = "GOOGLE_CREDENTIALS"
+  secret_text = var.google_credentials
+
+  depends_on = [ cloudflare_worker_script.graphql_base ]
+}
+
 resource "cloudflare_worker_script" "graphql_base" {
   account_id = var.cloudflare_account_id
   name       = "graphql_base"
@@ -33,6 +42,11 @@ resource "cloudflare_worker_script" "graphql_base" {
     plain_text_binding {
         name          =  "CORS_DOMAINS"
         text        =  var.cloudflare_cors_domains
+    }
+
+    plain_text_binding {
+        name          =  "GOOGLE_PROJECT_ID"
+        text        =  var.google_project_id
     }
 
     # d1_database_binding {
