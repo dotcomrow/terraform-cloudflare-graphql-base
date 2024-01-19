@@ -2,7 +2,7 @@ import { createYoga, createSchema } from "graphql-yoga";
 import { serializeError } from "serialize-error";
 import resolvers from "./resolvers/resolvers.js";
 import typeDefs from "./schema/typeDefs.js";
-import BigQueryGraphQLConnector from "./connector/bigQueryGraphQLConnector.js";
+import BigQueryGraphQLConnector from "./connector/BigQueryGraphQLConnector.js";
 
 var schema = undefined;
 var yoga = undefined;
