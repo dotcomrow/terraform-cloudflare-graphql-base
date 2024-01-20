@@ -5,8 +5,7 @@ class typeDefs {
 
   async loadTypeDefs(env) {
     const object = await env.SCHEMAS_BUCKET.get('graphql_schema.json');
-    let text = await new Response(object.body).json();
-    console.log(text);
+    let text = await new Response(object.body).text();
     return text;
   }
 
