@@ -39,3 +39,27 @@ variable "google_project_id" {
   type        = string
   nullable = false
 }
+
+variable "bucket_name" {
+  description = "Bucket name"
+  type        = string
+  nullable = false
+}
+
+variable "r2_access_key_id" {
+  description = "value of the r2 access key id"
+  type        = string
+  nullable = false
+}
+
+variable "r2_secret_access_key" {
+  description = "value of the r2 secret access key"
+  type        = string
+  nullable = false
+}
+
+variable "r2_account_id" {
+  description = "value of the r2 account id"
+  type        = string
+  nullable = false
+}

@@ -11,8 +11,9 @@ var bigQueryGraphQLConnector = undefined;
 export default {
   async fetch(request, env, ctx) {
     if (!schema) {
+      var defs = new typeDefs(env);
       schema = createSchema({
-        typeDefs: typeDefs,
+        typeDefs: defs.loadTypeDefs(),
         resolvers: resolvers,
         context: env,
       });
