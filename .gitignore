@@ -1,0 +1,4 @@
+scripts/node_modules
+scripts/dist
+scripts/.wrangler
+.gitignore.bak
