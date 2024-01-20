@@ -6,8 +6,8 @@ class typeDefs {
 
   async loadTypeDefs(env) {
     const object = await env.SCHEMAS_BUCKET.get('graphql_schema.json');
-    console.log(serializeError(object));
-    return object.body;
+    console.log(object.body.json());
+    return object.body.json();
   }
 
 }
