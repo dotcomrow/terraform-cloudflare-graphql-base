@@ -1,16 +1,12 @@
-import { BigQuery } from "@google-cloud/bigquery";
-
+import { serializeError } from "serialize-error";
 class typeDefs {
   constructor(env) {
     
   }
 
   async loadTypeDefs(env) {
-    const fileName = 'graphql_schema.json';
-
-    // Downloads the file
-    const object = await env.SCHEMAS_BUCKET.get(fileName);
-    console.log(object.body);
+    const object = await env.SCHEMAS_BUCKET.get('graphql_schema.json');
+    console.log(serializeError(object.body));
     return object.body;
   }
 
