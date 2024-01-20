@@ -2,13 +2,7 @@ import { BigQuery } from "@google-cloud/bigquery";
 
 class typeDefs {
   constructor(env) {
-    const options = {
-
-        credentials: env.GOOGLE_CREDENTIALS,
-        projectId: env.GOOGLE_PROJECT_ID,
-    };
-    this.bigQuery = new BigQuery(options);
-
+    this.env = env;
   }
 
   async loadTypeDefs() {
