@@ -3,6 +3,15 @@ import { serializeError } from "serialize-error";
 import resolvers from "./resolvers/resolvers.js";
 import typeDefs from "./schema/typeDefs.js";
 import BigQueryGraphQLConnector from "./connector/BigQueryGraphQLConnector.js";
+import { GraphQLSchema, 
+  GraphQLObjectType,
+  GraphQLString, 
+  GraphQLInt, 
+  GraphQLBoolean,
+  introspectionFromSchema,
+  buildClientSchema,
+  printSchema } from "graphql";
+import { makeExecutableSchema } from "graphql-tools";
 
 var schema = undefined;
 var yoga = undefined;
@@ -12,8 +21,9 @@ export default {
   async fetch(request, env, ctx) {
     if (!schema) {
       var defs = new typeDefs(env);
-      schema = createSchema({
-        typeDefs: await defs.loadTypeDefs(env),
+      var schemaString = await defs.loadTypeDefs(env);
+      schema = makeExecutableSchema({
+        typeDefs: printSchema(buildClientSchema(JSON.parse(schemaString))),
         resolvers: resolvers,
         context: env,
       });
