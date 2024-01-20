@@ -18,11 +18,6 @@ resource "cloudflare_workers_kv_namespace" "mapping" {
   title      = "graphql_base_mapping"
 }
 
-resource "cloudflare_r2_bucket" "cloudflare-bucket" {
-  account_id = var.cloudflare_account_id
-  name       = var.bucket_name
-}
-
 resource "cloudflare_worker_secret" "google_credentials" {
   account_id = var.cloudflare_account_id
   script_name = "graphql_base"
