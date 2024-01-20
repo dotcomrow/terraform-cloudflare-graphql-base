@@ -13,7 +13,7 @@ export default {
     if (!schema) {
       var defs = new typeDefs(env);
       schema = createSchema({
-        typeDefs: defs.loadTypeDefs(),
+        typeDefs: await defs.loadTypeDefs(env),
         resolvers: resolvers,
         context: env,
       });
