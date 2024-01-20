@@ -18,6 +18,11 @@ resource "cloudflare_workers_kv_namespace" "mapping" {
   title      = "graphql_base_mapping"
 }
 
+resource "cloudflare_r2_bucket" "cloudflare-bucket" {
+  account_id = var.cloudflare_account_id
+  name       = var.bucket_name
+}
+
 resource "cloudflare_worker_secret" "google_credentials" {
   account_id = var.cloudflare_account_id
   script_name = "graphql_base"
@@ -49,10 +54,10 @@ resource "cloudflare_worker_script" "graphql_base" {
         text        =  var.google_project_id
     }
 
-    # d1_database_binding {
-    #     name          =  "batch_args_database"
-    #     database_id   =  cloudflare_d1_database.batch_args_db.id
-    # }
+    r2_bucket_binding {
+      name        = "SCHEMAS_BUCKET"
+      bucket_name = var.bucket_name
+    }
 }
 
 output "api_gateway_namespace_id" {

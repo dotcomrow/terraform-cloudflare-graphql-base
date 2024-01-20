@@ -1,27 +1,29 @@
-const typeDefs = `
-#graphql
+import { BigQuery } from "@google-cloud/bigquery";
 
-type PokemonSprites {
-  front_default: String!
-  front_shiny: String!
-  front_female: String!
-  front_shiny_female: String!
-  back_default: String!
-  back_shiny: String!
-  back_female: String!
-  back_shiny_female: String!
+class typeDefs {
+  constructor(env) {
+    const options = {
+
+        credentials: env.GOOGLE_CREDENTIALS,
+        projectId: env.GOOGLE_PROJECT_ID,
+    };
+    this.bigQuery = new BigQuery(options);
+
+  }
+
+  async loadTypeDefs() {
+    const fileName = 'graphql_schema.json';
+
+    const options = {
+      destination: fileName,
+    };
+
+    // Downloads the file
+    const object = await env.SCHEMAS_BUCKET.get(filename);
+    console.log(object);
+    return object;
+  }
+
 }
-type Pokemon {
-  id: ID!
-  name: String!
-  height: Int!
-  weight: Int!
-  sprites: PokemonSprites!
-}
-type Query {
-  pokemon(id: ID!): Pokemon
-  ecomm: String
-}
-`
 
 export default typeDefs;
