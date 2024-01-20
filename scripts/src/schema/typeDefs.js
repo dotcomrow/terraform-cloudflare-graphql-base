@@ -21,7 +21,7 @@ class typeDefs {
     // Downloads the file
     const object = await env.SCHEMAS_BUCKET.get(filename);
     console.log(object);
-    return object;
+    return object.body;
   }
 
 }
