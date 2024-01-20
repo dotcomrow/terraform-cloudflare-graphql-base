@@ -9,7 +9,7 @@ class typeDefs {
     const fileName = 'graphql_schema.json';
 
     // Downloads the file
-    const object = await env.SCHEMAS_BUCKET.get(filename);
+    const object = await env.SCHEMAS_BUCKET.get(fileName);
     console.log(object.body);
     return object.body;
   }
