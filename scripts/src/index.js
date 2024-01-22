@@ -22,7 +22,9 @@ export default {
     if (!schema) {
       var defs = new typeDefs(env);
       var schemaString = await defs.loadTypeDefs(env);
-      var sdlString = printSchema(buildClientSchema(JSON.parse(schemaString)));
+      var schemaObj = buildClientSchema(JSON.parse(schemaString));
+      
+      var sdlString = printSchema(schemaObj);
       console.log(sdlString);
       schema = makeExecutableSchema({
         typeDefs: sdlString,
