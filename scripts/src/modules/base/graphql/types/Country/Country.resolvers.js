@@ -1,7 +1,6 @@
-const { contries } = require('@evershop/evershop/src/lib/locale/countries');
-const { provinces } = require('@evershop/evershop/src/lib/locale/provinces');
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
-const { select } = require('@evershop/postgres-query-builder');
+const { contries } = require('../../../../../evershop/locale/countries');
+const { provinces } = require('../../../../../evershop/locale/provinces');
+const { pool,select } = require('../../../../../evershop/postgres-query-builder');
 
 module.exports = {
   Query: {

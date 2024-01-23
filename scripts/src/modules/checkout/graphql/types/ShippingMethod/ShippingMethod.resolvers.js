@@ -1,6 +1,6 @@
-const { select } = require('@evershop/postgres-query-builder');
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
-const { camelCase } = require('@evershop/evershop/src/lib/util/camelCase');
+const { select } = require('../../../../../evershop/postgres-query-builder');
+const { camelCase } = require('../../../../../evershop/util/camelCase');
+const { pool } = require('../../../../../evershop/lib/postgres/connection');
 
 module.exports = {
   Query: {

@@ -1,4 +1,4 @@
-const { currencies } = require('@evershop/evershop/src/lib/locale/currencies');
+const { currencies } = require('../../../../../evershop/locale/currencies');
 
 module.exports = {
   Query: {

@@ -1,7 +1,7 @@
-const { select } = require('@evershop/postgres-query-builder');
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
-const { camelCase } = require('@evershop/evershop/src/lib/util/camelCase');
-const { buildUrl } = require('@evershop/evershop/src/lib/router/buildUrl');
+const { select } = require('../../../../../evershop/postgres-query-builder');
+const { pool } = require('../../../../../evershop/lib/postgres/connection');
+const { camelCase } = require('../../../../../evershop/util/camelCase');
+const { buildUrl } = require('../../../../../evershop/router/buildUrl');
 const { TaxClassCollection } = require('../../../services/TaxClassCollection');
 
 module.exports = {

@@ -1,5 +1,5 @@
 const { DateTime } = require('luxon');
-const { getConfig } = require('@evershop/evershop/src/lib/util/getConfig');
+const { getConfig } = require('../../../../../evershop/util/getConfig.js');
 
 module.exports = {
   DateTime: {

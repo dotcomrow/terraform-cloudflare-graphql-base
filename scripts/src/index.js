@@ -20,15 +20,15 @@ var bigQueryGraphQLConnector = undefined;
 export default {
   async fetch(request, env, ctx) {
     if (!schema) {
-      var defs = new typeDefs(env);
+      var defs = new typeDefs(env).loadTypeDefs('graphql_schema.json');
       var schemaString = await defs.loadTypeDefs(env);
       var schemaObj = buildClientSchema(JSON.parse(schemaString));
-      
+
       var sdlString = printSchema(schemaObj);
       console.log(sdlString);
       schema = makeExecutableSchema({
         typeDefs: sdlString,
-        resolvers: resolvers,
+        resolvers: resolvers.resolvers,
         context: env,
       });
     }

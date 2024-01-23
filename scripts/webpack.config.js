@@ -55,5 +55,51 @@ export default {
         async_hooks: false,
         process: false
       }
+    },
+    module: {
+      rules: [
+        { test: /\.m?js/, exclude: /node_modules/, type: "javascript/auto" },
+        {
+          test: /.*\.js$/,
+          type: 'javascript/auto',
+          exclude: /node_modules/,
+          resolve: {
+            fullySpecified: false
+          },
+          use: [
+            {
+              loader: 'babel-loader',
+              options: {
+                presets: [
+                  [
+                    '@babel/preset-env',
+                    {
+                      targets: {
+                        browsers: ['IE 11']
+                      },
+                      debug: false,
+                      modules: false,
+                      useBuiltIns: 'usage',
+                      bugfixes: true,
+                      corejs: 3
+                    }
+                  ]
+                ],
+                plugins: [
+                  [
+                    '@babel/plugin-transform-runtime',
+                    {
+                      corejs: { version: 3, proposals: true },
+                      helpers: true,
+                      regenerator: true,
+                      useESModules: true
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   };
