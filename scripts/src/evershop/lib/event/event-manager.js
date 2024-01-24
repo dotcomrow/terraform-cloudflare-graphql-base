@@ -3,8 +3,8 @@ const { pool } = require('../../lib/postgres/connection');
 const {
   loadBootstrapScript
 } = require('../bootstrap/bootstrap');
-const { getCoreModules } = require('@evershop/evershop/bin/lib/loadModules');
-const { getEnabledExtensions } = require('@evershop/evershop/bin/extension');
+const { getCoreModules } = require('../loadModules');
+const { getEnabledExtensions } = require('../../extension');
 const { callSubscribers } = require('./callSubscibers');
 const { loadSubscribers } = require('./loadSubscribers');
 const { error } = require('../log/debuger');
