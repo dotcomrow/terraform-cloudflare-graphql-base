@@ -1,9 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 const { getConfig } = require('../../util/getConfig');
-const { CONSTANTS } = require('../../helpers');
+const { CONSTANTS } = require('../../lib/helpers');
 const { readCsvFile } = require('../../util/readCsvFile');
-const { error } = require('../../log/debuger');
+const { error } = require('../../lib/log/debuger');
 
 module.exports.loadCsvTranslationFiles =
   async function loadCsvTranslationFiles() {
