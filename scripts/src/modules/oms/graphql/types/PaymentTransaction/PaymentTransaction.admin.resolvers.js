@@ -1,4 +1,4 @@
-const { select } = require('../../../../..evershop/postgres-query-builder');
+const { select } = require('../../../../../evershop/postgres-query-builder');
 const { camelCase } = require('../../../../../evershop/util/camelCase');
 
 module.exports = {
