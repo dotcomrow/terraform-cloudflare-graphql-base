@@ -1,7 +1,7 @@
 /* eslint-disable import/no-extraneous-dependencies */
 const { Pool } = require('pg');
 const fs = require('fs');
-const { getConfig } = require('../util/getConfig');
+const { getConfig } = require('../../util/getConfig');
 
 // Use env for the database connection, maintain the backward compatibility
 const connectionSetting = {

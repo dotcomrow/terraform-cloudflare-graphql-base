@@ -44,7 +44,9 @@
     "core-js": "^3.35.1",
     "isarray": "^2.0.4",
     "winston":"^3.11.0",
-    "kleur":"^4.1.5"
+    "kleur":"^4.1.5",
+    "lodash":"^4.17.21",
+    "react-fast-compare":"^3.2.2"
   },
   "private": true,
   "type": "module",
