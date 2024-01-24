@@ -42,7 +42,9 @@
     "@babel/runtime-corejs3": "^7.23.8",
     "@babel/core": "^7.23.7",
     "core-js": "^3.35.1",
-    "isarray": "^2.0.4"
+    "isarray": "^2.0.4",
+    "winston":"^3.11.0",
+    "kleur":"^4.1.5"
   },
   "private": true,
   "type": "module",

@@ -1,24 +1,24 @@
-const { hookable } = require('@evershop/evershop/src/lib/util/hookable');
+const { hookable } = require('../../../../evershop/util/hookable');
 const {
   getValueSync,
   getValue
-} = require('@evershop/evershop/src/lib/util/registry');
+} = require('../../../../evershop/util/registry');
 const {
   startTransaction,
   commit,
   rollback,
   insert,
   select
-} = require('@evershop/postgres-query-builder');
+} = require('../../../../evershop/postgres-query-builder');
 const {
   getConnection,
   pool
-} = require('@evershop/evershop/src/lib/postgres/connection');
+} = require('../../../../evershop/lib/postgres/connection');
 const {
   hashPassword,
   verifyPassword
-} = require('@evershop/evershop/src/lib/util/passwordHelper');
-const { emit } = require('@evershop/evershop/src/lib/event/emitter');
+} = require('../../../../evershop/util/passwordHelper');
+const { emit } = require('../../../../evershop/lib/event/emitter');
 const { getAjv } = require('../../../base/services/getAjv');
 const customerDataSchema = require('./customerDataSchema.json');
 

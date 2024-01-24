@@ -1,14 +1,14 @@
-const { hookable } = require('@evershop/evershop/src/lib/util/hookable');
+const { hookable } = require('../../../../evershop/lib/util/hookable');
 const {
   startTransaction,
   commit,
   rollback,
   select,
   del
-} = require('@evershop/postgres-query-builder');
+} = require('../../../../evershop/postgres-query-builder');
 const {
   getConnection
-} = require('@evershop/evershop/src/lib/postgres/connection');
+} = require('../../../../evershop/lib/postgres/connection');
 
 async function deleteCustomerData(uuid, connection) {
   await del('customer').where('uuid', '=', uuid).execute(connection);

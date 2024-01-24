@@ -1,18 +1,18 @@
-const { hookable } = require('@evershop/evershop/src/lib/util/hookable');
+const { hookable } = require('../../../../evershop/util/hookable');
 const {
   startTransaction,
   commit,
   rollback,
   update,
   select
-} = require('@evershop/postgres-query-builder');
+} = require('../../../../evershop/postgres-query-builder');
 const {
   getConnection
-} = require('@evershop/evershop/src/lib/postgres/connection');
+} = require('../../../../evershop/lib/postgres/connection');
 const {
   hashPassword,
   verifyPassword
-} = require('@evershop/evershop/src/lib/util/passwordHelper');
+} = require('../../../../evershop/util/passwordHelper');
 
 async function updateCustomerPassword(customerId, hash, connection) {
   await update('customer')

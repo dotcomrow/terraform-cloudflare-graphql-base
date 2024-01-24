@@ -1,5 +1,5 @@
-const { camelCase } = require('@evershop/evershop/src/lib/util/camelCase');
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
+const { camelCase } = require('../../../evershop/util/camelCase');
+const { pool } = require('../../../evershop/lib/postgres/connection');
 
 class CustomerGroupCollection {
   constructor(baseQuery) {
