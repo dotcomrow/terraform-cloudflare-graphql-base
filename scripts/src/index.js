@@ -25,7 +25,7 @@ export default {
       var sdlString = printSchema(schemaObj);
       console.log(sdlString);
       schema = makeExecutableSchema({
-        typeDefs: typeDefs,
+        typeDefs: sdlString,
         resolvers: resolvers.resolvers,
         // resolvers: resolvers,
         context: env,
