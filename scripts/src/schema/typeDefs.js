@@ -1,10 +1,7 @@
 class typeDefs {
-  constructor(env) {
-    this.env=env;
-  }
-
-  async loadTypeDefs(schemaFile) {
-    const object = await this.env.SCHEMAS_BUCKET.get(schemaFile);
+  
+  async loadTypeDefs(env, schemaFile) {
+    const object = await env.SCHEMAS_BUCKET.get(schemaFile);
     let text = await new Response(object.body).text();
     return text;
   }
