@@ -1,6 +1,6 @@
 class typeDefs {
   constructor(env) {
-    
+    this.env=env;
   }
 
   async loadTypeDefs(schemaFile) {
