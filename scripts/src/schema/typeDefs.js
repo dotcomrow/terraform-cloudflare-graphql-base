@@ -1,11 +1,9 @@
-class typeDefs {
+const typeDefs = async (env, schemaFile) => {
   
-  async loadTypeDefs(env, schemaFile) {
     const object = await env.SCHEMAS_BUCKET.get(schemaFile);
     let text = await new Response(object.body).text();
     return text;
-  }
-
+  
 }
 
 export default typeDefs;

@@ -18,7 +18,7 @@ var yoga = undefined;
 export default {
   async fetch(request, env, ctx) {
     if (!schema) {
-      var schemaString = await new typeDefs().loadTypeDefs(env, 'graphql_schema.json');
+      var schemaString = await typeDefs.loadTypeDefs(env, 'graphql_schema.json');
       // var schemaString = await defs.loadTypeDefs(env);
       var schemaObj = buildClientSchema(JSON.parse(schemaString));
 
