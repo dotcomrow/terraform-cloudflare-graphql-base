@@ -19,15 +19,12 @@ export default {
   async fetch(request, env, ctx) {
     if (!schema) {
       var schemaString = await typeDefs(env, 'graphql_schema.json');
-      // var schemaString = await defs.loadTypeDefs(env);
       var schemaObj = buildClientSchema(JSON.parse(schemaString));
-
       var sdlString = printSchema(schemaObj);
-      console.log(sdlString);
+      console.log("sdlString: " + sdlString);
       schema = makeExecutableSchema({
         typeDefs: sdlString,
         resolvers: resolvers.resolvers,
-        // resolvers: resolvers,
         context: env,
       });
     }
