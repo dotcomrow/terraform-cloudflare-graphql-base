@@ -1,13 +1,13 @@
-const path = require('path');
-const { existsSync } = require('fs');
-const { registerAdminRoute } = require('./registerAdminRoute');
-const { registerFrontStoreRoute } = require('./registerFrontStoreRoute');
-const { scanForRoutes } = require('./scanForRoutes');
+import path from 'path';
+import { existsSync } from 'fs';
+import { registerAdminRoute } from './registerAdminRoute';
+import { registerFrontStoreRoute } from './registerFrontStoreRoute';
+import { scanForRoutes } from './scanForRoutes';
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
 
-exports.loadModuleRoutes = function loadModuleRoutes(modulePath) {
+export const loadModuleRoutes = function loadModuleRoutes(modulePath) {
   // Check for routes
   if (existsSync(path.resolve(modulePath, 'pages', 'admin'))) {
     const adminControllerRoutes = scanForRoutes(

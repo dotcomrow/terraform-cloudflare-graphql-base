@@ -1,10 +1,10 @@
-const { select } = require('../../../../../evershop/postgres-query-builder');
-const { pool } = require('../../../../../evershop/lib/postgres/connection');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
-const { buildUrl } = require('../../../../../evershop/router/buildUrl');
-const { TaxClassCollection } = require('../../../services/TaxClassCollection');
+import select from '../../../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../../../evershop/lib/postgres/connection.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
+import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import TaxClassCollection from '../../../services/TaxClassCollection.js';
 
-module.exports = {
+export default {
   Query: {
     taxClasses: async (_, { filters }) => {
       const query = select().from('tax_class');

@@ -1,6 +1,6 @@
-const { select } = require('../../../evershop/postgres-query-builder');
+import select from '../../../evershop/postgres-query-builder/index.js';
 
-module.exports.getCouponsBaseQuery = () => {
+export const getCouponsBaseQuery = () => {
   const query = select().from('coupon');
 
   return query;

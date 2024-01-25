@@ -1,7 +1,8 @@
 /* eslint-disable import/no-extraneous-dependencies */
-const { Pool } = require('pg');
-const fs = require('fs');
-const { getConfig } = require('../../util/getConfig');
+import Pool from 'pg';
+
+import fs from 'fs';
+import getConfig from '../../util/getConfig.js';
 
 // Use env for the database connection, maintain the backward compatibility
 const connectionSetting = {
@@ -67,4 +68,4 @@ async function getConnection() {
 }
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = { pool, getConnection };
+export default exports = { pool, getConnection };

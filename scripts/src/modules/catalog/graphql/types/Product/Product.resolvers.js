@@ -1,12 +1,10 @@
-const { select } = require('../../../../../evershop/postgres-query-builder');
-const { buildUrl } = require('../../../../../evershop/router/buildUrl');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
-const {
-  getProductsBaseQuery
-} = require('../../../services/getProductsBaseQuery');
-const { ProductCollection } = require('../../../services/ProductCollection');
+import select from '../../../../../evershop/postgres-query-builder/index.js';
+import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
+import getProductsBaseQuery from '../../../services/getProductsBaseQuery.js';
+import ProductCollection from '../../../services/ProductCollection.js';
 
-module.exports = {
+export default {
   Product: {
     url: async (product, _, { pool }) => {
       // Get the url rewrite for this product

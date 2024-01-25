@@ -1,7 +1,7 @@
-const { DateTime } = require('luxon');
-const { getConfig } = require('../../../../../evershop/util/getConfig.js');
+import { DateTime } from 'luxon';
+import getConfig from '../../../../../evershop/util/getConfig.js';
 
-module.exports = {
+export default {
   DateTime: {
     value: (dateTime) => dateTime,
     timezone: async () => {

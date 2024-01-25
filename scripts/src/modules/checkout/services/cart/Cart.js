@@ -1,18 +1,15 @@
 /* eslint-disable no-underscore-dangle */
 /* eslint-disable max-classes-per-file */
-const {
-  getValueSync,
-  getValue
-} = require('../../../../evershop/util/registry');
-const { select } = require('../../../../evershop/postgres-query-builder');
-const { pool } = require('../../../../evershop/lib/postgres/connection');
-const { v4: uuidv4 } = require('uuid');
-const { DataObject } = require('./DataObject');
-const {
-  getProductsBaseQuery
-} = require('../../../catalog/services/getProductsBaseQuery');
+import getValue  from '../../../../evershop/util/registry.js';
+import  getValueSync  from '../../../../evershop/util/registry.js';
+
+import select from '../../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../../evershop/lib/postgres/connection.js';
+import { v4 as uuidv4 } from 'uuid';
+import { DataObject } from './DataObject.js';
+import getProductsBaseQuery from '../../../catalog/services/getProductsBaseQuery.js';
+
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
 
 class Item extends DataObject {
   #cart;
@@ -169,7 +166,7 @@ class Cart extends DataObject {
   }
 }
 
-module.exports = {
+export default {
   Cart,
   createNewCart: async (initialData) => {
     const cart = new Cart(initialData);

@@ -1,20 +1,9 @@
-const { hookable } = require('../../../../evershop/util/hookable');
-const {
-  getValueSync,
-  getValue
-} = require('../../../../evershop/util/registry');
-const {
-  startTransaction,
-  commit,
-  rollback,
-  update,
-  select
-} = require('../../../../evershop/postgres-query-builder');
-const {
-  getConnection
-} = require('../../../../evershop/lib/postgres/connection');
-const { getAjv } = require('../../../base/services/getAjv');
-const customerDataSchema = require('./customerDataSchema.json');
+import { hookable } from '../../../../evershop/util/hookable.js';
+import { getValueSync, getValue } from '../../../../evershop/util/registry.js';
+import { startTransaction, commit, rollback, update, select } from '../../../../evershop/postgres-query-builder/index.js';
+import { getConnection } from '../../../../evershop/lib/postgres/connection.js';
+import { getAjv } from '../../../base/services/getAjv.js';
+import customerDataSchema from './customerDataSchema.json';
 
 function validateCustomerDataBeforeInsert(data) {
   const ajv = getAjv();
@@ -86,7 +75,7 @@ async function updateCustomer(uuid, data, context) {
   }
 }
 
-module.exports = async (uuid, data, context) => {
+export default async (uuid, data, context) => {
   // Make sure the context is either not provided or is an object
   if (context && typeof context !== 'object') {
     throw new Error('Context must be an object');

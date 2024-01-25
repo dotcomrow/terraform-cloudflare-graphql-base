@@ -1,6 +1,6 @@
-const { getConfig } = require('../../../../../evershop/util/getConfig');
+import getConfig from '../../../../../evershop/util/getConfig.js';
 
-module.exports = {
+export default {
   Setting: {
     customerAddressSchema: () => getConfig('customer.addressSchema', undefined)
   }

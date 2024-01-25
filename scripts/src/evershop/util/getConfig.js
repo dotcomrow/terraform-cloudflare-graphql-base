@@ -1,4 +1,4 @@
-const config = require('config');
+import config from './config.json';
 
 /**
  * Get the configuration value base on path
@@ -13,5 +13,4 @@ function getConfig(path, defaultValue) {
 }
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
-exports.getConfig = getConfig;
+export default exports = getConfig;

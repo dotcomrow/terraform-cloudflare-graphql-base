@@ -1,9 +1,9 @@
-const { select } = require('../../../evershop/postgres-query-builder');
-const { pool } = require('../../../evershop/lib/postgres/connection');
+import select from '../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../evershop/lib/postgres/connection.js';
 
 let setting;
 
-module.exports.getSetting = async (name, defaultValue) => {
+export const getSetting = async (name, defaultValue) => {
   if (!setting) {
     setting = await select().from('setting').execute(pool);
   }
@@ -15,6 +15,6 @@ module.exports.getSetting = async (name, defaultValue) => {
   }
 };
 
-module.exports.refreshSetting = async () => {
+export const refreshSetting = async () => {
   setting = await select().from('setting').execute(pool);
 };

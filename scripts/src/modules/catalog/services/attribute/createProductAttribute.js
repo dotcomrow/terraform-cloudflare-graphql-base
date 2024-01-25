@@ -1,21 +1,9 @@
-const { hookable } = require('@evershop/evershop/src/lib/util/hookable');
-const {
-  getValueSync,
-  getValue
-} = require('@evershop/evershop/src/lib/util/registry');
-const {
-  startTransaction,
-  commit,
-  rollback,
-  insert,
-  select,
-  insertOnUpdate
-} = require('@evershop/postgres-query-builder');
-const {
-  getConnection
-} = require('@evershop/evershop/src/lib/postgres/connection');
-const { getAjv } = require('../../../base/services/getAjv');
-const attributeDataSchema = require('./attributeDataSchema.json');
+import { hookable } from '@evershop/evershop/src/lib/util/hookable';
+import { getValueSync, getValue } from '@evershop/evershop/src/lib/util/registry';
+import { startTransaction, commit, rollback, insert, select, insertOnUpdate } from '@evershop/postgres-query-builder';
+import { getConnection } from '@evershop/evershop/src/lib/postgres/connection';
+import { getAjv } from '../../../base/services/getAjv';
+import attributeDataSchema from './attributeDataSchema.json';
 
 function validateAttributeDataBeforeInsert(data) {
   const ajv = getAjv();
@@ -140,7 +128,7 @@ async function createAttribute(data, context) {
   }
 }
 
-module.exports = async (data, context) => {
+export default async (data, context) => {
   // Make sure the context is either not provided or is an object
   if (context && typeof context !== 'object') {
     throw new Error('Context must be an object');

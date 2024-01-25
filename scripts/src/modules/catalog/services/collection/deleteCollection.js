@@ -1,14 +1,6 @@
-const { hookable } = require('@evershop/evershop/src/lib/util/hookable');
-const {
-  startTransaction,
-  commit,
-  rollback,
-  select,
-  del
-} = require('@evershop/postgres-query-builder');
-const {
-  getConnection
-} = require('@evershop/evershop/src/lib/postgres/connection');
+import { hookable } from '@evershop/evershop/src/lib/util/hookable';
+import { startTransaction, commit, rollback, select, del } from '@evershop/postgres-query-builder';
+import { getConnection } from '@evershop/evershop/src/lib/postgres/connection';
 
 async function deleteCollectionData(uuid, connection) {
   await del('collection').where('uuid', '=', uuid).execute(connection);
@@ -41,7 +33,7 @@ async function deleteCollection(uuid, context) {
   }
 }
 
-module.exports = async (uuid, context) => {
+export default async (uuid, context) => {
   // Make sure the context is either not provided or is an object
   if (context && typeof context !== 'object') {
     throw new Error('Context must be an object');

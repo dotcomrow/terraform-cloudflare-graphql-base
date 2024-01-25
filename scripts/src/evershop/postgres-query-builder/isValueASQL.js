@@ -1,4 +1,4 @@
-module.exports.isValueASQL = function isValueASQL(value) {
+export const isValueASQL = function isValueASQL(value) {
   // Check if value is an object and has property "isSQL" and it's true
   if (typeof value === 'object' && value.isSQL === true) {
     return true;

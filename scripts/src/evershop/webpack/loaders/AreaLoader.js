@@ -1,12 +1,12 @@
-const fs = require('fs');
-const { inspect } = require('util');
-const JSON5 = require('json5');
-const { CONSTANTS } = require('../../helpers');
-const { error } = require('../../log/debuger');
+import fs from 'fs';
+import { inspect } from 'util';
+import JSON5 from 'json5';
+import { CONSTANTS } from '../../helpers';
+import { error } from '../../log/debuger';
 
 /* eslint-disable no-multi-assign */
 /* eslint-disable global-require */
-module.exports = exports = function AreaLoader(c) {
+export default exports = function AreaLoader(c) {
   this.cacheable(false);
   const components = this.getOptions().getComponents();
   const { routeId } = this.getOptions();

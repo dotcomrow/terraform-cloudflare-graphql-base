@@ -1,7 +1,7 @@
-const { select } = require('../../../../../evershop/postgres-query-builder');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
+import select from '../../../../../evershop/postgres-query-builder/index.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
 
-module.exports = {
+export default {
   Order: {
     paymentTransactions: async ({ orderId }, _, { pool }) => {
       const items = await select()

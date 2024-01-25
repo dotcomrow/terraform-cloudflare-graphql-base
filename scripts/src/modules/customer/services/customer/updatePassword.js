@@ -1,18 +1,7 @@
-const { hookable } = require('../../../../evershop/util/hookable');
-const {
-  startTransaction,
-  commit,
-  rollback,
-  update,
-  select
-} = require('../../../../evershop/postgres-query-builder');
-const {
-  getConnection
-} = require('../../../../evershop/lib/postgres/connection');
-const {
-  hashPassword,
-  verifyPassword
-} = require('../../../../evershop/util/passwordHelper');
+import { hookable } from '../../../../evershop/util/hookable.js';
+import { startTransaction, commit, rollback, update, select } from '../../../../evershop/postgres-query-builder/index.js';
+import { getConnection } from '../../../../evershop/lib/postgres/connection.js';
+import { hashPassword, verifyPassword } from '../../../../evershop/util/passwordHelper.js';
 
 async function updateCustomerPassword(customerId, hash, connection) {
   await update('customer')
@@ -58,7 +47,7 @@ async function updatePassword(customerId, newPassword, context) {
   }
 }
 
-module.exports = async (customerId, password, context) => {
+export default async (customerId, password, context) => {
   // Make sure the context is either not provided or is an object
   if (context && typeof context !== 'object') {
     throw new Error('Context must be an object');

@@ -1,6 +1,6 @@
-const { getConfig } = require('../../../evershop/util/getConfig');
+import getConfig from '../../../evershop/util/getConfig.js';
 
-module.exports.calculateTaxAmount = function calculateTaxAmount(
+export const calculateTaxAmount = function calculateTaxAmount(
   taxPercentage,
   price,
   quantity

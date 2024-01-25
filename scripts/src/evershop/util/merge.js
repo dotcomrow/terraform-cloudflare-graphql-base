@@ -26,4 +26,4 @@ function merge(objectOne, objectTwo) {
 }
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = { merge };
+export default exports = { merge };

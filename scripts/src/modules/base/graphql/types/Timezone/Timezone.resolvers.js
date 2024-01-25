@@ -1,6 +1,6 @@
-const { timezones } = require('../../../../../evershop/locale/timezones');
+import { timezones } from '../../../../../evershop/locale/timezones.js';
 
-module.exports = {
+export default {
   Query: {
     timezones: () => timezones
   }

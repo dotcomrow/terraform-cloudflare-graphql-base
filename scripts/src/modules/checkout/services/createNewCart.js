@@ -1,6 +1,6 @@
-const { createNewCart: create } = require('./cart/Cart');
+import { createNewCart as create } from './cart/Cart.js';
 
-module.exports = exports;
+export default exports;
 
 /**
  * This function return a Cart object by the session ID and the customer object
@@ -9,7 +9,7 @@ module.exports = exports;
  * @param {Object} customer : The customer object
  * @returns {Promise<Cart>}
  */
-exports.createNewCart = async (sid, customer = {}) => {
+export const createNewCart = async (sid, customer = {}) => {
   // Extract the customer info
   const {
     customerId: customer_id,

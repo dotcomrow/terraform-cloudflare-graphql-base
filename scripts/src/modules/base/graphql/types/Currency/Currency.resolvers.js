@@ -1,6 +1,6 @@
-const { currencies } = require('../../../../../evershop/locale/currencies');
+import { currencies } from '../../../../../evershop/locale/currencies.js';
 
-module.exports = {
+export default {
   Query: {
     currencies: () => currencies
   }

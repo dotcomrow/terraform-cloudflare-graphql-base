@@ -1,11 +1,9 @@
-const { pool } = require('../../../../../evershop/lib/postgres/connection');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
-const {
-  getProductsBaseQuery
-} = require('../../../../catalog/services/getProductsBaseQuery');
-const { sql } = require('../../../../../evershop/postgres-query-builder');
+import pool from '../../../../../evershop/lib/postgres/connection.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
+import getProductsBaseQuery from '../../../../catalog/services/getProductsBaseQuery.js';
+import sql from '../../../../../evershop/postgres-query-builder/index.js';
 
-module.exports = {
+export default {
   Query: {
     bestSellers: async () => {
       const query = getProductsBaseQuery();

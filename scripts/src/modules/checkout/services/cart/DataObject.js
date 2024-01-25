@@ -1,8 +1,9 @@
 /* eslint-disable no-underscore-dangle */
-const isEqualWith = require('lodash/isEqualWith');
-const { error } = require('../../../../evershop/lib/log/debuger');
+import isEqualWith from 'lodash/isEqualWith.js';
 
-module.exports.DataObject = class DataObject {
+import error from '../../../../evershop/lib/log/debuger.js';
+
+export const DataObject = class DataObject {
   #fields;
 
   #data = {};

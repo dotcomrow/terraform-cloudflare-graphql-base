@@ -1,14 +1,6 @@
-const { hookable } = require('@evershop/evershop/src/lib/util/hookable');
-const {
-  startTransaction,
-  commit,
-  rollback,
-  select,
-  del
-} = require('@evershop/postgres-query-builder');
-const {
-  getConnection
-} = require('@evershop/evershop/src/lib/postgres/connection');
+import { hookable } from '@evershop/evershop/src/lib/util/hookable';
+import { startTransaction, commit, rollback, select, del } from '@evershop/postgres-query-builder';
+import { getConnection } from '@evershop/evershop/src/lib/postgres/connection';
 
 async function deleteProductData(uuid, connection) {
   await del('product').where('uuid', '=', uuid).execute(connection);
@@ -48,7 +40,7 @@ async function deleteProduct(uuid, context) {
   }
 }
 
-module.exports = async (uuid, context) => {
+export default async (uuid, context) => {
   const connection = await getConnection();
   await startTransaction(connection);
   try {

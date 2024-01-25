@@ -1,7 +1,7 @@
-const { addRoute } = require('./Router');
+import { addRoute } from './Router';
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
 
 /**
  * Register a frontStore route
@@ -11,7 +11,7 @@ module.exports = exports = {};
  * @param   {string}  path    The path of route
  *
  */
-exports.registerFrontStoreRoute = (
+export const registerFrontStoreRoute = (
   id,
   method,
   path,

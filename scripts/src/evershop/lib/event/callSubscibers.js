@@ -1,6 +1,6 @@
-const logger = require('../log/logger');
+import logger from '../log/logger';
 
-module.exports.callSubscribers = async function callSubscribers(
+export const callSubscribers = async function callSubscribers(
   subscribers,
   eventData
 ) {

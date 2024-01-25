@@ -1,8 +1,9 @@
 /* eslint-disable no-param-reassign */
-const { pool } = require('../../../evershop/lib/postgres/connection');
-const { select } = require('../../../evershop/postgres-query-builder');
+import pool from '../../../evershop/lib/postgres/connection.js';
 
-module.exports.getTaxRates = async function getTaxRates(
+import select from '../../../evershop/postgres-query-builder/index.js';
+
+export const getTaxRates = async function getTaxRates(
   taxClassId,
   country,
   province,

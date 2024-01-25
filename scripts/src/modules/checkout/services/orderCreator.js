@@ -1,15 +1,7 @@
-const {
-  commit,
-  getConnection,
-  insert,
-  rollback,
-  select,
-  startTransaction,
-  update
-} = require('@evershop/postgres-query-builder');
-const { v4: uuidv4 } = require('uuid');
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
-const { getConfig } = require('@evershop/evershop/src/lib/util/getConfig');
+import { commit, getConnection, insert, rollback, select, startTransaction, update } from '@evershop/postgres-query-builder';
+import { v4 as uuidv4 } from 'uuid';
+import pool from '@evershop/evershop/src/lib/postgres/connection';
+import getConfig from '@evershop/evershop/src/lib/util/getConfig';
 
 /* Default validation rules */
 let validationServices = [
@@ -87,9 +79,10 @@ let validationServices = [
 const validationErrors = [];
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
+
 // eslint-disable-next-line no-unused-vars
-exports.createOrder = async function createOrder(cart) {
+export const createOrder = async function createOrder(cart) {
   // Start creating order
   const connection = await getConnection(pool);
   const shipmentStatusList = getConfig('oms.order.shipmentStatus', {});
@@ -202,7 +195,7 @@ exports.createOrder = async function createOrder(cart) {
   }
 };
 
-exports.addCreateOrderValidationRule = function addCreateOrderValidationRule(
+export const addCreateOrderValidationRule = function addCreateOrderValidationRule(
   id,
   func
 ) {
@@ -213,7 +206,6 @@ exports.addCreateOrderValidationRule = function addCreateOrderValidationRule(
   validationServices.push({ id, func });
 };
 
-exports.removeCreateOrderValidationRule =
-  function removeCreateOrderValidationRule(id) {
-    validationServices = validationServices.filter((r) => r.id !== id);
-  };
+export const removeCreateOrderValidationRule = function removeCreateOrderValidationRule(id) {
+  validationServices = validationServices.filter((r) => r.id !== id);
+};

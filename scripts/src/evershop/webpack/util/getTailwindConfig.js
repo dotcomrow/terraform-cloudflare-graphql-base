@@ -1,9 +1,9 @@
-const fs = require('fs');
-const { join } = require('path');
-const { getConfig } = require('../../util/getConfig');
-const { CONSTANTS } = require('../../helpers');
+import fs from 'fs';
+import { join } from 'path';
+import getConfig from '../../util/getConfig';
+import { CONSTANTS } from '../../helpers';
 
-module.exports.getTailwindConfig = function getTailwindConfig(route) {
+export const getTailwindConfig = function getTailwindConfig(route) {
   const defaultTailwindConfig = route.isAdmin
     ? require('@evershop/evershop/src/modules/cms/services/tailwind.admin.config.js')
     : require('@evershop/evershop/src/modules/cms/services/tailwind.frontStore.config.js');

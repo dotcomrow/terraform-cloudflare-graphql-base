@@ -1,4 +1,4 @@
-module.exports.buildFilterFromUrl = (query) => {
+export const buildFilterFromUrl = (query) => {
   if (!query) {
     return [];
   } else {

@@ -1,26 +1,11 @@
-const { hookable } = require('../../../../evershop/util/hookable');
-const {
-  getValueSync,
-  getValue
-} = require('../../../../evershop/util/registry');
-const {
-  startTransaction,
-  commit,
-  rollback,
-  insert,
-  select
-} = require('../../../../evershop/postgres-query-builder');
-const {
-  getConnection,
-  pool
-} = require('../../../../evershop/lib/postgres/connection');
-const {
-  hashPassword,
-  verifyPassword
-} = require('../../../../evershop/util/passwordHelper');
-const { emit } = require('../../../../evershop/lib/event/emitter');
-const { getAjv } = require('../../../base/services/getAjv');
-const customerDataSchema = require('./customerDataSchema.json');
+import { hookable } from '../../../../evershop/util/hookable.js';
+import { getValueSync, getValue } from '../../../../evershop/util/registry.js';
+import { startTransaction, commit, rollback, insert, select } from '../../../../evershop/postgres-query-builder/index.js';
+import { getConnection, pool } from '../../../../evershop/lib/postgres/connection.js';
+import { hashPassword, verifyPassword } from '../../../../evershop/util/passwordHelper.js';
+import { emit } from '../../../../evershop/lib/event/emitter.js';
+import { getAjv } from '../../../base/services/getAjv.js';
+import customerDataSchema from './customerDataSchema.json';
 
 function validateCustomerDataBeforeInsert(data) {
   const ajv = getAjv();
@@ -102,7 +87,7 @@ async function createCustomer(data, context) {
   }
 }
 
-module.exports = async (data, context) => {
+export default async (data, context) => {
   // Make sure the context is either not provided or is an object
   if (context && typeof context !== 'object') {
     throw new Error('Context must be an object');

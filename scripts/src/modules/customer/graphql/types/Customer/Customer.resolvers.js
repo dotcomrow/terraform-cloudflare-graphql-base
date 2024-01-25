@@ -1,6 +1,6 @@
-const { camelCase } = require('../../../../../evershop/util/camelCase');
+import camelCase from '../../../../../evershop/util/camelCase.js';
 
-module.exports = {
+export default {
   Query: {
     currentCustomer: async (root, args, { customer }) =>
       customer ? camelCase(customer) : null

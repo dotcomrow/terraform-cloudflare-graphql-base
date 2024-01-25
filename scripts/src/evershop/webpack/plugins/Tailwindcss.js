@@ -1,18 +1,19 @@
 /* eslint-disable global-require */
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable prefer-destructuring */
-const postcss = require('postcss');
-const tailwindcss = require('tailwindcss');
-const autoprefixer = require('autoprefixer');
-const CleanCSS = require('clean-css');
-const { Compilation, sources } = require('webpack');
-const { getTailwindConfig } = require('../util/getTailwindConfig');
-const { error } = require('../../log/debuger');
+import postcss from 'postcss';
+
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
+import CleanCSS from 'clean-css';
+import { Compilation, sources } from 'webpack';
+import { getTailwindConfig } from '../util/getTailwindConfig';
+import { error } from '../../log/debuger';
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
 
-exports.Tailwindcss = class Tailwindcss {
+export const Tailwindcss = class Tailwindcss {
   constructor(chunks, route) {
     this.chunks = chunks;
     this.route = route;

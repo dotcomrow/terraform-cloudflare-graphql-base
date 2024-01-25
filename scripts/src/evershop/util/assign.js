@@ -36,4 +36,4 @@ function assign(object, data) {
 }
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = { assign };
+export default exports = { assign };

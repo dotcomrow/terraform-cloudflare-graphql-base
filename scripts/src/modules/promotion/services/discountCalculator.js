@@ -1,8 +1,8 @@
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
-const { getValueSync } = require('@evershop/evershop/src/lib/util/registry');
-const { select } = require('@evershop/postgres-query-builder');
+import pool from '@evershop/evershop/src/lib/postgres/connection';
+import { getValueSync } from '@evershop/evershop/src/lib/util/registry';
+import select from '@evershop/postgres-query-builder';
 
-exports.calculateDiscount = async function calculateDiscount(
+export const calculateDiscount = async function calculateDiscount(
   cart,
   couponCode = null
 ) {

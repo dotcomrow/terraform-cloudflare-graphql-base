@@ -1,6 +1,6 @@
-const { buildUrl } = require('../../../../../evershop/router/buildUrl.js');
+import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 
-module.exports = {
+export default {
   Query: {
     url: (root, { routeId, params = [] }) => {
       const queries = [];

@@ -1,4 +1,4 @@
-module.exports.graphqlErrorMessageFormat = function graphqlErrorMessageFormat(
+export const graphqlErrorMessageFormat = function graphqlErrorMessageFormat(
   inputString,
   lineNumber,
   columnNumber

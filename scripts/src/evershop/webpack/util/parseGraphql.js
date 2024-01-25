@@ -1,10 +1,10 @@
-const fs = require('fs');
-const uniqid = require('uniqid');
-const JSON5 = require('json5');
-const { CONSTANTS } = require('../../helpers');
-const { parseGraphqlByFile } = require('./parseGraphqlByFile');
+import fs from 'fs';
+import uniqid from 'uniqid';
+import JSON5 from 'json5';
+import { CONSTANTS } from '../../helpers';
+import { parseGraphqlByFile } from './parseGraphqlByFile';
 
-module.exports.parseGraphql = function parseGraphql(modules) {
+export const parseGraphql = function parseGraphql(modules) {
   let inUsedFragments = [];
   const propsMap = {};
   let queryStr = '';

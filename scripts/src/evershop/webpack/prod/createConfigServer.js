@@ -1,11 +1,11 @@
-const path = require('path');
-const WebpackBar = require('webpackbar');
-const { CONSTANTS } = require('../../helpers');
-const { createBaseConfig } = require('../createBaseConfig');
-const { getRouteBuildSubPath } = require('../getRouteBuildSubPath');
-const { isBuildRequired } = require('../isBuildRequired');
+import path from 'path';
+import WebpackBar from 'webpackbar';
+import { CONSTANTS } from '../../helpers';
+import { createBaseConfig } from '../createBaseConfig';
+import { getRouteBuildSubPath } from '../getRouteBuildSubPath';
+import { isBuildRequired } from '../isBuildRequired';
 
-module.exports.createConfigServer = function createConfigServer(routes) {
+export const createConfigServer = function createConfigServer(routes) {
   const entry = {};
   routes.forEach((route) => {
     if (!isBuildRequired(route)) {

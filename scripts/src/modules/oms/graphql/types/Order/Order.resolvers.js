@@ -1,9 +1,9 @@
-const { select } = require('../../../../../evershop/postgres-query-builder');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
-const { getConfig } = require('../../../../../evershop/util/getConfig');
-const { buildUrl } = require('../../../../../evershop/router/buildUrl');
+import select from '../../../../../evershop/postgres-query-builder/index.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
+import getConfig from '../../../../../evershop/util/getConfig.js';
+import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 
-module.exports = {
+export default {
   Query: {
     order: async (_, { uuid }, { pool }) => {
       const query = select().from('order');

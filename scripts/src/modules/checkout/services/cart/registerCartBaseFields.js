@@ -1,19 +1,17 @@
-const { getConfig } = require('@evershop/evershop/src/lib/util/getConfig');
-const { v4: uuidv4 } = require('uuid');
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
-const { select } = require('@evershop/postgres-query-builder');
-const { default: axios } = require('axios');
-const normalizePort = require('@evershop/evershop/bin/lib/normalizePort');
-const { buildUrl } = require('@evershop/evershop/src/lib/router/buildUrl');
-const { getTaxPercent } = require('../../../tax/services/getTaxPercent');
-const {
-  calculateTaxAmount
-} = require('../../../tax/services/calculateTaxAmount');
-const { toPrice } = require('../toPrice');
-const { getSetting } = require('../../../setting/services/setting');
-const { getTaxRates } = require('../../../tax/services/getTaxRates');
+import getConfig from '@evershop/evershop/src/lib/util/getConfig';
+import { v4 as uuidv4 } from 'uuid';
+import pool from '@evershop/evershop/src/lib/postgres/connection';
+import select from '@evershop/postgres-query-builder';
+import { default as axios } from 'axios';
+import normalizePort from '@evershop/evershop/bin/lib/normalizePort';
+import { buildUrl } from '@evershop/evershop/src/lib/router/buildUrl';
+import { getTaxPercent } from '../../../tax/services/getTaxPercent';
+import { calculateTaxAmount } from '../../../tax/services/calculateTaxAmount';
+import { toPrice } from '../toPrice';
+import { getSetting } from '../../../setting/services/setting';
+import { getTaxRates } from '../../../tax/services/getTaxRates';
 
-module.exports.registerCartBaseFields = function registerCartBaseFields() {
+export const registerCartBaseFields = function registerCartBaseFields() {
   return [
     {
       key: 'cart_id',

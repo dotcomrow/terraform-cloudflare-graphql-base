@@ -1,8 +1,8 @@
-const { select } = require('@evershop/postgres-query-builder');
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
-const { getCart } = require('./cart/Cart');
+import select from '@evershop/postgres-query-builder';
+import pool from '@evershop/evershop/src/lib/postgres/connection';
+import { getCart } from './cart/Cart';
 
-module.exports = exports;
+export default exports;
 
 /**
  * This function returns a Cart object by ID.
@@ -10,7 +10,7 @@ module.exports = exports;
  * @param {*} id
  * @returns {Promise<Cart || null> }
  */
-exports.getCartById = async (id) => {
+export const getCartById = async (id) => {
   const query = select().from('cart');
   query.where('cart_id', '=', id);
   const data = await query.load(pool);

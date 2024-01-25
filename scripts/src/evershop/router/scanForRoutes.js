@@ -1,9 +1,10 @@
 /* eslint-disable global-require */
-const { readdirSync, existsSync } = require('fs');
-const { join } = require('path');
+import { readdirSync, existsSync } from 'fs';
+
+import { join } from 'path';
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
 
 function startWith(str, prefix) {
   return str.slice(0, prefix.length) === prefix;
@@ -39,7 +40,7 @@ function validateRoute(methods, path, routePath) {
  * Scan for routes base on module path.
  */
 
-exports.scanForRoutes = (path, isAdmin, isApi) => {
+export const scanForRoutes = (path, isAdmin, isApi) => {
   const scanedRoutes = readdirSync(path, { withFileTypes: true })
     .filter((dirent) => dirent.isDirectory())
     .map((dirent) => dirent.name);

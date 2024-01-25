@@ -1,8 +1,9 @@
-const { contries } = require('../../../../../evershop/locale/countries');
-const { provinces } = require('../../../../../evershop/locale/provinces');
-const { pool,select } = require('../../../../../evershop/postgres-query-builder');
+import { contries } from '../../../../../evershop/locale/countries.js';
+import { provinces } from '../../../../../evershop/locale/provinces.js';
+import pool from '../../../../../evershop/postgres-query-builder/index.js';
+import select from '../../../../../evershop/postgres-query-builder/index.js';
 
-module.exports = {
+export default {
   Query: {
     countries: (_, argument) => {
       const list = argument?.countries || [];

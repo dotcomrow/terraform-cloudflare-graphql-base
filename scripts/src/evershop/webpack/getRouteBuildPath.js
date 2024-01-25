@@ -1,8 +1,8 @@
-const path = require('path');
-const { CONSTANTS } = require('../helpers');
-const { getRouteBuildSubPath } = require('./getRouteBuildSubPath');
+import path from 'path';
+import { CONSTANTS } from '../helpers';
+import { getRouteBuildSubPath } from './getRouteBuildSubPath';
 
-module.exports.getRouteBuildPath = function getRouteBuildPath(route) {
+export const getRouteBuildPath = function getRouteBuildPath(route) {
   const subPath = getRouteBuildSubPath(route);
   return path.resolve(CONSTANTS.BUILDPATH, subPath);
 };

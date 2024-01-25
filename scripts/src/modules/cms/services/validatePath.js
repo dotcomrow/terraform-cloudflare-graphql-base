@@ -1,6 +1,6 @@
-const path = require('path');
+import path from 'path';
 
-module.exports.validatePath = function validatePath(root, requestedPath) {
+export const validatePath = function validatePath(root, requestedPath) {
   if (requestedPath === '') {
     return true;
   }

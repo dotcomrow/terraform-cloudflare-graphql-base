@@ -1,10 +1,8 @@
-const {
-  translate
-} = require('../../../../../evershop/locale/translate/translate');
-const { get } = require('../../../../../evershop/util/get');
-const { select } = require('../../../../../evershop/postgres-query-builder');
+import { translate } from '../../../../../evershop/locale/translate/translate.js';
+import get from '../../../../../evershop/util/get.js';
+import select from '../../../../../evershop/postgres-query-builder/index.js';
 
-module.exports = {
+export default {
   Query: {
     pageInfo: (root, args, context) => ({
       url: get(context, 'currentUrl'),

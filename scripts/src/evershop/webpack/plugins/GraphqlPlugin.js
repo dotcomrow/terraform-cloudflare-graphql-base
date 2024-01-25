@@ -1,10 +1,10 @@
-const { getComponentsByRoute } = require('../../componee/getComponentsByRoute');
-const { parseGraphql } = require('../util/parseGraphql');
+import { getComponentsByRoute } from '../../componee/getComponentsByRoute';
+import { parseGraphql } from '../util/parseGraphql';
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
 
-exports.GraphqlPlugin = class GraphqlPlugin {
+export const GraphqlPlugin = class GraphqlPlugin {
   constructor(route, outputFile = undefined) {
     this.route = route;
     this.outputFile = outputFile || 'query.graphql';

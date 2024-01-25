@@ -1,11 +1,12 @@
-const normalizePort = require('./normalizePort');
-const { buildUrl } = require('./buildUrl');
-const { getConfig } = require('../util/getConfig');
+import normalizePort from './normalizePort';
+import { buildUrl } from './buildUrl';
+import getConfig from '../util/getConfig';
 
 const port = normalizePort();
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
+
 /**
  * This function take a route ID, list of params and return the absolute url
  *
@@ -14,7 +15,7 @@ module.exports = exports = {};
  *
  * @return  {string} The Url
  */
-exports.buildAbsoluteUrl = (routeId, params = {}) => {
+export const buildAbsoluteUrl = (routeId, params = {}) => {
   const url = buildUrl(routeId, params).replace(/^\/|\/$/g, '');
   const homeUrl = getConfig('shop.homeUrl', `http://localhost:${port}`).replace(
     /^\/|\/$/g,

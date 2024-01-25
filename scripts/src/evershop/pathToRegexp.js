@@ -199,7 +199,7 @@ function pathToRegexp(e, t, r) {
       : stringToRegexp(e, t, r)
   );
 }
-var isarray = require('isarray');
+import isarray from 'isarray';
 
 var PATH_REGEXP = new RegExp(
   [
@@ -208,8 +208,11 @@ var PATH_REGEXP = new RegExp(
   ].join('|'),
   'g'
 );
-(module.exports = pathToRegexp),
-  (module.exports.parse = parse),
-  (module.exports.compile = compile),
-  (module.exports.tokensToFunction = tokensToFunction),
-  (module.exports.tokensToRegExp = tokensToRegExp);
+
+  export default {
+    pathToRegexp,
+    parse,
+    compile,
+    tokensToFunction,
+    tokensToRegExp,
+  }

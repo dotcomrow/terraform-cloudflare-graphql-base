@@ -1,12 +1,12 @@
-const webpack = require('webpack');
-const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
-const path = require('path');
-const { createBaseConfig } = require('../createBaseConfig');
-const { getComponentsByRoute } = require('../../componee/getComponentsByRoute');
-const { CONSTANTS } = require('../../helpers');
-const { GraphqlPlugin } = require('../plugins/GraphqlPlugin');
+import webpack from 'webpack';
+import ReactRefreshWebpackPlugin from '@pmmmwh/react-refresh-webpack-plugin';
+import path from 'path';
+import { createBaseConfig } from '../createBaseConfig';
+import { getComponentsByRoute } from '../../componee/getComponentsByRoute';
+import { CONSTANTS } from '../../helpers';
+import { GraphqlPlugin } from '../plugins/GraphqlPlugin';
 
-module.exports.createConfigClient = function createConfigClient(route) {
+export const createConfigClient = function createConfigClient(route) {
   const config = createBaseConfig(false);
   config.name = route.id;
 

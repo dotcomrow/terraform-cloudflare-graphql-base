@@ -1,8 +1,9 @@
 /* eslint-disable no-param-reassign */
-const { select } = require('../../../../../evershop/postgres-query-builder');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
+import select from '../../../../../evershop/postgres-query-builder/index.js';
 
-module.exports = {
+import camelCase from '../../../../../evershop/util/camelCase.js';
+
+export default {
   Query: {
     attribute: async (_, { id }, { pool }) => {
       const attribute = await select()

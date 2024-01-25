@@ -1,19 +1,14 @@
-const { select, execute } = require('../../../../../evershop/postgres-query-builder');
-const { buildUrl } = require('../../../../../evershop/router/buildUrl');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
-const {
-  getProductsByCategoryBaseQuery
-} = require('../../../services/getProductsByCategoryBaseQuery');
-const {
-  getFilterableAttributes
-} = require('../../../services/getFilterableAttributes');
-const { ProductCollection } = require('../../../services/ProductCollection');
-const {
-  getCategoriesBaseQuery
-} = require('../../../services/getCategoriesBaseQuery');
-const { CategoryCollection } = require('../../../services/CategoryCollection');
+import execute from '../../../../../evershop/postgres-query-builder/index.js';
+import select from '../../../../../evershop/postgres-query-builder/index.js';
+import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
+import { getProductsByCategoryBaseQuery } from '../../../services/getProductsByCategoryBaseQuery.js';
+import { getFilterableAttributes } from '../../../services/getFilterableAttributes.js';
+import ProductCollection from '../../../services/ProductCollection.js';
+import { getCategoriesBaseQuery } from '../../../services/getCategoriesBaseQuery.js';
+import CategoryCollection from '../../../services/CategoryCollection.js';
 
-module.exports = {
+export default {
   Query: {
     category: async (_, { id }, { pool }) => {
       const query = select().from('category');

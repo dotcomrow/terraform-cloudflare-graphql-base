@@ -1,35 +1,27 @@
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { createRequire } from "module";
-const require = createRequire(import.meta.url);
-const webpack = require('webpack')
+const webpack = require("webpack");
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-export default {
+module.exports = (env, options) => {
+  return {
     entry: "./src/index.js",
     mode: "production",
     optimization: {
-      minimize: true
+      minimize: true,
     },
     performance: {
-      hints: false
+      hints: false,
     },
     output: {
       path: __dirname + "/dist",
       publicPath: "dist",
       filename: "index.js",
-      library: {
-        type: 'module',
-      },
+      libraryTarget: 'module',
     },
     plugins: [
       new webpack.ProvidePlugin({
-        process: 'process/browser',
+        process: "process/browser",
       }),
       new webpack.ProvidePlugin({
-          Buffer: ['buffer', 'Buffer'],
+        Buffer: ["buffer", "Buffer"],
       }),
     ],
     experiments: {
@@ -52,13 +44,15 @@ export default {
         child_process: false,
         net: false,
         tls: false,
+        process: false,
         async_hooks: false,
-        process: false
-      }
+        process: false,
+        dgram: false,
+      },
     },
     module: {
       rules: [
-        { test: /\.m?js/, exclude: /node_modules/, type: "javascript/auto" },
+        // { test: /\.m?js/, exclude: /node_modules/, type: "javascript/auto" },
         {
           test: /.*\.js$/,
           type: 'javascript/auto',
@@ -77,7 +71,7 @@ export default {
                       targets: {
                         browsers: ['IE 11']
                       },
-                      debug: false,
+                      debug: true,
                       modules: false,
                       useBuiltIns: 'usage',
                       bugfixes: true,
@@ -103,3 +97,4 @@ export default {
       ]
     }
   };
+};

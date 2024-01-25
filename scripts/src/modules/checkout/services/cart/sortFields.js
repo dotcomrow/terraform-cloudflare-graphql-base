@@ -1,6 +1,6 @@
-const Topo = require('@hapi/topo');
+import Topo from '@hapi/topo';
 
-module.exports.sortFields = (fields) => {
+export const sortFields = (fields) => {
   // Filter the fields.
   const newFields = [];
   fields.forEach((f) => {

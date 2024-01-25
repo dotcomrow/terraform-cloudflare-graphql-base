@@ -1,17 +1,17 @@
-const bcrypt = require('bcryptjs');
-const { getValueSync } = require('./registry');
+import bcrypt from 'bcryptjs';
+import { getValueSync } from './registry';
 
-module.exports.hashPassword = function hashPassword(password) {
+export const hashPassword = function hashPassword(password) {
   const salt = bcrypt.genSaltSync(10);
   const hash = bcrypt.hashSync(password, salt);
   return hash;
 };
 
-module.exports.comparePassword = function comparePassword(password, hash) {
+export const comparePassword = function comparePassword(password, hash) {
   return bcrypt.compareSync(password, hash);
 };
 
-module.exports.verifyPassword = function verifyPassword(password) {
+export const verifyPassword = function verifyPassword(password) {
   const rules = getValueSync(
     'passwordVerifyRules',
     [

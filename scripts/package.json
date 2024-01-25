@@ -25,7 +25,6 @@
     "url":"^0.11.3",
     "stream-http":"^3.2.0",
     "assert":"^2.1.0",
-    "@google-cloud/bigquery":"^7.3.0",
     "fs":"^0.0.1-security",
     "querystring-es3":"^0.2.1",
     "net-browserify":"^0.2.4",
@@ -48,13 +47,17 @@
     "lodash":"^4.17.21",
     "react-fast-compare":"^3.2.2",
     "csv-parser":"^3.0.0",
-    "pg":"^8.11.3"
+
+    "pg":"^8.11.3",
+    "dns":"^0.2.2",
+    "pg-native":"^3.0.1",
+    "dgram":"^1.0.1"
   },
   "private": true,
-  "type": "module",
+  "type": "commonjs",
   "main": "src/index.js",
   "scripts": {
     "dev": "clear && npx wrangler dev",
-    "build": "npm install && webpack  --config webpack.config.js"
+    "build": "webpack  --config webpack.config.js"
   }
 }

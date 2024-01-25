@@ -1,13 +1,13 @@
-const path = require('path');
-const TerserPlugin = require('terser-webpack-plugin');
-const { getCoreModules } = require('./loadModules');
-const { CONSTANTS } = require('../helpers');
-const isProductionMode = require('../util/isProductionMode');
-const { getEnabledExtensions } = require('../../../bin/extension');
-const { getConfig } = require('../util/getConfig');
-const { loadCsvTranslationFiles } = require('./loaders/loadTranslationFromCsv');
+import path from 'path';
+import TerserPlugin from 'terser-webpack-plugin';
+import { getCoreModules } from './loadModules';
+import { CONSTANTS } from '../helpers';
+import isProductionMode from '../util/isProductionMode';
+import { getEnabledExtensions } from '../../../bin/extension';
+import getConfig from '../util/getConfig';
+import { loadCsvTranslationFiles } from './loaders/loadTranslationFromCsv';
 
-module.exports.createBaseConfig = function createBaseConfig(isServer) {
+export const createBaseConfig = function createBaseConfig(isServer) {
   const extenions = getEnabledExtensions();
   const coreModules = getCoreModules();
   const theme = getConfig('system.theme', null);

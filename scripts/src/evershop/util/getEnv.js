@@ -3,4 +3,4 @@ function getEnv(name, defaultValue = undefined) {
   return value !== undefined ? value : defaultValue;
 }
 
-module.exports.getEnv = getEnv;
+export default getEnv;

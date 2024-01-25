@@ -1,5 +1,9 @@
-const { green, red, blue, yellow, white } = require('kleur');
-const isDevelopmentMode = require('../../util/isDevelopmentMode');
+import  green from 'kleur';
+import  red from 'kleur';
+import   blue from 'kleur';
+import   yellow  from 'kleur';
+import white  from 'kleur';
+import isDevelopmentMode from '../../util/isDevelopmentMode.js';
 
 // Define logger function
 function debug(level, message) {
@@ -82,8 +86,11 @@ function success(message) {
   }
 }
 
-module.exports.success = success;
-module.exports.info = info;
-module.exports.warning = warning;
-module.exports.error = error;
-module.exports.debug = debug;
+
+export default {
+  success,
+  info,
+  warning,
+  error,
+  debug
+};

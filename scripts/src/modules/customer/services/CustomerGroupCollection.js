@@ -1,5 +1,5 @@
-const { camelCase } = require('../../../evershop/util/camelCase');
-const { pool } = require('../../../evershop/lib/postgres/connection');
+import camelCase from '../../../evershop/util/camelCase.js';
+import pool from '../../../evershop/lib/postgres/connection.js';
 
 class CustomerGroupCollection {
   constructor(baseQuery) {
@@ -105,4 +105,4 @@ class CustomerGroupCollection {
   }
 }
 
-module.exports.CustomerGroupCollection = CustomerGroupCollection;
+export default CustomerGroupCollection;

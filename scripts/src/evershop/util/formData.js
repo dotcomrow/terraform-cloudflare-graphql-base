@@ -27,4 +27,4 @@ function formData() {
   return new _FormData();
 }
 
-module.exports = exports = formData;
+export default exports = formData;

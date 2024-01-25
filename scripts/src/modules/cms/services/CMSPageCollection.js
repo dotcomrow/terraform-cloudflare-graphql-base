@@ -1,5 +1,5 @@
-const { camelCase } = require('../../../evershop/util/camelCase');
-const { pool } = require('../../../evershop/lib/postgres/connection');
+import camelCase from '../../../evershop/util/camelCase.js';
+import pool from '../../../evershop/lib/postgres/connection.js';
 
 class CMSPageCollection {
   constructor(baseQuery) {
@@ -106,4 +106,4 @@ class CMSPageCollection {
   }
 }
 
-module.exports.CMSPageCollection = CMSPageCollection;
+export default CMSPageCollection;

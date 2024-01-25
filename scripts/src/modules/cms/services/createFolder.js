@@ -1,14 +1,14 @@
-const path = require('path');
-const fs = require('fs').promises;
-const { existsSync } = require('fs');
-const { CONSTANTS } = require('@evershop/evershop/src/lib/helpers');
-const { getConfig } = require('@evershop/evershop/src/lib/util/getConfig');
-const { getValueSync } = require('@evershop/evershop/src/lib/util/registry');
+import path from 'path';
+import { promises as fs } from 'fs';
+import { existsSync } from 'fs';
+import { CONSTANTS } from '@evershop/evershop/src/lib/helpers';
+import getConfig from '@evershop/evershop/src/lib/util/getConfig';
+import { getValueSync } from '@evershop/evershop/src/lib/util/registry';
 
 /**
  * @param {String} destinationPath the destination path
  */
-module.exports.createFolder = async (destinationPath) => {
+export const createFolder = async (destinationPath) => {
   /**
    * @type {Object} uploader
    * @property {Function} create

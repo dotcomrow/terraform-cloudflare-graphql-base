@@ -1,7 +1,7 @@
 /* eslint-disable no-multi-assign */
 /* eslint-disable no-param-reassign */
 /* eslint-disable prefer-const */
-module.exports = exports = {};
+export default exports = {};
 
 function update(data, keys, value) {
   if (keys.length === 0) {
@@ -36,7 +36,7 @@ function update(data, keys, value) {
   return data;
 }
 
-exports.serializeForm = function serializeForm(formDataEntries, dataFilter) {
+export const serializeForm = function serializeForm(formDataEntries, dataFilter) {
   const data = Array.from(formDataEntries).reduce((data, [field, value]) => {
     // eslint-disable-next-line no-useless-escape,no-unused-vars
     let [_, prefix, keys] = field.match(/^([^\[]+)((?:\[[^\]]*\])*)/);

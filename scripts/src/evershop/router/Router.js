@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
 
 class Router {
   constructor() {
@@ -33,8 +33,8 @@ class Router {
 }
 
 const router = new Router();
-exports.addRoute = (route) => router.addRoute(route);
-exports.getFrontStoreRoutes = () => router.getFronStoreRoutes();
-exports.getAdminRoutes = () => router.getAdminRoutes();
-exports.getRoutes = () => router.getRoutes();
-exports.empty = () => router.empty();
+export const addRoute = (route) => router.addRoute(route);
+export const getFrontStoreRoutes = () => router.getFronStoreRoutes();
+export const getAdminRoutes = () => router.getAdminRoutes();
+export const getRoutes = () => router.getRoutes();
+export const empty = () => router.empty();

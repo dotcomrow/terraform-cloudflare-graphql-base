@@ -1,9 +1,10 @@
 /* eslint-disable no-param-reassign */
-const { select } = require('../../../../../evershop/postgres-query-builder');
-const { buildUrl } = require('../../../../../evershop/router/buildUrl');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
+import select from '../../../../../evershop/postgres-query-builder/index.js';
 
-module.exports = {
+import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
+
+export default {
   Query: {
     attributes: async (_, { filters: requestedFilters = [] }, { pool }) => {
       const query = select().from('attribute');

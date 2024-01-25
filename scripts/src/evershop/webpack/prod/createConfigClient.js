@@ -1,15 +1,15 @@
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const WebpackBar = require('webpackbar');
-const { createBaseConfig } = require('../createBaseConfig');
-const { getRouteBuildPath } = require('../getRouteBuildPath');
-const { getRouteBuildSubPath } = require('../getRouteBuildSubPath');
-const { isBuildRequired } = require('../isBuildRequired');
-const { CONSTANTS } = require('../../helpers');
-const { Tailwindcss } = require('../plugins/Tailwindcss');
+import path from 'path';
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import WebpackBar from 'webpackbar';
+import { createBaseConfig } from '../createBaseConfig';
+import { getRouteBuildPath } from '../getRouteBuildPath';
+import { getRouteBuildSubPath } from '../getRouteBuildSubPath';
+import { isBuildRequired } from '../isBuildRequired';
+import { CONSTANTS } from '../../helpers';
+import { Tailwindcss } from '../plugins/Tailwindcss';
 
-module.exports.createConfigClient = function createConfigClient(routes) {
+export const createConfigClient = function createConfigClient(routes) {
   const config = createBaseConfig(false);
   const { plugins } = config;
   const entry = {};

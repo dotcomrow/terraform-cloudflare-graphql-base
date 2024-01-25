@@ -110,7 +110,7 @@ function lockHooks() {
   locked = true;
 }
 
-module.exports = {
+export default {
   hookBefore,
   hookAfter,
   hookable,

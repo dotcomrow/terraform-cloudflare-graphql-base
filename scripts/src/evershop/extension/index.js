@@ -1,9 +1,9 @@
-const { existsSync } = require('fs');
-const { resolve } = require('path');
-const { CONSTANTS } = require('../lib/helpers');
-const { getConfig } = require('../util/getConfig');
-const { getCoreModules } = require('../lib/loadModules');
-const { warning } = require('../lib/log/debuger');
+import { existsSync } from 'fs';
+import { resolve } from 'path';
+import { CONSTANTS } from '../lib/helpers';
+import getConfig from '../util/getConfig';
+import { getCoreModules } from '../lib/loadModules';
+import { warning } from '../lib/log/debuger';
 
 let extensions = [];
 
@@ -41,7 +41,7 @@ function loadExtensions() {
   return extensions;
 }
 
-module.exports.getEnabledExtensions = function getEnabledExtensions() {
+export const getEnabledExtensions = function getEnabledExtensions() {
   if (extensions.length === 0) {
     extensions = loadExtensions();
   }

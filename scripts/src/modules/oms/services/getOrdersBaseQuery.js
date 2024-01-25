@@ -1,6 +1,6 @@
-const { select } = require('../../../evershop/postgres-query-builder');
+import select from '../../../evershop/postgres-query-builder/index.js';
 
-module.exports.getOrdersBaseQuery = () => {
+export const getOrdersBaseQuery = () => {
   const query = select().from('order');
 
   return query;

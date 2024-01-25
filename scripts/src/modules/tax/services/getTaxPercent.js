@@ -1,4 +1,4 @@
-module.exports.getTaxPercent = function getTaxPercent(rates) {
+export const getTaxPercent = function getTaxPercent(rates) {
   let taxPercent = 0;
 
   rates.forEach((rate) => {

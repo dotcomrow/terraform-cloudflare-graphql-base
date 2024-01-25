@@ -1,8 +1,9 @@
 /* eslint-disable */
-const uniqid = require('uniqid');
-const { toString } = require('./toString');
-const { fieldResolve } = require('./fieldResolve');
-const { isValueASQL } = require('./isValueASQL');
+import uniqid from 'uniqid';
+
+import toString from './toString';
+import { fieldResolve } from './fieldResolve';
+import { isValueASQL } from './isValueASQL';
 
 class Select {
   constructor() {
@@ -1001,7 +1002,7 @@ class DeleteQuery extends Query {
   }
 }
 
-module.exports = {
+export default {
   select,
   insert,
   update,

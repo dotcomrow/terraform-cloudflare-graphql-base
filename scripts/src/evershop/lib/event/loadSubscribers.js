@@ -1,6 +1,6 @@
-const path = require('path');
-const fs = require('fs');
-const { debug } = require('../log/debuger');
+import path from 'path';
+import fs from 'fs';
+import { debug } from '../log/debuger';
 
 function loadModuleSubscribers(modulePath) {
   const subscribers = [];
@@ -38,7 +38,7 @@ function loadModuleSubscribers(modulePath) {
   return subscribers;
 }
 
-module.exports.loadSubscribers = function loadSubscribers(modules) {
+export const loadSubscribers = function loadSubscribers(modules) {
   const subscribers = [];
   /** Loading subscriber  */
   modules.forEach((module) => {

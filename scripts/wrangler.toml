@@ -8,7 +8,7 @@ route = ""
 workers_dev = true
 webpack_config = "webpack.config.js"
 compatibility_date = "2023-08-28"
-node_compat = true
+node_compat = false
 
 # Enable a kv-namespace to use the KV caching feature
 #

@@ -1,7 +1,7 @@
-const Ajv = require('ajv');
-const ajvErrors = require('ajv-errors');
-const addFormats = require('ajv-formats');
-const { getConfig } = require('../../../evershop/util/getConfig');
+import Ajv from 'ajv';
+import ajvErrors from 'ajv-errors';
+import addFormats from 'ajv-formats';
+import getConfig from '../../../evershop/util/getConfig.js';
 
 // Initialize the ajv instance
 const ajv = new Ajv({
@@ -17,7 +17,7 @@ ajvErrors(ajv);
 /**
  * This function validates the address using the schema defined in the configuration {customer: {addressSchema: { ... }}}
  */
-module.exports.validateAddress = function validateAddress(address) {
+export const validateAddress = function validateAddress(address) {
   const addressSchema = getConfig('customer.addressSchema', undefined);
   if (!addressSchema) {
     return true;

@@ -1,4 +1,4 @@
-const isEqual = require('react-fast-compare');
+import isEqual from 'react-fast-compare';
 
 let locked = false;
 
@@ -164,7 +164,7 @@ class Registry {
 
 const registry = new Registry();
 
-module.exports = {
+export default {
   /**
    * @param {String} name
    * @param {any} initValue

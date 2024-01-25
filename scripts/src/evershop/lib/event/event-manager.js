@@ -1,15 +1,13 @@
-const { select, del } = require('../../../evershop/postgres-query-builder');
-const { pool } = require('../../lib/postgres/connection');
-const {
-  loadBootstrapScript
-} = require('../bootstrap/bootstrap');
-const { getCoreModules } = require('../loadModules');
-const { getEnabledExtensions } = require('../../extension');
-const { callSubscribers } = require('./callSubscibers');
-const { loadSubscribers } = require('./loadSubscribers');
-const { error } = require('../log/debuger');
-const { lockHooks } = require('../../util/hookable');
-const { lockRegistry } = require('../../util/registry');
+import { select, del } from '../../../evershop/postgres-query-builder';
+import pool from '../../lib/postgres/connection';
+import { loadBootstrapScript } from '../bootstrap/bootstrap';
+import { getCoreModules } from '../loadModules';
+import { getEnabledExtensions } from '../../extension';
+import { callSubscribers } from './callSubscibers';
+import { loadSubscribers } from './loadSubscribers';
+import { error } from '../log/debuger';
+import { lockHooks } from '../../util/hookable';
+import { lockRegistry } from '../../util/registry';
 
 const loadEventInterval = 10000;
 const syncEventInterval = 2000;

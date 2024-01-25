@@ -1,7 +1,7 @@
-const { addRoute } = require('./Router');
+import { addRoute } from './Router';
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
 
 /**
  * Register an admin route
@@ -11,7 +11,7 @@ module.exports = exports = {};
  * @param   {string}  path    The path of route
  *
  */
-exports.registerAdminRoute = (id, method, path, isApi = false, folder = '') => {
+export const registerAdminRoute = (id, method, path, isApi = false, folder = '') => {
   // const route = validateRoute(id, method, path);
   const route = {
     id: String(id),

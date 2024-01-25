@@ -1,8 +1,10 @@
-const { camelCase } = require('../../../evershop/util/camelCase');
-const { getConfig } = require('../../../evershop/util/getConfig');
-const uniqid = require('uniqid');
-const { select, value, node } = require('../../../evershop/postgres-query-builder');
-const { pool } = require('../../../evershop/lib/postgres/connection');
+import camelCase from '../../../evershop/util/camelCase.js';
+import getConfig from '../../../evershop/util/getConfig.js';
+import uniqid from 'uniqid';
+import  select  from '../../../evershop/postgres-query-builder/index.js';
+import  value  from '../../../evershop/postgres-query-builder/index.js';
+import node  from '../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../evershop/lib/postgres/connection.js';
 
 class ProductCollection {
   constructor(baseQuery) {
@@ -306,4 +308,4 @@ class ProductCollection {
   }
 }
 
-module.exports.ProductCollection = ProductCollection;
+export default ProductCollection;

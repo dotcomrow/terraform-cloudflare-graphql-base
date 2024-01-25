@@ -1,6 +1,6 @@
-const { select } = require('@evershop/postgres-query-builder');
-const { pool } = require('@evershop/evershop/src/lib/postgres/connection');
-const { getValueSync } = require('@evershop/evershop/src/lib/util/registry');
+import select from '@evershop/postgres-query-builder';
+import pool from '@evershop/evershop/src/lib/postgres/connection';
+import { getValueSync } from '@evershop/evershop/src/lib/util/registry';
 
 /**
  * This method validate a coupon.
@@ -35,6 +35,6 @@ async function validateCoupon(cart, couponCode) {
   return flag;
 }
 
-module.exports = {
+export default {
   validateCoupon
 };

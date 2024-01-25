@@ -1,17 +1,11 @@
-const {
-  getSetting
-} = require('../../../../../setting/services/setting');
-const {
-  toPrice
-} = require('../../../../../checkout/services/toPrice');
-const { getConfig } = require('../../../../../../evershop/util/getConfig');
-const { getTaxRates } = require('../../../../services/getTaxRates');
-const { getTaxPercent } = require('../../../../services/getTaxPercent');
-const {
-  calculateTaxAmount
-} = require('../../../../services/calculateTaxAmount');
+import { getSetting } from '../../../../../setting/services/setting.js';
+import { toPrice } from '../../../../../checkout/services/toPrice.js';
+import getConfig from '../../../../../../evershop/util/getConfig.js';
+import { getTaxRates } from '../../../../services/getTaxRates.js';
+import { getTaxPercent } from '../../../../services/getTaxPercent.js';
+import { calculateTaxAmount } from '../../../../services/calculateTaxAmount.js';
 
-module.exports = {
+export default {
   Product: {
     price: async (product, _, { user }) => {
       const price = parseFloat(product.price);

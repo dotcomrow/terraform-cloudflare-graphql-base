@@ -1,5 +1,5 @@
-const { camelCase } = require('../../../evershop/util/camelCase');
-const { pool } = require('../../../evershop/lib/postgres/connection');
+import camelCase from '../../../evershop/util/camelCase.js';
+import pool from '../../../evershop/lib/postgres/connection.js';
 
 class TaxClassCollection {
   constructor(baseQuery) {
@@ -90,4 +90,5 @@ class TaxClassCollection {
   }
 }
 
-module.exports.TaxClassCollection = TaxClassCollection;
+
+export default TaxClassCollection;

@@ -1,15 +1,16 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable import/extensions */
-const { join } = require('path');
-const postcss = require('postcss');
-const tailwindcss = require('tailwindcss');
-const autoprefixer = require('autoprefixer');
-const { CONSTANTS } = require('../../helpers');
-const { getTailwindConfig } = require('../util/getTailwindConfig');
+import { join } from 'path';
+
+import postcss from 'postcss';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
+import { CONSTANTS } from '../../helpers';
+import { getTailwindConfig } from '../util/getTailwindConfig';
 
 /* eslint-disable no-multi-assign */
 /* eslint-disable global-require */
-module.exports = exports = function TailwindLoader(c) {
+export default exports = function TailwindLoader(c) {
   this.cacheable(false);
   if (this.mode === 'production') {
     if (this.resourcePath.includes('tailwind.scss')) {

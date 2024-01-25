@@ -1,6 +1,6 @@
-const { provinces } = require('../../../../../evershop/locale/provinces');
+import { provinces } from '../../../../../evershop/locale/provinces.js';
 
-module.exports = {
+export default {
   Query: {
     provinces: (_, { countries = [] }) => {
       if (countries.length === 0) {

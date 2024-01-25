@@ -1,6 +1,6 @@
-const { getConfig } = require('../../../../../evershop/util/getConfig');
+import getConfig from '../../../../../evershop/util/getConfig.js';
 
-module.exports = {
+export default {
   Setting: {
     stripePublishableKey: (setting) => {
       const stripeConfig = getConfig('system.stripe', {});

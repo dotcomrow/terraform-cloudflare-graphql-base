@@ -1,13 +1,11 @@
-const { GraphQLJSON } = require('graphql-type-json');
-const { select } = require('../../../../../evershop/postgres-query-builder');
-const { buildUrl } = require('../../../../../evershop/router/buildUrl');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
-const {
-  getCouponsBaseQuery
-} = require('../../../services/getCouponsBaseQuery');
-const { CouponCollection } = require('../../../services/CouponCollection');
+import { GraphQLJSON } from 'graphql-type-json';
+import select from '../../../../../evershop/postgres-query-builder/index.js';
+import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
+import { getCouponsBaseQuery } from '../../../services/getCouponsBaseQuery.js';
+import CouponCollection from '../../../services/CouponCollection.js';
 
-module.exports = {
+export default {
   JSON: GraphQLJSON,
   Query: {
     coupon: async (root, { id }, { pool }) => {

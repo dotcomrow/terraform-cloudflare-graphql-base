@@ -1,6 +1,6 @@
-const { getSetting } = require('../../../../setting/services/setting');
+import { getSetting } from '../../../../setting/services/setting.js';
 
-module.exports = {
+export default {
   Weight: {
     value: (raw) => parseFloat(raw), // TODO: Format for decimal value?
     unit: async () => {

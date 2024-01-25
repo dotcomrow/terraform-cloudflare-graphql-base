@@ -10,4 +10,4 @@ function isAjax(request) {
 }
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = { isAjax };
+export default exports = { isAjax };

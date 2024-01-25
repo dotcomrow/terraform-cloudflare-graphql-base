@@ -1,17 +1,11 @@
-const { select } = require('../../../../../evershop/postgres-query-builder');
-const { camelCase } = require('../../../../../evershop/util/camelCase');
-const { ProductCollection } = require('../../../services/ProductCollection');
-const {
-  getProductsByCollectionBaseQuery
-} = require('../../../services/getProductsByCollectionBaseQuery');
-const {
-  getCollectionsBaseQuery
-} = require('../../../services/getCollectionsBaseQuery');
-const {
-  CollectionCollection
-} = require('../../../services/CollectionCollection');
+import select from '../../../../../evershop/postgres-query-builder/index.js';
+import camelCase from '../../../../../evershop/util/camelCase.js';
+import ProductCollection from '../../../services/ProductCollection.js';
+import { getProductsByCollectionBaseQuery }  from '../../../services/getProductsByCollectionBaseQuery.js';
+import { getCollectionsBaseQuery } from '../../../services/getCollectionsBaseQuery.js';
+import CollectionCollection from '../../../services/CollectionCollection.js';
 
-module.exports = {
+export default {
   Query: {
     collection: async (_, { code }, { pool }) => {
       const query = select().from('collection');

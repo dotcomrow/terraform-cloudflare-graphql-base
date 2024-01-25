@@ -1,7 +1,8 @@
-const { select, value } = require('../../../../../evershop/postgres-query-builder');
-const { buildUrl } = require('../../../../../evershop/router/buildUrl');
+import select from '../../../../../evershop/postgres-query-builder/index.js';
+import value from '../../../../../evershop/postgres-query-builder/index.js';
+import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 
-module.exports = {
+export default {
   Query: {
     menu: async (root, _, { pool }) => {
       const query = select('name')

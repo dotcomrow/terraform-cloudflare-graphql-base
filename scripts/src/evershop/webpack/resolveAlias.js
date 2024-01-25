@@ -1,5 +1,5 @@
-const path = require('path');
-const fs = require('fs');
+import path from 'path';
+import fs from 'fs';
 
 function getAllFilesInFolder(folderPath) {
   if (!fs.existsSync(folderPath)) {
@@ -46,7 +46,7 @@ function getAllFilesInFolder(folderPath) {
   return results;
 }
 
-exports.resolveAlias = function resolveAlias(
+export const resolveAlias = function resolveAlias(
   extensions = [],
   themePath = null
 ) {
@@ -68,4 +68,4 @@ exports.resolveAlias = function resolveAlias(
   return resolves;
 };
 
-exports.alias = {};
+export const alias = {};

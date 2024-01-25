@@ -1,7 +1,7 @@
-const { insert } = require('../../postgres-query-builder');
-const { pool } = require('../../lib/postgres/connection');
+import { insert } from '../../postgres-query-builder';
+import pool from '../../lib/postgres/connection';
 
-module.exports.emit = async function emit(name, data) {
+export const emit = async function emit(name, data) {
   await insert('event')
     .given({
       name,

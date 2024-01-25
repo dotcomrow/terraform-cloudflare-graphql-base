@@ -1,7 +1,7 @@
-const { getRoutes } = require('./Router');
+import { getRoutes } from './Router';
 
 // eslint-disable-next-line no-multi-assign
-module.exports = exports = {};
+export default exports = {};
 
 /**
  * This function validates if the id of a route already exists or not.
@@ -13,7 +13,7 @@ module.exports = exports = {};
  *
  * @return  {object}          The Route object
  */
-exports.validateRoute = (id, method, path) => {
+export const validateRoute = (id, method, path) => {
   const routes = getRoutes();
   if (routes.find((r) => r.id === id) !== undefined) {
     throw new Error(`Route with ID ${String(id)} already exists`);

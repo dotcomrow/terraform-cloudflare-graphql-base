@@ -1,7 +1,7 @@
 /* eslint-disable no-param-reassign */
-const { get } = require('@evershop/evershop/src/lib/util/get');
+import get from '@evershop/evershop/src/lib/util/get';
 
-module.exports.getContextValue = function getContextValue(
+export const getContextValue = function getContextValue(
   request,
   key,
   defaultValue = undefined,
@@ -16,12 +16,13 @@ module.exports.getContextValue = function getContextValue(
   );
   return toString ? value.toString() : value;
 };
+
 /**
  * Pass the app instance if you want to set a application level value
  * (This value will be shared across all request)
  * Pass the request instance if you want to set a request level value
  */
-module.exports.setContextValue = function setContextValue(
+export const setContextValue = function setContextValue(
   requestOrApp,
   key,
   value
@@ -31,7 +32,7 @@ module.exports.setContextValue = function setContextValue(
   requestOrApp.locals.context[key] = value; // We just overwrite the value if it already exists
 };
 
-module.exports.getContext = function getContext(request) {
+export const getContext = function getContext(request) {
   if (!request.app) {
     throw new Error('A request object must be provided');
   }
@@ -40,7 +41,7 @@ module.exports.getContext = function getContext(request) {
   return { ...appLevelContext, ...requestLevelContext };
 };
 
-module.exports.hasContextValue = function hasContextValue(request, key) {
+export const hasContextValue = function hasContextValue(request, key) {
   const requestLevelContext = get(request, 'locals.context', {});
   const appLevelContext = get(request.app.locals, 'context', {});
 

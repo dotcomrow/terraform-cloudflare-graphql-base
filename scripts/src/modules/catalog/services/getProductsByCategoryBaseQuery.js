@@ -1,8 +1,8 @@
-const { execute } = require('../../../evershop/postgres-query-builder');
-const { pool } = require('../../../evershop/lib/postgres/connection');
-const { getProductsBaseQuery } = require('./getProductsBaseQuery');
+import execute from '../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../evershop/lib/postgres/connection.js';
+import getProductsBaseQuery from './getProductsBaseQuery.js';
 
-module.exports.getProductsByCategoryBaseQuery = async (
+export const getProductsByCategoryBaseQuery = async (
   categoryId,
   fromSubCategories = false
 ) => {

@@ -1,6 +1,6 @@
-const { getConfig } = require('../../../../../evershop/util/getConfig');
+import getConfig from '../../../../../evershop/util/getConfig.js';
 
-module.exports = {
+export default {
   Setting: {
     storeName: (setting) => {
       const storeName = setting.find((s) => s.name === 'storeName');

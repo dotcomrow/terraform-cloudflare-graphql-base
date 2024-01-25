@@ -1,13 +1,13 @@
-const { getCart } = require('./cart/Cart');
+import getCart from './cart/Cart.js';
 
-module.exports = exports;
+export default exports;
 
 /**
  * This function returns a Cart object by ID.
  * @param {*} id
  * @returns {Promise<Cart>}
  */
-exports.getCartByUUID = async (uuid) => {
+export const getCartByUUID = async (uuid) => {
   const cart = await getCart(uuid);
   return cart;
 };

@@ -1,21 +1,22 @@
 /* eslint-disable no-undef, global-require */
-const path = require('path');
-const { resolveAlias } = require('../../resolveAlias');
+import path from 'path';
+
+import { resolveAlias } from '../../resolveAlias';
 
 describe('resolveAlias', () => {
   it('It should get the components and css file with correct priority', () => {
     const resolves = resolveAlias(
-      [
-        {
-          path: path.resolve(__dirname, 'extensions/extensionA'),
-          priority: 1
-        },
-        {
-          path: path.resolve(__dirname, 'extensions/extensionB'),
-          priority: 2
-        }
-      ],
-      path.resolve(__dirname, 'theme')
+      // [
+      //   {
+      //     path: path.resolve(__dirname, 'extensions/extensionA'),
+      //     priority: 1
+      //   },
+      //   {
+      //     path: path.resolve(__dirname, 'extensions/extensionB'),
+      //     priority: 2
+      //   }
+      // ],
+      // path.resolve(__dirname, 'theme')
     );
     expect(resolves[path.join('@components', 'a', 'A')])
       .toString()

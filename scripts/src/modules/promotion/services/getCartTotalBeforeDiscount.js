@@ -2,7 +2,7 @@
  * @param cart
  * @return float|int
  */
-exports.getCartTotalBeforeDiscount = function getCartTotalBeforeDiscount(cart) {
+export const getCartTotalBeforeDiscount = function getCartTotalBeforeDiscount(cart) {
   let total = 0;
   const items = cart.getItems();
   items.forEach((item) => {
