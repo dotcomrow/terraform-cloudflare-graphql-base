@@ -1,6 +1,6 @@
 import { translate } from '../../../../../evershop/locale/translate/translate.js';
 import get from '../../../../../evershop/util/get.js';
-import select from '../../../../../evershop/postgres-query-builder/index.js';
+import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 
 export default {
   Query: {

@@ -1,7 +1,7 @@
 import getConfig from '@evershop/evershop/src/lib/util/getConfig';
 import { v4 as uuidv4 } from 'uuid';
 import pool from '@evershop/evershop/src/lib/postgres/connection';
-import select from '@evershop/postgres-query-builder';
+import {select} from '@evershop/postgres-query-builder';
 import { default as axios } from 'axios';
 import normalizePort from '@evershop/evershop/bin/lib/normalizePort';
 import { buildUrl } from '@evershop/evershop/src/lib/router/buildUrl';

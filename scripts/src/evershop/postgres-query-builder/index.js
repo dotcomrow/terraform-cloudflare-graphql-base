@@ -630,10 +630,10 @@ class SelectQuery extends Query {
   }
 
   async execute(connection, releaseConnection = true) {
-    if (connection.constructor.name === "BoundPool") {
-      connection = await getConnection(connection);
-    }
-    let sql = await this.sql(connection);
+    //if (connection.constructor.name === "BoundPool") {
+    //  connection = await getConnection(connection);
+    // }
+    // let sql = await this.sql(connection); 
     let binding = [];
     let i = 0;
     for (var key in this._binding) {
@@ -1002,22 +1002,20 @@ class DeleteQuery extends Query {
   }
 }
 
-export default {
-  select,
-  insert,
-  update,
-  node,
-  del,
-  insertOnUpdate,
-  getConnection,
-  startTransaction,
-  commit,
-  rollback,
-  release,
-  execute,
-  sql,
-  value,
-};
+export { select };
+export { insert };
+export { update };
+export { node };
+export { del };
+export { insertOnUpdate };
+export { getConnection };
+export { startTransaction };
+export { commit };
+export { rollback };
+export { release };
+export { execute };
+export { sql };
+export { value };
 
 function select() {
   let select = new SelectQuery();
@@ -1084,14 +1082,7 @@ async function rollback(connection) {
 }
 
 function release(connection) {
-  if (connection.INTRANSACTION === true) {
-    return;
-  }
-  // Check if connection is instance of BoundPool class
-  if (connection.constructor.name === "BoundPool") {
-    return;
-  }
-  connection.release();
+
 }
 
 async function execute(connection, query) {

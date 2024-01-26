@@ -1,5 +1,5 @@
-import select from '../../../evershop/postgres-query-builder/index.js';
-import pool from '../../../evershop/lib/postgres/connection.js';
+import {select} from '../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../evershop/util/connection.js';
 
 let setting;
 

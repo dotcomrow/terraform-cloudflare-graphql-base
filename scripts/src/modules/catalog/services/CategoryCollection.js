@@ -1,5 +1,5 @@
 import camelCase from '../../../evershop/util/camelCase.js';
-import pool from '../../../evershop/lib/postgres/connection.js';
+import pool from '../../../evershop/util/connection.js';
 
 class CategoryCollection {
   constructor(baseQuery) {

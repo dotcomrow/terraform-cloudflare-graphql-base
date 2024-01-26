@@ -1,7 +1,7 @@
 import { hookable } from '../../../../evershop/util/hookable.js';
 import { getValueSync, getValue } from '../../../../evershop/util/registry.js';
 import { startTransaction, commit, rollback, insert, select } from '../../../../evershop/postgres-query-builder/index.js';
-import { getConnection, pool } from '../../../../evershop/lib/postgres/connection.js';
+import { getConnection, pool } from '../../../../evershop/util/connection.js';
 import { hashPassword, verifyPassword } from '../../../../evershop/util/passwordHelper.js';
 import { emit } from '../../../../evershop/lib/event/emitter.js';
 import { getAjv } from '../../../base/services/getAjv.js';

@@ -1,6 +1,6 @@
 import { hookable } from '../../../../evershop/util/hookable.js';
 import { startTransaction, commit, rollback, update, select } from '../../../../evershop/postgres-query-builder/index.js';
-import { getConnection } from '../../../../evershop/lib/postgres/connection.js';
+import { getConnection } from '../../../../evershop/util/connection.js';
 import { hashPassword, verifyPassword } from '../../../../evershop/util/passwordHelper.js';
 
 async function updateCustomerPassword(customerId, hash, connection) {

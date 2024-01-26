@@ -1,7 +1,7 @@
 import { contries } from '../../../../../evershop/locale/countries.js';
 import { provinces } from '../../../../../evershop/locale/provinces.js';
-import pool from '../../../../../evershop/postgres-query-builder/index.js';
-import select from '../../../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../../../evershop/db/connection.js';
+import { select } from '../../../../../evershop/postgres-query-builder/index.js';
 
 export default {
   Query: {

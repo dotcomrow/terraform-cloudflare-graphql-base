@@ -1,8 +1,8 @@
 /* eslint-disable consistent-return */
-import select from '@evershop/postgres-query-builder/index.js';
+import {select} from '@evershop/postgres-query-builder/index.js';
 
 import { DateTime } from 'luxon';
-import pool from '@evershop/evershop/src/lib/postgres/connection.js';
+import pool from '@evershop/evershop/src/util/connection.js';
 import { getCartTotalBeforeDiscount } from './getCartTotalBeforeDiscount';
 
 export const registerDefaultValidators = function registerDefaultValidators() {

@@ -1,4 +1,4 @@
-import select from '../../../../../evershop/postgres-query-builder/index.js';
+import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 import getProductsBaseQuery from '../../../services/getProductsBaseQuery.js';

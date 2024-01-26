@@ -4,7 +4,7 @@ import uniqid from 'uniqid';
 import  select  from '../../../evershop/postgres-query-builder/index.js';
 import  value  from '../../../evershop/postgres-query-builder/index.js';
 import node  from '../../../evershop/postgres-query-builder/index.js';
-import pool from '../../../evershop/lib/postgres/connection.js';
+import pool from '../../../evershop/db/connection.js';
 
 class ProductCollection {
   constructor(baseQuery) {

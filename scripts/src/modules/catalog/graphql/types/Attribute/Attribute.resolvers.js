@@ -1,5 +1,5 @@
 /* eslint-disable no-param-reassign */
-import select from '../../../../../evershop/postgres-query-builder/index.js';
+import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 
 import camelCase from '../../../../../evershop/util/camelCase.js';
 

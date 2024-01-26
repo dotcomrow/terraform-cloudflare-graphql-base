@@ -1,5 +1,5 @@
 import execute from '../../../evershop/postgres-query-builder/index.js';
-import pool from '../../../evershop/lib/postgres/connection.js';
+import pool from '../../../evershop/util/connection.js';
 import getProductsBaseQuery from './getProductsBaseQuery.js';
 
 export const getProductsByCategoryBaseQuery = async (

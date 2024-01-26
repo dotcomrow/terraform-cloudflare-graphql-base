@@ -1,5 +1,5 @@
 import select from '../../../../../evershop/postgres-query-builder/index.js';
-import pool from '../../../../../evershop/lib/postgres/connection.js';
+import pool from '../../../../../evershop/util/connection.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 import TaxClassCollection from '../../../services/TaxClassCollection.js';
