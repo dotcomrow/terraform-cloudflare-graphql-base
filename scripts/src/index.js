@@ -21,7 +21,7 @@ export default {
       var schemaString = await typeDefs(env, 'graphql_schema.json');
       var schemaObj = buildClientSchema(JSON.parse(schemaString));
       var sdlString = printSchema(schemaObj);
-      console.log(resolvers.resolvers)
+
       schema = makeExecutableSchema({
         typeDefs: sdlString,
         resolvers: resolvers.resolvers,

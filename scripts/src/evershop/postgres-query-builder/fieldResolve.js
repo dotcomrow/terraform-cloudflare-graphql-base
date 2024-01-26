@@ -1,6 +1,6 @@
-export default exports = {};
 
-export const fieldResolve = function fieldResolve(fieldName) {
+
+const fieldResolve = function fieldResolve(fieldName) {
   // Check if field name is a SQL function
   if (
     /^([A-Za-z_][A-Za-z0-9_]*\()?(DISTINCT )?"?([A-Za-z_][A-Za-z0-9_]*"?\.)?"?[A-Za-z_][A-Za-z0-9_]*"?(\))$/.test(
@@ -22,3 +22,5 @@ export const fieldResolve = function fieldResolve(fieldName) {
     throw new Error(`Invalid field name ${fieldName}`);
   }
 };
+
+export default fieldResolve;

@@ -1,9 +1,9 @@
 /* eslint-disable */
-import uniqid from 'uniqid';
+import uniqid from "uniqid";
 
-import toString from './toString';
-import { fieldResolve } from './fieldResolve';
-import { isValueASQL } from './isValueASQL';
+import toString from "./toString";
+import fieldResolve from "./fieldResolve";
+import isValueASQL from "./isValueASQL";
 
 class Select {
   constructor() {
@@ -12,11 +12,11 @@ class Select {
 
   select(field, alias) {
     // Resolve field name
-    let f = '';
-    if (isValueASQL(field) || field === '*') {
+    let f = "";
+    if (isValueASQL(field) || field === "*") {
       // If field is an object has property "isSQL" and it's true
       // or field is a string and it's "*"
-      if (typeof field === 'object' && field.isSQL === true) {
+      if (typeof field === "object" && field.isSQL === true) {
         f = field.value;
       } else {
         f = field;
@@ -33,9 +33,9 @@ class Select {
   }
 
   render() {
-    var stm = 'SELECT ';
+    var stm = "SELECT ";
     if (this._fields.length === 0) {
-      stm = stm + '*  ';
+      stm = stm + "*  ";
     } else {
       this._fields.forEach((element) => {
         stm += `${element}, `;
@@ -85,31 +85,31 @@ class Leaf {
     } else {
       value = value.value;
       if (
-        operator.toUpperCase() === 'IN' ||
-        operator.toUpperCase() === 'NOT IN'
+        operator.toUpperCase() === "IN" ||
+        operator.toUpperCase() === "NOT IN"
       ) {
         if (Array.isArray(value) && value.length > 0) {
-          this._value = '(';
+          this._value = "(";
           value.forEach((element) => {
             const key = uniqid();
             this._value = this._value + `:${key}, `;
             this._binding[key] = element;
           });
-          this._value = this._value.slice(0, -2) + ')';
+          this._value = this._value.slice(0, -2) + ")";
         } else if (Array.isArray(value) && value.length === 0) {
-          if (operator.toUpperCase() === 'IN') {
-            this._value = '(SELECT 1 WHERE 1=0)';
+          if (operator.toUpperCase() === "IN") {
+            this._value = "(SELECT 1 WHERE 1=0)";
           } else {
-            this._value = '(SELECT 1 WHERE 1=1)';
+            this._value = "(SELECT 1 WHERE 1=1)";
           }
         } else {
           throw new Error(`Expect an array, got ${typeof value}`);
         }
       } else if (
-        operator.toUpperCase() === 'IS NULL' ||
-        operator.toUpperCase() === 'IS NOT NULL'
+        operator.toUpperCase() === "IS NULL" ||
+        operator.toUpperCase() === "IS NOT NULL"
       ) {
-        this._value = '';
+        this._value = "";
       } else {
         const key = uniqid();
         this._binding[key] = toString(value);
@@ -135,7 +135,7 @@ class Leaf {
   }
 
   clone(node) {
-    let cp = new Leaf('AND', 'dummy', '=', 'dummy'); // This is really dirty
+    let cp = new Leaf("AND", "dummy", "=", "dummy"); // This is really dirty
     cp._binding = this._binding;
     cp._field = this._field;
     cp._link = this._link;
@@ -147,7 +147,7 @@ class Leaf {
 }
 
 class Node {
-  constructor(query, defaultValueTreatment = 'value') {
+  constructor(query, defaultValueTreatment = "value") {
     this._defaultValueTreatment = defaultValueTreatment;
     this._tree = [];
     this._link = undefined;
@@ -157,7 +157,7 @@ class Node {
 
   addLeaf(link, field, operator, value) {
     // check if value is an object, not null and not an array
-    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+    if (typeof value === "object" && value !== null && !Array.isArray(value)) {
       this._tree.push(new Leaf(link, field, operator, value, this));
     } else {
       this._tree.push(
@@ -165,7 +165,7 @@ class Node {
           link,
           field,
           operator,
-          { value: value, isSQL: this._defaultValueTreatment === 'sql' },
+          { value: value, isSQL: this._defaultValueTreatment === "sql" },
           this
         )
       );
@@ -196,12 +196,12 @@ class Node {
 
   getLeafs() {
     return this._tree.filter(
-      (e) => e.constructor.name === 'Leaf' || e.constructor.name === 'RawLeaf'
+      (e) => e.constructor.name === "Leaf" || e.constructor.name === "RawLeaf"
     );
   }
 
   getNodes() {
-    return this._tree.filter((e) => e.constructor.name === 'Node');
+    return this._tree.filter((e) => e.constructor.name === "Node");
   }
 
   isEmpty() {
@@ -211,7 +211,7 @@ class Node {
   findLeaf(link, field, operator, value) {
     this._tree.forEach((element) => {
       if (
-        element.constructor.name === 'Leaf' &&
+        element.constructor.name === "Leaf" &&
         element._link === link &&
         element._field === fieldResolve(field) &&
         element._binding[field] === value
@@ -233,28 +233,28 @@ class Node {
   }
 
   and(field, operator, value) {
-    this.addLeaf('AND', field, operator, value, this);
+    this.addLeaf("AND", field, operator, value, this);
     return this;
   }
 
   or(field, operator, value) {
-    this.addLeaf('OR', field, operator, value, this);
+    this.addLeaf("OR", field, operator, value, this);
     return this;
   }
 
   render() {
     if (this._tree.length === 0) {
-      return '';
+      return "";
     }
     let statement = `${this._link} (`;
     this._tree.forEach((element, index) => {
       if (index === 0) {
-        statement += ` ${element.render()}`.slice(this._link === 'AND' ? 5 : 4);
+        statement += ` ${element.render()}`.slice(this._link === "AND" ? 5 : 4);
       } else {
         statement += ` ${element.render()}`;
       }
     });
-    statement += ')';
+    statement += ")";
     return statement;
   }
 
@@ -294,7 +294,7 @@ class Join {
       type,
       table,
       alias: alias || table,
-      on: new Node(this._query, 'sql')
+      on: new Node(this._query, "sql"),
     });
 
     return this;
@@ -302,21 +302,21 @@ class Join {
 
   on(column, operator, referencedColumn) {
     if (this._joins.length === 0) {
-      throw new Error('Invalid call');
+      throw new Error("Invalid call");
     }
 
-    let node = this._joins[this._joins.length - 1]['on'];
-    node._link = 'ON';
-    node.addLeaf('AND', column, operator, referencedColumn, node);
+    let node = this._joins[this._joins.length - 1]["on"];
+    node._link = "ON";
+    node.addLeaf("AND", column, operator, referencedColumn, node);
     return node;
   }
 
   render() {
     if (this._joins.length === 0) {
-      return '';
+      return "";
     }
 
-    let stm = '';
+    let stm = "";
     this._joins.forEach((join) => {
       stm += `${join.type} "${join.table}" AS "${
         join.alias
@@ -341,27 +341,27 @@ class Where extends Node {
   render() {
     Object.assign(this._query._binding, this.getBinding());
     let render = super.render();
-    if (render === '') {
-      return '';
+    if (render === "") {
+      return "";
     } else {
-      return 'WHERE ' + render.slice(4);
+      return "WHERE " + render.slice(4);
     }
   }
 
   andWhere(field, operator, value) {
     let node = new Node(this._query);
-    node._link = 'AND';
+    node._link = "AND";
     node._parent = this;
-    node.addLeaf('AND', field, operator, value, this);
+    node.addLeaf("AND", field, operator, value, this);
     this.addNode(node);
     return node;
   }
 
   orWhere(field, operator, value) {
     let node = new Node(this._query);
-    node._link = 'OR';
+    node._link = "OR";
     node._parent = this;
-    node.addLeaf('OR', field, operator, value, this);
+    node.addLeaf("OR", field, operator, value, this);
     this.addNode(node);
     return node;
   }
@@ -384,7 +384,7 @@ class Having extends Node {
   constructor(query) {
     super();
     this._query = query;
-    this._link = 'HAVING';
+    this._link = "HAVING";
   }
 
   render() {
@@ -413,7 +413,7 @@ class Limit {
 
   render() {
     if ((this._offset === this._limit) === null) {
-      return '';
+      return "";
     }
     return `LIMIT ${this._limit === null ? null : this._limit} OFFSET ${
       +this._offset || 0
@@ -437,9 +437,9 @@ class GroupBy {
 
   render() {
     if (this._fields.length === 0) {
-      return '';
+      return "";
     }
-    return `GROUP BY ${this._fields.join(',')}`;
+    return `GROUP BY ${this._fields.join(",")}`;
   }
 
   clone() {
@@ -452,18 +452,18 @@ class GroupBy {
 class OrderBy {
   constructor() {
     this._field = null;
-    this._direction = 'DESC';
+    this._direction = "DESC";
   }
 
   add(field, direction) {
     this._field = fieldResolve(field);
-    this._direction = direction == null ? 'DESC' : direction;
+    this._direction = direction == null ? "DESC" : direction;
     return this;
   }
 
   render() {
     if (this._field === null) {
-      return '';
+      return "";
     }
     return `ORDER BY ${this._field} ${this._direction}`;
   }
@@ -479,7 +479,7 @@ class OrderBy {
 class Query {
   constructor() {
     this._where = new Where(this);
-    this._where._link = 'AND';
+    this._where._link = "AND";
     this._binding = [];
   }
 
@@ -489,8 +489,8 @@ class Query {
   where(field, operator, value) {
     // This method will reset the `_where` object. Call `andWhere` or `orWhere` if you want to add more condition
     this._where = new Where(this);
-    this._where._link = 'AND';
-    this._where.addLeaf('AND', field, operator, value, this._where);
+    this._where._link = "AND";
+    this._where.addLeaf("AND", field, operator, value, this._where);
     return this._where;
   }
 
@@ -529,7 +529,7 @@ class Query {
     }
     let { rows } = await connection.query({
       text: sql,
-      values: binding
+      values: binding,
     });
     if (releaseConnection) {
       release(connection);
@@ -568,17 +568,17 @@ class SelectQuery extends Query {
   }
 
   leftJoin(table, alias) {
-    this._join.add('LEFT JOIN', table, alias);
+    this._join.add("LEFT JOIN", table, alias);
     return this._join;
   }
 
   rightJoin(table, alias) {
-    this._join.add('RIGHT JOIN', table, alias);
+    this._join.add("RIGHT JOIN", table, alias);
     return this._join;
   }
 
   innerJoin(table, alias) {
-    this._join.add('INNER JOIN', table, alias);
+    this._join.add("INNER JOIN", table, alias);
     return this._join;
   }
 
@@ -595,14 +595,14 @@ class SelectQuery extends Query {
     return this;
   }
 
-  orderBy(field, direction = 'ASC') {
+  orderBy(field, direction = "ASC") {
     this._orderBy.add(field, direction);
     return this;
   }
 
   sql() {
     if (!this._table) {
-      throw Error('You must specific table by calling `from` method');
+      throw Error("You must specific table by calling `from` method");
     }
     let from = `"${this._table}"`;
     if (this._alias) {
@@ -610,17 +610,17 @@ class SelectQuery extends Query {
     }
     return [
       this._select.render().trim(),
-      'FROM',
+      "FROM",
       from.trim(),
       this._join.render().trim(),
       this._where.render().trim(),
       this._groupBy.render().trim(),
       this._having.render().trim(),
       this._orderBy.render().trim(),
-      this._limit.render().trim()
+      this._limit.render().trim(),
     ]
-      .filter((e) => e !== '')
-      .join(' ');
+      .filter((e) => e !== "")
+      .join(" ");
   }
 
   async load(connection, releaseConnection = true) {
@@ -630,7 +630,7 @@ class SelectQuery extends Query {
   }
 
   async execute(connection, releaseConnection = true) {
-    if (connection.constructor.name === 'BoundPool') {
+    if (connection.constructor.name === "BoundPool") {
       connection = await getConnection(connection);
     }
     let sql = await this.sql(connection);
@@ -650,10 +650,10 @@ class SelectQuery extends Query {
       if (connection.INTRANSACTION === true) {
         throw e;
       }
-      if (e.code === '42703') {
+      if (e.code === "42703") {
         this.removeOrderBy();
         return await super.execute(connection, false);
-      } else if (e.code.toLowerCase() === '22p02') {
+      } else if (e.code.toLowerCase() === "22p02") {
         const countField = this._select._fields.find((f) =>
           /COUNT\s*\(/i.test(f)
         );
@@ -662,9 +662,9 @@ class SelectQuery extends Query {
           if (alias) {
             alias = alias[0].trim();
             // Remove the single quote and double quote if any
-            alias = alias.replace(/'/g, '').replace(/"/g, '');
+            alias = alias.replace(/'/g, "").replace(/"/g, "");
           } else {
-            alias = 'count';
+            alias = "count";
           }
           return [{ [alias]: 0 }];
         } else {
@@ -714,8 +714,8 @@ class UpdateQuery extends Query {
   }
 
   given(data) {
-    if (typeof data !== 'object' || data === null) {
-      throw new Error('Data must be an object and not null');
+    if (typeof data !== "object" || data === null) {
+      throw new Error("Data must be an object and not null");
     }
     let copy = {};
     Object.keys(data).forEach((key) => {
@@ -732,10 +732,10 @@ class UpdateQuery extends Query {
 
   async sql(connection) {
     if (!this._table) {
-      throw Error('You need to call specific method first');
+      throw Error("You need to call specific method first");
     }
     if (Object.keys(this._data).length === 0) {
-      throw Error('You need provide data first');
+      throw Error("You need provide data first");
     }
 
     let { rows } = await connection.query(
@@ -752,32 +752,32 @@ class UpdateQuery extends Query {
     );
     let set = [];
     rows.forEach((field) => {
-      if (['BY DEFAULT', 'ALWAYS'].includes(field['identity_generation'])) {
-        this._primaryColumn = field['column_name'];
+      if (["BY DEFAULT", "ALWAYS"].includes(field["identity_generation"])) {
+        this._primaryColumn = field["column_name"];
         return;
       }
-      if (this._data[field['column_name']] === undefined) {
+      if (this._data[field["column_name"]] === undefined) {
         return;
       }
       let key = uniqid();
-      set.push(`"${field['column_name']}" = :${key}`);
-      this._binding[key] = this._data[field['column_name']];
+      set.push(`"${field["column_name"]}" = :${key}`);
+      this._binding[key] = this._data[field["column_name"]];
     });
 
     if (set.length === 0) {
-      throw new Error('No data was provided' + this._table);
+      throw new Error("No data was provided" + this._table);
     }
 
     var sql = [
-      'UPDATE',
+      "UPDATE",
       `"${this._table}"`,
-      'SET',
-      set.join(', '),
+      "SET",
+      set.join(", "),
       this._where.render(),
-      'RETURNING *'
+      "RETURNING *",
     ]
-      .filter((e) => e !== '')
-      .join(' ');
+      .filter((e) => e !== "")
+      .join(" ");
     return sql;
   }
 
@@ -785,7 +785,7 @@ class UpdateQuery extends Query {
     const rows = await super.execute(connection, releaseConnection);
     const updatedRow = rows[0];
     if (this._primaryColumn && updatedRow) {
-      updatedRow['updatedId'] = updatedRow[this._primaryColumn];
+      updatedRow["updatedId"] = updatedRow[this._primaryColumn];
     }
     return updatedRow;
   }
@@ -801,8 +801,8 @@ class InsertQuery extends Query {
   }
 
   given(data) {
-    if (typeof data !== 'object' || data === null) {
-      throw new Error('Data must be an object and not null');
+    if (typeof data !== "object" || data === null) {
+      throw new Error("Data must be an object and not null");
     }
     let copy = {};
     Object.keys(data).forEach((key) => {
@@ -821,11 +821,11 @@ class InsertQuery extends Query {
 
   async sql(connection) {
     if (!this._table) {
-      throw Error('You need to call specific method first');
+      throw Error("You need to call specific method first");
     }
 
     if (Object.keys(this._data).length === 0) {
-      throw Error('You need provide data first');
+      throw Error("You need provide data first");
     }
 
     let { rows } = await connection.query(
@@ -843,33 +843,33 @@ class InsertQuery extends Query {
     let fs = [],
       vs = [];
     rows.forEach((field) => {
-      if (['BY DEFAULT', 'ALWAYS'].includes(field['identity_generation'])) {
-        this._primaryColumn = field['column_name'];
+      if (["BY DEFAULT", "ALWAYS"].includes(field["identity_generation"])) {
+        this._primaryColumn = field["column_name"];
         return;
       }
-      if (this._data[field['column_name']] === undefined) {
+      if (this._data[field["column_name"]] === undefined) {
         return;
       }
       let key = uniqid();
-      fs.push(`"${field['column_name']}"`);
+      fs.push(`"${field["column_name"]}"`);
       vs.push(`:${key}`);
-      this._binding[key] = this._data[field['column_name']];
+      this._binding[key] = this._data[field["column_name"]];
     });
 
     let sql = [
-      'INSERT INTO',
+      "INSERT INTO",
       `"${this._table}"`,
-      '(',
-      fs.join(', '),
-      ')',
-      'VALUES',
-      '(',
-      vs.join(', '),
-      ')',
-      'RETURNING *'
+      "(",
+      fs.join(", "),
+      ")",
+      "VALUES",
+      "(",
+      vs.join(", "),
+      ")",
+      "RETURNING *",
     ]
-      .filter((e) => e !== '')
-      .join(' ');
+      .filter((e) => e !== "")
+      .join(" ");
     return sql;
   }
 
@@ -877,7 +877,7 @@ class InsertQuery extends Query {
     const rows = await super.execute(connection, releaseConnection);
     const insertedRow = rows[0];
     if (this._primaryColumn) {
-      insertedRow['insertId'] = insertedRow[this._primaryColumn];
+      insertedRow["insertId"] = insertedRow[this._primaryColumn];
     }
     return insertedRow;
   }
@@ -893,8 +893,8 @@ class InsertOnUpdateQuery extends Query {
   }
 
   given(data) {
-    if (typeof data !== 'object' || data === null) {
-      throw new Error('Data must be an object and not null');
+    if (typeof data !== "object" || data === null) {
+      throw new Error("Data must be an object and not null");
     }
     let copy = {};
     Object.keys(data).forEach((key) => {
@@ -911,11 +911,11 @@ class InsertOnUpdateQuery extends Query {
 
   async sql(connection) {
     if (!this._table) {
-      throw Error('You need to call specific method first');
+      throw Error("You need to call specific method first");
     }
 
     if (Object.keys(this._data).length === 0) {
-      throw Error('You need provide data first');
+      throw Error("You need provide data first");
     }
 
     let { rows } = await connection.query({
@@ -929,7 +929,7 @@ class InsertOnUpdateQuery extends Query {
         identity_generation 
       FROM information_schema.columns 
       WHERE table_name = $1`,
-      values: [this._table]
+      values: [this._table],
     });
 
     let fs = [],
@@ -937,39 +937,39 @@ class InsertOnUpdateQuery extends Query {
       us = [],
       usp = [];
     rows.forEach((field) => {
-      if (['BY DEFAULT', 'ALWAYS'].includes(field['identity_generation'])) {
+      if (["BY DEFAULT", "ALWAYS"].includes(field["identity_generation"])) {
         return;
       }
-      if (this._data[field['column_name']] === undefined) {
+      if (this._data[field["column_name"]] === undefined) {
         return;
       }
       let key = uniqid();
       let ukey = uniqid();
-      fs.push(`"${field['column_name']}"`);
+      fs.push(`"${field["column_name"]}"`);
       vs.push(`:${key}`);
-      us.push(`"${field['column_name']}" = :${ukey}`);
-      usp[ukey] = this._data[field['column_name']];
-      this._binding[key] = this._data[field['column_name']];
+      us.push(`"${field["column_name"]}" = :${ukey}`);
+      usp[ukey] = this._data[field["column_name"]];
+      this._binding[key] = this._data[field["column_name"]];
     });
 
     this._binding = { ...this._binding, ...usp };
 
     let sql = [
-      'INSERT INTO',
+      "INSERT INTO",
       `"${this._table}"`,
-      '(',
-      fs.join(', '),
-      ')',
-      'VALUES',
-      '(',
-      vs.join(', '),
-      ')',
-      `ON CONFLICT (${this._conflictColumns.join(',')}) DO UPDATE SET`,
-      us.join(', '),
-      'RETURNING *'
+      "(",
+      fs.join(", "),
+      ")",
+      "VALUES",
+      "(",
+      vs.join(", "),
+      ")",
+      `ON CONFLICT (${this._conflictColumns.join(",")}) DO UPDATE SET`,
+      us.join(", "),
+      "RETURNING *",
     ]
-      .filter((e) => e !== '')
-      .join(' ');
+      .filter((e) => e !== "")
+      .join(" ");
     return sql;
   }
 
@@ -977,7 +977,7 @@ class InsertOnUpdateQuery extends Query {
     const rows = await super.execute(connection, releaseConnection);
     const insertedRow = rows[0];
     if (this._primaryColumn) {
-      insertedRow['insertId'] = insertedRow[this._primaryColumn];
+      insertedRow["insertId"] = insertedRow[this._primaryColumn];
     }
     return insertedRow;
   }
@@ -992,13 +992,13 @@ class DeleteQuery extends Query {
 
   sql() {
     if (!this._table) {
-      throw Error('You need to call specific method first');
+      throw Error("You need to call specific method first");
     }
     return [
-      'DELETE FROM',
+      "DELETE FROM",
       `"${this._table}"`,
-      this._where.render().trim()
-    ].join(' ');
+      this._where.render().trim(),
+    ].join(" ");
   }
 }
 
@@ -1016,18 +1016,18 @@ export default {
   release,
   execute,
   sql,
-  value
+  value,
 };
 
 function select() {
   let select = new SelectQuery();
   let args = [...arguments];
-  if (args[0] === '*') {
-    select.select('*');
+  if (args[0] === "*") {
+    select.select("*");
     return select;
   }
   args.forEach((arg) => {
-    if (typeof arg == 'string') select.select(arg);
+    if (typeof arg == "string") select.select(arg);
   });
   return select;
 }
@@ -1039,7 +1039,7 @@ function insert(table) {
 function insertOnUpdate(table, conflictColumns) {
   // Check if conflictColumns is an array and not empty
   if (!Array.isArray(conflictColumns) || conflictColumns.length === 0) {
-    throw new Error('conflictColumns must be an array and not empty');
+    throw new Error("conflictColumns must be an array and not empty");
   }
   return new InsertOnUpdateQuery(table, conflictColumns);
 }
@@ -1065,20 +1065,20 @@ async function getConnection(pool) {
 }
 
 async function startTransaction(connection) {
-  await connection.query('BEGIN');
+  await connection.query("BEGIN");
   connection.INTRANSACTION = true;
   connection.COMMITTED = false;
 }
 
 async function commit(connection) {
-  await connection.query('COMMIT');
+  await connection.query("COMMIT");
   connection.INTRANSACTION = false;
   connection.COMMITTED = true;
   release(connection);
 }
 
 async function rollback(connection) {
-  await connection.query('ROLLBACK');
+  await connection.query("ROLLBACK");
   connection.INTRANSACTION = false;
   connection.release();
 }
@@ -1088,7 +1088,7 @@ function release(connection) {
     return;
   }
   // Check if connection is instance of BoundPool class
-  if (connection.constructor.name === 'BoundPool') {
+  if (connection.constructor.name === "BoundPool") {
     return;
   }
   connection.release();
@@ -1101,13 +1101,13 @@ async function execute(connection, query) {
 function sql(value) {
   return {
     value: value,
-    isSQL: true
+    isSQL: true,
   };
 }
 
 function value(val) {
   return {
     value: val,
-    isSQL: false
+    isSQL: false,
   };
 }
