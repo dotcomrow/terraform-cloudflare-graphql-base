@@ -2,7 +2,7 @@ const webpack = require("webpack");
 
 module.exports = (env, options) => {
   return {
-    entry: "./src/index.js",
+    entry: ['babel-polyfill', "./src/index.js"],
     mode: "production",
     optimization: {
       minimize: true,
@@ -14,7 +14,7 @@ module.exports = (env, options) => {
       path: __dirname + "/dist",
       publicPath: "dist",
       filename: "index.js",
-      libraryTarget: 'module',
+      libraryTarget: "module",
     },
     plugins: [
       new webpack.ProvidePlugin({
@@ -52,28 +52,27 @@ module.exports = (env, options) => {
     },
     module: {
       rules: [
-        // { test: /\.m?js/, exclude: /node_modules/, type: "javascript/auto" },
         {
           test: /.*\.js$/,
           type: 'javascript/auto',
           exclude: /node_modules/,
           resolve: {
-            fullySpecified: false
+            fullySpecified: false,
           },
           use: [
             {
-              loader: 'babel-loader',
+              loader: "babel-loader",
               options: {
                 presets: [
                   [
-                    '@babel/preset-env',
+                    "@babel/preset-env",
                     {
                       targets: {
-                        browsers: ['IE 11']
+                        browsers: ["IE 11"],
                       },
-                      debug: true,
+                      debug: false,
                       modules: false,
-                      useBuiltIns: 'usage',
+                      useBuiltIns: "usage",
                       bugfixes: true,
                       corejs: 3
                     }
@@ -81,20 +80,20 @@ module.exports = (env, options) => {
                 ],
                 plugins: [
                   [
-                    '@babel/plugin-transform-runtime',
+                    "@babel/plugin-transform-runtime",
                     {
                       corejs: { version: 3, proposals: true },
                       helpers: true,
                       regenerator: true,
-                      useESModules: true
-                    }
-                  ]
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    }
+                      useESModules: true,
+                    },
+                  ],
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
   };
 };

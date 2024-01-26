@@ -51,10 +51,11 @@
     "pg":"^8.11.3",
     "dns":"^0.2.2",
     "pg-native":"^3.0.1",
-    "dgram":"^1.0.1"
+    "dgram":"^1.0.1",
+    "babel-polyfill": "^6.26.0"
   },
   "private": true,
-  "type": "commonjs",
+  
   "main": "src/index.js",
   "scripts": {
     "dev": "clear && npx wrangler dev",
