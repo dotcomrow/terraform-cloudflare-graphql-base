@@ -1,7 +1,7 @@
 import { contries } from '../../../../../evershop/locale/countries.js';
 import { provinces } from '../../../../../evershop/locale/provinces.js';
-import pool from '../../../../../evershop/postgres-query-builder/index.js';
-import select from '../../../../../evershop/postgres-query-builder/index.js';
+// import pool from '../../../../../evershop/postgres-query-builder/index.js';
+// import select from '../../../../../evershop/postgres-query-builder/index.js';
 
 export default {
   Query: {
@@ -13,14 +13,14 @@ export default {
         return contries.filter((c) => list.includes(c.code));
       }
     },
-    allowedCountries: async () => {
-      const allowedCountries = await select('country')
-        .from('shipping_zone')
-        .execute(pool);
-      return contries.filter((c) =>
-        allowedCountries.find((p) => p.country === c.code)
-      );
-    }
+    // allowedCountries: async () => {
+    //   const allowedCountries = await select('country')
+    //     .from('shipping_zone')
+    //     .execute(pool);
+    //   return contries.filter((c) =>
+    //     allowedCountries.find((p) => p.country === c.code)
+    //   );
+    // }
   },
   Country: {
     name: (country) => {
