@@ -86,7 +86,7 @@ import * as Country from '../modules/base/graphql/types/Country/Country.resolver
 var returnResolvers = [];
 var returnResolversAdmin = [];
 
-returnResolvers.push(Country);
+returnResolvers.push(Country.default);
 // returnResolvers.push(Currency);
 // returnResolvers.push(DateTime);
 // returnResolvers.push(Province);
@@ -150,8 +150,10 @@ returnResolvers.push(Country);
 // returnResolversAdmin.push(PaymentTransactionAdmin);
 // returnResolversAdmin.push(TaxClassAdmin);
 
+const resolvers = mergeResolvers(returnResolvers);
+const adminResolvers = mergeResolvers(returnResolversAdmin);
 
 export default {
-  resolvers : mergeResolvers(returnResolvers),
-  adminResolvers: mergeResolvers(returnResolversAdmin)
+  resolvers : resolvers,
+  adminResolvers: adminResolvers
 };
