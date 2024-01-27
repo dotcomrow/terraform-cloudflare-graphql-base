@@ -1,5 +1,5 @@
 import pool from '@evershop/evershop/src/lib/postgres/connection';
-import select from '@evershop/postgres-query-builder';
+import {select} from '@evershop/postgres-query-builder';
 import { buildUrl } from '@evershop/evershop/src/lib/router/buildUrl';
 import { v4 as uuidv4 } from 'uuid';
 import { toPrice } from '../toPrice';

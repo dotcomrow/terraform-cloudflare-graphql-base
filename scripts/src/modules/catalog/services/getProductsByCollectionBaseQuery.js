@@ -1,4 +1,4 @@
-import getProductsBaseQuery from './getProductsBaseQuery.js';
+import {getProductsBaseQuery} from './getProductsBaseQuery.js';
 
 export const getProductsByCollectionBaseQuery = (collectionId) => {
   const query = getProductsBaseQuery();

@@ -1,5 +1,5 @@
-import select from '../../../../../evershop/postgres-query-builder/index.js';
-import value from '../../../../../evershop/postgres-query-builder/index.js';
+import {select} from '../../../../../evershop/postgres-query-builder/index.js';
+import {value} from '../../../../../evershop/postgres-query-builder/index.js';
 import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 
 export default {

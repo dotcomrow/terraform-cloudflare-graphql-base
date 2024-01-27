@@ -1,5 +1,5 @@
 /* eslint-disable no-param-reassign */
-import pool from '../../../evershop/util/connection.js';
+import pool from '../../../evershop/db/connection.js';
 
 import {select} from '../../../evershop/postgres-query-builder/index.js';
 

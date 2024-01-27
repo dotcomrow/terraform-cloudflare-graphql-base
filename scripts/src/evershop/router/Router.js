@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-multi-assign
-export default exports = {};
+
 
 class Router {
   constructor() {

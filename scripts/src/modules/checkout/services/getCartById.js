@@ -1,4 +1,4 @@
-import select from '@evershop/postgres-query-builder';
+import {select} from '@evershop/postgres-query-builder';
 import pool from '@evershop/evershop/src/lib/postgres/connection';
 import { getCart } from './cart/Cart';
 

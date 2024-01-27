@@ -1,5 +1,5 @@
 import { GraphQLJSON } from 'graphql-type-json';
-import select from '../../../../../evershop/postgres-query-builder/index.js';
+import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 import { getCouponsBaseQuery } from '../../../services/getCouponsBaseQuery.js';

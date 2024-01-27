@@ -41,13 +41,13 @@ import { mergeResolvers } from '@graphql-tools/merge';
 // import * as TaxClassAdmin from '../modules/tax/graphql/types/TaxClass/TaxClass.admin.resolvers.js'
 
 import * as Country from '../modules/base/graphql/types/Country/Country.resolvers.js'
-// import * as Currency from '../modules/base/graphql/types/Currency/Currency.resolvers.js'
-// import * as DateTime from '../modules/base/graphql/types/DateTime/DateTime.resolvers.js'
-// import * as Province from '../modules/base/graphql/types/Province/Province.resolvers.js'
-// import * as Timezone from '../modules/base/graphql/types/Timezone/Timezone.resolvers.js'
-// import * as Url from '../modules/base/graphql/types/Url/Url.resolvers.js'
+import * as Currency from '../modules/base/graphql/types/Currency/Currency.resolvers.js'
+import * as DateTime from '../modules/base/graphql/types/DateTime/DateTime.resolvers.js'
+import * as Province from '../modules/base/graphql/types/Province/Province.resolvers.js'
+import * as Timezone from '../modules/base/graphql/types/Timezone/Timezone.resolvers.js'
+import * as Url from '../modules/base/graphql/types/Url/Url.resolvers.js'
 import * as Attribute from '../modules/catalog/graphql/types/Attribute/Attribute.resolvers.js'
-// import * as Category from '../modules/catalog/graphql/types/Category/Category.resolvers.js'
+import * as Category from '../modules/catalog/graphql/types/Category/Category.resolvers.js'
 // import * as Collection from '../modules/catalog/graphql/types/Collection/Collection.resolvers.js'
 // import * as FeaturedProduct from '../modules/catalog/graphql/types/FeaturedProduct/FeaturedProduct.resolvers.js'
 // import * as ProductAttribute from '../modules/catalog/graphql/types/Product/Attribute/ProductAttribute.resolvers.js'
@@ -87,13 +87,13 @@ var returnResolvers = [];
 var returnResolversAdmin = [];
 
 returnResolvers.push(Country.default);
-// returnResolvers.push(Currency.default);
-// returnResolvers.push(DateTime.default);
-// returnResolvers.push(Province.default);
-// returnResolvers.push(Timezone.default);
-// returnResolvers.push(Url.default);
+returnResolvers.push(Currency.default);
+returnResolvers.push(DateTime.default);
+returnResolvers.push(Province.default);
+returnResolvers.push(Timezone.default);
+returnResolvers.push(Url.default);
 returnResolvers.push(Attribute.default);
-// returnResolvers.push(Category.default);
+returnResolvers.push(Category.default);
 // returnResolvers.push(Collection.default);
 // returnResolvers.push(FeaturedProduct.default);
 // returnResolvers.push(ProductAttribute.default);

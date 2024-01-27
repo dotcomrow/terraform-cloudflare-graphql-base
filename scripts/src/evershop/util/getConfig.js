@@ -13,4 +13,4 @@ function getConfig(path, defaultValue) {
 }
 
 // eslint-disable-next-line no-multi-assign
-export default exports = getConfig;
+export default getConfig;

@@ -1,6 +1,7 @@
-import select from '../../../evershop/postgres-query-builder/index.js';
+import {select} from '../../../evershop/postgres-query-builder/index.js';
 
-export default getProductsBaseQuery = () => {
+
+const getProductsBaseQuery = () => {
   const query = select().from('product');
   query
     .leftJoin('product_description')
@@ -24,3 +25,4 @@ export default getProductsBaseQuery = () => {
 
   return query;
 };
+export default getProductsBaseQuery;

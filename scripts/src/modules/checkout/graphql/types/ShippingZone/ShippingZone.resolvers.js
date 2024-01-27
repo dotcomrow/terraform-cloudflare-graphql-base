@@ -1,7 +1,7 @@
 import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
-import pool from '../../../../../evershop/util/connection.js';
+import pool from '../../../../../evershop/db/connection.js';
 
 export default {
   Query: {

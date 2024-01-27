@@ -1,11 +1,40 @@
 const webpack = require("webpack");
+// var fs = require('fs');
+
+// const getDirectories = source =>
+//   fs.readdirSync(source, { withFileTypes: true })
+//     .filter(dirent => dirent.isDirectory())
+//     .map(dirent => dirent.name)
+
+// const packageIncludedInBuild = [  
+  
+// ]
+
+// const packages = getDirectories('./node_modules')
+
+// const packageIncludeList = packages.map((package) => {
+//   if (packageIncludedInBuild.includes(package)) {
+//     return ("/node_modules/" + package).replace(/-/g, "\\-").replace(/\//g, "\\/")
+//   } 
+// })
+
+// packageIncludeList.push("\\\/src")
+// const packageIncludeString = packageIncludeList.join("|")
+
+// const packageExcludeList = packages.map((package) => {
+//   if (!packageIncludedInBuild.includes(package)) {
+//     return ("/node_modules/" + package).replace(/-/g, "\\-").replace(/\//g, "\\/")
+//   }
+// });
+
+// const packageExcludeString = packageExcludeList.join("|")
 
 module.exports = (env, options) => {
   return {
     entry: ['babel-polyfill', "./src/index.js"],
     mode: "production",
     optimization: {
-      minimize: true,
+      minimize: false,
     },
     performance: {
       hints: false,
@@ -54,7 +83,16 @@ module.exports = (env, options) => {
         {
           test: /.*\.js$/,
           type: 'javascript/auto',
-          exclude: /node_modules/,
+          // include: () => {
+          //   return new RegExp('(' + packageIncludeString + ')')
+          // },
+          exclude: {
+            and: [/node_modules/],
+            not: [
+              /luxon/,
+              // /uniqid/
+            ]
+          },
           resolve: {
             fullySpecified: false,
           },
@@ -67,7 +105,7 @@ module.exports = (env, options) => {
                     "@babel/preset-env",
                     {
                       targets: {
-                        browsers: ["IE 11"],
+                        browsers: ["IE 9"],
                       },
                       debug: false,
                       modules: false,

@@ -1,5 +1,5 @@
 import camelCase from '../../../evershop/util/camelCase.js';
-import pool from '../../../evershop/util/connection.js';
+import pool from '../../../evershop/db/connection.js';
 
 class TaxClassCollection {
   constructor(baseQuery) {

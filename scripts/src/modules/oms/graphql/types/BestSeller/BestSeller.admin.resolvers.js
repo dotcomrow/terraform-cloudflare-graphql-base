@@ -1,4 +1,4 @@
-import pool from '../../../../../evershop/util/connection.js';
+import pool from '../../../../../evershop/db/connection.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 import getProductsBaseQuery from '../../../../catalog/services/getProductsBaseQuery.js';
 import sql from '../../../../../evershop/postgres-query-builder/index.js';

@@ -1,4 +1,4 @@
-import execute from '../../../../../evershop/postgres-query-builder/index.js';
+import {execute} from '../../../../../evershop/postgres-query-builder/index.js';
 import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
@@ -10,8 +10,8 @@ import CategoryCollection from '../../../services/CategoryCollection.js';
 
 export default {
   Query: {
-    category: async (_, { id }, { pool }) => {
-      const query = select().from('category');
+    category: async (_, { id }, env) => {
+      const query = select(env).from('category');
       query
         .leftJoin('category_description')
         .on(
@@ -20,7 +20,7 @@ export default {
           'category.category_id'
         );
       query.where('category_id', '=', id);
-      const result = await query.load(pool);
+      const result = await query.load();
       return result ? camelCase(result) : null;
     },
     categories: async (_, { filters = [] }, { user }) => {
@@ -82,8 +82,8 @@ export default {
         };
       }
     },
-    children: async (category, _, { pool }) => {
-      const query = select().from('category');
+    children: async (category, _, env) => {
+      const query = select(env).from('category');
       query
         .leftJoin('category_description', 'des')
         .on(

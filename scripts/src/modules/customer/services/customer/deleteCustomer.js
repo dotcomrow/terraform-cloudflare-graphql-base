@@ -1,6 +1,6 @@
 import { hookable } from '../../../../evershop/lib/util/hookable.js';
 import { startTransaction, commit, rollback, select, del } from '../../../../evershop/postgres-query-builder/index.js';
-import { getConnection } from '../../../../evershop/util/connection.js';
+import { getConnection } from '../../../../evershop/db/connection.js';
 
 async function deleteCustomerData(uuid, connection) {
   await del('customer').where('uuid', '=', uuid).execute(connection);

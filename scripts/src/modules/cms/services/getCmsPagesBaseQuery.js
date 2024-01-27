@@ -1,4 +1,4 @@
-import select from '../../../evershop/postgres-query-builder/index.js';
+import {select} from '../../../evershop/postgres-query-builder/index.js';
 
 export const getCmsPagesBaseQuery = () => {
   const query = select().from('cms_page');

@@ -1,5 +1,5 @@
-import node from '../../../../../evershop/postgres-query-builder/index.js';
-import select from '../../../../../evershop/postgres-query-builder/index.js';
+import {node} from '../../../../../evershop/postgres-query-builder/index.js';
+import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 import getConfig from '../../../../../evershop/util/getConfig.js';
 

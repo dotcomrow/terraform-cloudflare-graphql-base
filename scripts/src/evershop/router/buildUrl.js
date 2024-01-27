@@ -2,17 +2,9 @@ import { getRoutes } from './Router.js';
 import compile from '../pathToRegexp.js';
 
 // eslint-disable-next-line no-multi-assign
-export default exports = {};
 
-/**
- * This function take a route ID, list of params and return the url
- *
- * @param   {string}  routeId
- * @param   {object}  params   Key-Pair value of route params
- *
- * @return  {string} The Url
- */
-export const buildUrl = (routeId, params = {}) => {
+
+const buildUrl = (routeId, params = {}) => {
   const routes = getRoutes();
   const route = routes.find((r) => r.id === routeId);
   if (route === undefined) {
@@ -27,3 +19,13 @@ export const buildUrl = (routeId, params = {}) => {
     throw new Error(`Could not build url for route ${routeId}. ${e.message}`);
   }
 };
+
+/**
+ * This function take a route ID, list of params and return the url
+ *
+ * @param   {string}  routeId
+ * @param   {object}  params   Key-Pair value of route params
+ *
+ * @return  {string} The Url
+ */
+export default buildUrl

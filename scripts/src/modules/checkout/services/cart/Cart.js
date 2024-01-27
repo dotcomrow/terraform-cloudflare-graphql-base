@@ -3,8 +3,8 @@
 import getValue  from '../../../../evershop/util/registry.js';
 import  getValueSync  from '../../../../evershop/util/registry.js';
 
-import select from '../../../../evershop/postgres-query-builder/index.js';
-import pool from '../../../../evershop/util/connection.js';
+import {select} from '../../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../../evershop/db/connection.js';
 import { v4 as uuidv4 } from 'uuid';
 import { DataObject } from './DataObject.js';
 import getProductsBaseQuery from '../../../catalog/services/getProductsBaseQuery.js';
