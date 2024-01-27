@@ -789,6 +789,7 @@ class SelectQuery extends Query {
     cp._limit = this._limit.clone();
     cp._groupBy = this._groupBy.clone();
     cp._orderBy = this._orderBy.clone();
+    cp.env = this.env;
     return cp;
   }
 

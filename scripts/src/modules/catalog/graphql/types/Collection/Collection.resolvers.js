@@ -7,14 +7,14 @@ import CollectionCollection from '../../../services/CollectionCollection.js';
 
 export default {
   Query: {
-    collection: async (_, { code }, { pool }) => {
-      const query = select().from('collection');
+    collection: async (_, { code }, env) => {
+      const query = select(env).from('collection');
       query.where('code', '=', code);
-      const result = await query.load(pool);
+      const result = await query.load();
       return result ? camelCase(result) : null;
     },
-    collections: async (_, { filters = [] }) => {
-      const query = getCollectionsBaseQuery();
+    collections: async (_, { filters = [] }, env) => {
+      const query = getCollectionsBaseQuery(env);
       const root = new CollectionCollection(query);
       await root.init({}, { filters });
       return root;
@@ -29,8 +29,8 @@ export default {
     }
   },
   Product: {
-    collections: async (product, _, { pool }) => {
-      const query = getCollectionsBaseQuery();
+    collections: async (product, _, env) => {
+      const query = getCollectionsBaseQuery(env);
       query
         .leftJoin('product_collection')
         .on(
@@ -39,7 +39,7 @@ export default {
           'product_collection.collection_id'
         );
       query.where('product_id', '=', product.productId);
-      return (await query.execute(pool)).map((row) => camelCase(row));
+      return (await query.execute()).map((row) => camelCase(row));
     }
   }
 };

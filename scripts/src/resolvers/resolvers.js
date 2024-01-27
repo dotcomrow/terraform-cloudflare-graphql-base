@@ -48,7 +48,7 @@ import * as Timezone from '../modules/base/graphql/types/Timezone/Timezone.resol
 import * as Url from '../modules/base/graphql/types/Url/Url.resolvers.js'
 import * as Attribute from '../modules/catalog/graphql/types/Attribute/Attribute.resolvers.js'
 import * as Category from '../modules/catalog/graphql/types/Category/Category.resolvers.js'
-// import * as Collection from '../modules/catalog/graphql/types/Collection/Collection.resolvers.js'
+import * as Collection from '../modules/catalog/graphql/types/Collection/Collection.resolvers.js'
 // import * as FeaturedProduct from '../modules/catalog/graphql/types/FeaturedProduct/FeaturedProduct.resolvers.js'
 // import * as ProductAttribute from '../modules/catalog/graphql/types/Product/Attribute/ProductAttribute.resolvers.js'
 // import * as CustomOption from '../modules/catalog/graphql/types/Product/CustomOption/CustomOption.resolvers.js'
@@ -94,7 +94,7 @@ returnResolvers.push(Timezone.default);
 returnResolvers.push(Url.default);
 returnResolvers.push(Attribute.default);
 returnResolvers.push(Category.default);
-// returnResolvers.push(Collection.default);
+returnResolvers.push(Collection.default);
 // returnResolvers.push(FeaturedProduct.default);
 // returnResolvers.push(ProductAttribute.default);
 // returnResolvers.push(CustomOption.default);
