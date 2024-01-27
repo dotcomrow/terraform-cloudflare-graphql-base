@@ -320,9 +320,9 @@ class Join {
 
     let stm = "";
     this._joins.forEach((join) => {
-      stm += `${join.type} ${join.table} AS "${
+      stm += `${join.type} ${join.table} AS ${
         join.alias
-      }" ${join.on.render()} `;
+      } ${join.on.render()} `;
       Object.assign(this._query._binding, join.on.getBinding());
     });
     return stm;
@@ -535,58 +535,71 @@ class Query {
   }
 
   async execute(env, connection, releaseConnection = true) {
-    console.error("here");
+    //if (connection.constructor.name === "BoundPool") {
+    //  connection = await getConnection(connection);
+    // }
     let sql = await this.sql(connection);
     let binding = [];
-    let id = 0;
+    let i = 0;
     var bindingSubmit = [];
-    for (let key in this._binding) {
-      id += 1;
+    for (var key in this._binding) {
+      i += 1;
       if (this._binding.hasOwnProperty(key)) {
         sql = sql.replace(`:${key}`, `?`);
         binding.push(this._binding[key]);
         bindingSubmit.push({
-          name: key,
           parameterType: {
-            type: "STRING",
+            type: isNaN(this._binding[key]) ? "STRING" : "NUMERIC",
           },
           parameterValue: {
-            value: this._tree.find((val) => val._value == key)._field,
+            value: this._binding[key],
           },
         });
       }
     }
-
+    console.log(bindingSubmit)
     const auth = new GoogleAuth({
       scopes: "https://www.googleapis.com/auth/cloud-platform",
       credentials: this.getGoogleCredentials(this.env),
     });
     const token = await auth.getAccessToken();
-    console.error(sql);
-    console.error(this);
+
+    const requestBody = JSON.stringify({
+      query: sql,
+      useLegacySql: false,
+      parameterMode: "POSITIONAL",
+      queryParameters: bindingSubmit,
+      defaultDataset: {
+        datasetId: "ecommerce_dataset",
+        projectId: "ecommerce-20231128-2",
+      },
+    });
+    console.error(requestBody);
     const response = await fetch(
       "https://bigquery.googleapis.com/bigquery/v2/projects/ecommerce-20231128-2/queries",
       {
-        body: JSON.stringify({
-          query: sql,
-          queryParameters: bindingSubmit,
-          parameterMode: "POSITIONAL",
-          defaultDataset: {
-            datasetId: "ecommerce_dataset",
-            projectId: "ecommerce-20231128-2",
-          },
-        }),
+        body: requestBody,
         headers: {
           Authorization: `Bearer ${token}`,
         },
         method: "POST",
       }
     );
+
     var obj = await response.json();
+    console.error(obj)
     if (!obj.rows) {
       obj.rows = [];
     }
-    return obj.rows;
+    var retList=[];
+    obj.rows.forEach((row) => {
+      var retObj = {};
+      row.f.forEach((field, index) => {
+        retObj[obj.schema.fields[index].name] = field.v;
+      });
+      retList.push(retObj);
+    });
+    return retList;
   }
 }
 
@@ -721,7 +734,7 @@ class SelectQuery extends Query {
         });
       }
     }
-
+    console.log(bindingSubmit)
     const auth = new GoogleAuth({
       scopes: "https://www.googleapis.com/auth/cloud-platform",
       credentials: this.getGoogleCredentials(this.env),

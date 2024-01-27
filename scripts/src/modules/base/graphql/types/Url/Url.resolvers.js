@@ -1,4 +1,4 @@
-import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import buildUrl from '../../../../../evershop/router/buildUrl.js';
 
 export default {
   Query: {
