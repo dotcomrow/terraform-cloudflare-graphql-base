@@ -5,7 +5,7 @@ account_id = ""
 zone_id = ""
 route = ""
 
-workers_dev = true
+workers_dev = false
 webpack_config = "webpack.config.js"
 compatibility_date = "2023-08-28"
 node_compat = false
@@ -28,3 +28,4 @@ ip = "0.0.0.0"
 port = 8787
 local_protocol="http"
 upstream_protocol="https"
+

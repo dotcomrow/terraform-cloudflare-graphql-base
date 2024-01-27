@@ -4,9 +4,11 @@ import uniqid from "uniqid";
 import toString from "./toString";
 import fieldResolve from "./fieldResolve";
 import isValueASQL from "./isValueASQL";
+import { GoogleAuth } from "google-auth-library";
 
 class Select {
-  constructor() {
+  constructor(env) {
+    this.env = env;
     this._fields = [];
   }
 
@@ -22,10 +24,10 @@ class Select {
         f = field;
       }
     } else {
-      f += `"${field}"`;
+      f += `${field}`;
     }
     if (alias) {
-      f += ` AS "${alias}"`;
+      f += ` AS ${alias}`;
     }
 
     this._fields.push(f);
@@ -260,12 +262,12 @@ class Node {
 
   // a "proxy" function to Query execute method
   async execute(connection, releaseConnection = true) {
-    return await this._query.execute(connection, releaseConnection);
+    return await this._query.execute(this.env, connection, releaseConnection);
   }
 
   // a "proxy" function to Query load method
   async load(connection, releaseConnection = true) {
-    return await this._query.load(connection, releaseConnection);
+    return await this._query.load(this.env, connection, releaseConnection);
   }
 
   clone(query, parent) {
@@ -318,7 +320,7 @@ class Join {
 
     let stm = "";
     this._joins.forEach((join) => {
-      stm += `${join.type} "${join.table}" AS "${
+      stm += `${join.type} ${join.table} AS "${
         join.alias
       }" ${join.on.render()} `;
       Object.assign(this._query._binding, join.on.getBinding());
@@ -516,39 +518,90 @@ class Query {
     return this._binding;
   }
 
-  async execute(connection, releaseConnection = true) {
+  getGoogleCredentials(env) {
+    const base64Data = env.STORAGE_ADMIN_CREDENTIALS;
+    // Convert the base64 string back to a Buffer
+    const bufferData = Buffer.from(base64Data, "base64");
+
+    // Convert the Buffer back to a JSON string
+    const jsonData = bufferData.toString("utf-8");
+
+    // Parse the JSON string to get the JavaScript object
+    const jsonObject = JSON.parse(jsonData);
+    return {
+      private_key: jsonObject.private_key,
+      client_email: jsonObject.client_email,
+    };
+  }
+
+  async execute(env, connection, releaseConnection = true) {
+    console.error("here");
     let sql = await this.sql(connection);
     let binding = [];
     let id = 0;
+    var bindingSubmit = [];
     for (let key in this._binding) {
       id += 1;
       if (this._binding.hasOwnProperty(key)) {
-        sql = sql.replace(`:${key}`, `$${id}`);
+        sql = sql.replace(`:${key}`, `?`);
         binding.push(this._binding[key]);
+        bindingSubmit.push({
+          name: key,
+          parameterType: {
+            type: "STRING",
+          },
+          parameterValue: {
+            value: this._tree.find((val) => val._value == key)._field,
+          },
+        });
       }
     }
-    let { rows } = await connection.query({
-      text: sql,
-      values: binding,
+
+    const auth = new GoogleAuth({
+      scopes: "https://www.googleapis.com/auth/cloud-platform",
+      credentials: this.getGoogleCredentials(this.env),
     });
-    if (releaseConnection) {
-      release(connection);
+    const token = await auth.getAccessToken();
+    console.error(sql);
+    console.error(this);
+    const response = await fetch(
+      "https://bigquery.googleapis.com/bigquery/v2/projects/ecommerce-20231128-2/queries",
+      {
+        body: JSON.stringify({
+          query: sql,
+          queryParameters: bindingSubmit,
+          parameterMode: "POSITIONAL",
+          defaultDataset: {
+            datasetId: "ecommerce_dataset",
+            projectId: "ecommerce-20231128-2",
+          },
+        }),
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        method: "POST",
+      }
+    );
+    var obj = await response.json();
+    if (!obj.rows) {
+      obj.rows = [];
     }
-    return rows;
+    return obj.rows;
   }
 }
 
 class SelectQuery extends Query {
-  constructor() {
+  constructor(env) {
     super();
     this._table = undefined;
     this._alias = undefined;
-    this._select = new Select();
+    this._select = new Select(env);
     this._having = new Having(this);
     this._join = new Join(this);
     this._limit = new Limit();
     this._groupBy = new GroupBy();
     this._orderBy = new OrderBy();
+    this.env = env;
   }
 
   select(field, alias) {
@@ -604,9 +657,9 @@ class SelectQuery extends Query {
     if (!this._table) {
       throw Error("You must specific table by calling `from` method");
     }
-    let from = `"${this._table}"`;
+    let from = `${this._table}`;
     if (this._alias) {
-      from += ` AS "${this._alias}"`;
+      from += ` AS ${this._alias}`;
     }
     return [
       this._select.render().trim(),
@@ -625,59 +678,92 @@ class SelectQuery extends Query {
 
   async load(connection, releaseConnection = true) {
     this.limit(0, 1);
-    let rows = await this.execute(connection, releaseConnection);
+    let rows = await this.execute(this.env, connection, releaseConnection);
     return rows[0] || null;
   }
 
-  async execute(connection, releaseConnection = true) {
+  getGoogleCredentials(env) {
+    const base64Data = env.STORAGE_ADMIN_CREDENTIALS;
+    // Convert the base64 string back to a Buffer
+    const bufferData = Buffer.from(base64Data, "base64");
+
+    // Convert the Buffer back to a JSON string
+    const jsonData = bufferData.toString("utf-8");
+
+    // Parse the JSON string to get the JavaScript object
+    const jsonObject = JSON.parse(jsonData);
+    return {
+      private_key: jsonObject.private_key,
+      client_email: jsonObject.client_email,
+    };
+  }
+
+  async execute(env, connection, releaseConnection = true) {
     //if (connection.constructor.name === "BoundPool") {
     //  connection = await getConnection(connection);
     // }
-    // let sql = await this.sql(connection); 
+    let sql = await this.sql(connection);
     let binding = [];
     let i = 0;
+    var bindingSubmit = [];
     for (var key in this._binding) {
       i += 1;
       if (this._binding.hasOwnProperty(key)) {
-        sql = sql.replace(`:${key}`, `$${i}`);
+        sql = sql.replace(`:${key}`, `?`);
         binding.push(this._binding[key]);
+        bindingSubmit.push({
+          parameterType: {
+            type: isNaN(this._binding[key]) ? "STRING" : "NUMERIC",
+          },
+          parameterValue: {
+            value: this._binding[key],
+          },
+        });
       }
     }
-    try {
-      let { rows } = await connection.query({ text: sql, values: binding });
-      return rows;
-    } catch (e) {
-      if (connection.INTRANSACTION === true) {
-        throw e;
+
+    const auth = new GoogleAuth({
+      scopes: "https://www.googleapis.com/auth/cloud-platform",
+      credentials: this.getGoogleCredentials(this.env),
+    });
+    const token = await auth.getAccessToken();
+
+    const requestBody = JSON.stringify({
+      query: sql,
+      useLegacySql: false,
+      parameterMode: "POSITIONAL",
+      queryParameters: bindingSubmit,
+      defaultDataset: {
+        datasetId: "ecommerce_dataset",
+        projectId: "ecommerce-20231128-2",
+      },
+    });
+    console.error(requestBody);
+    const response = await fetch(
+      "https://bigquery.googleapis.com/bigquery/v2/projects/ecommerce-20231128-2/queries",
+      {
+        body: requestBody,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        method: "POST",
       }
-      if (e.code === "42703") {
-        this.removeOrderBy();
-        return await super.execute(connection, false);
-      } else if (e.code.toLowerCase() === "22p02") {
-        const countField = this._select._fields.find((f) =>
-          /COUNT\s*\(/i.test(f)
-        );
-        if (countField) {
-          let alias = countField.match(/(?<=as\s)(.*)/i);
-          if (alias) {
-            alias = alias[0].trim();
-            // Remove the single quote and double quote if any
-            alias = alias.replace(/'/g, "").replace(/"/g, "");
-          } else {
-            alias = "count";
-          }
-          return [{ [alias]: 0 }];
-        } else {
-          return [];
-        }
-      } else {
-        throw e;
-      }
-    } finally {
-      if (releaseConnection) {
-        release(connection);
-      }
+    );
+
+    var obj = await response.json();
+    console.error(obj)
+    if (!obj.rows) {
+      obj.rows = [];
     }
+    var retList=[];
+    obj.rows.forEach((row) => {
+      var retObj = {};
+      row.f.forEach((field, index) => {
+        retObj[obj.schema.fields[index].name] = field.v;
+      });
+      retList.push(retObj);
+    });
+    return retList;
   }
 
   clone() {
@@ -1017,8 +1103,8 @@ export { execute };
 export { sql };
 export { value };
 
-function select() {
-  let select = new SelectQuery();
+function select(env) {
+  let select = new SelectQuery(env);
   let args = [...arguments];
   if (args[0] === "*") {
     select.select("*");
@@ -1081,9 +1167,7 @@ async function rollback(connection) {
   connection.release();
 }
 
-function release(connection) {
-
-}
+function release(connection) {}
 
 async function execute(connection, query) {
   return await connection.query(query);

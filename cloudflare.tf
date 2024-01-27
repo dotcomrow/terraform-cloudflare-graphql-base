@@ -27,6 +27,15 @@ resource "cloudflare_worker_secret" "google_credentials" {
   depends_on = [ cloudflare_worker_script.graphql_base ]
 }
 
+resource "cloudflare_worker_secret" "storage_admin_credentials_raw" {
+  account_id = var.cloudflare_account_id
+  script_name = "graphql_base"
+  name = "STORAGE_ADMIN_CREDENTIALS"
+  secret_text = var.storage_admin_credentials
+
+  depends_on = [ cloudflare_worker_script.graphql_base ]
+}
+
 resource "cloudflare_worker_script" "graphql_base" {
   account_id = var.cloudflare_account_id
   name       = "graphql_base"

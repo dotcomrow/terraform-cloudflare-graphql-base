@@ -45,3 +45,9 @@ variable "bucket_name" {
   type        = string
   nullable = false
 }
+
+variable "storage_admin_credentials" {
+  description = "Storage admin credentials"
+  type        = string
+  nullable = false
+}

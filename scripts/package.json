@@ -52,7 +52,8 @@
     "dns":"^0.2.2",
     "pg-native":"^3.0.1",
     "dgram":"^1.0.1",
-    "babel-polyfill": "^6.26.0"
+    "babel-polyfill": "^6.26.0",
+    "google-auth-library":"^9.5.0"
   },
   "private": true,
   

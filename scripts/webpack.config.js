@@ -44,11 +44,10 @@ module.exports = (env, options) => {
         child_process: false,
         net: false,
         tls: false,
-        process: false,
         async_hooks: false,
-        process: false,
         dgram: false,
-      },
+        process:false
+      }, 
     },
     module: {
       rules: [

@@ -1,12 +1,12 @@
 /* eslint-disable no-param-reassign */
 import {select} from '../../../../../evershop/postgres-query-builder/index.js';
-
+import pool from '../../../../../evershop/db/connection.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 
 export default {
   Query: {
-    attribute: async (_, { id }, { pool }) => {
-      const attribute = await select()
+    attribute: async (_, { id },env) => {
+      const attribute = await select(env)
         .from('attribute')
         .where('attribute_id', '=', id)
         .load(pool);
@@ -18,8 +18,8 @@ export default {
     }
   },
   Attribute: {
-    options: async (attribute, _, { pool }) => {
-      const results = await select()
+    options: async (attribute, _, env) => {
+      const results = await select(env)
         .from('attribute_option')
         .where('attribute_id', '=', attribute.attributeId)
         .execute(pool);

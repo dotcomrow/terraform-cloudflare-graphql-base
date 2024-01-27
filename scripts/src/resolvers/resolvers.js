@@ -46,7 +46,7 @@ import * as Country from '../modules/base/graphql/types/Country/Country.resolver
 // import * as Province from '../modules/base/graphql/types/Province/Province.resolvers.js'
 // import * as Timezone from '../modules/base/graphql/types/Timezone/Timezone.resolvers.js'
 // import * as Url from '../modules/base/graphql/types/Url/Url.resolvers.js'
-// import * as Attribute from '../modules/catalog/graphql/types/Attribute/Attribute.resolvers.js'
+import * as Attribute from '../modules/catalog/graphql/types/Attribute/Attribute.resolvers.js'
 // import * as Category from '../modules/catalog/graphql/types/Category/Category.resolvers.js'
 // import * as Collection from '../modules/catalog/graphql/types/Collection/Collection.resolvers.js'
 // import * as FeaturedProduct from '../modules/catalog/graphql/types/FeaturedProduct/FeaturedProduct.resolvers.js'
@@ -92,7 +92,7 @@ returnResolvers.push(Country.default);
 // returnResolvers.push(Province.default);
 // returnResolvers.push(Timezone.default);
 // returnResolvers.push(Url.default);
-// returnResolvers.push(Attribute.default);
+returnResolvers.push(Attribute.default);
 // returnResolvers.push(Category.default);
 // returnResolvers.push(Collection.default);
 // returnResolvers.push(FeaturedProduct.default);

@@ -13,8 +13,8 @@ export default {
         return contries.filter((c) => list.includes(c.code));
       }
     },
-    allowedCountries: async () => {
-      const allowedCountries = await select('country')
+    allowedCountries: async (_, _args, env) => {
+      const allowedCountries = await select(env, 'country')
         .from('shipping_zone')
         .execute(pool);
       return contries.filter((c) =>
