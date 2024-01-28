@@ -13,7 +13,6 @@ class Select {
 
   select(field, alias) {
     // Resolve field name
-    console.log("select 16")
     let f = "";
     console.error(field)
     if (isValueASQL(field) || field === "*") {
@@ -610,7 +609,6 @@ class Query {
 
 class SelectQuery extends Query {
   constructor(env) {
-    console.log("selectquery 613")
     super(env);
     this._table = undefined;
     this._alias = undefined;
@@ -1038,7 +1036,6 @@ export { sql };
 export { value };
 
 function select(env) {
-  console.log("select 1039")
   let select = new SelectQuery(env);
   let args = [arguments];
   if (args.length === 1) {
