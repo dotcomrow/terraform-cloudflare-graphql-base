@@ -56,7 +56,7 @@ import * as FeaturedProduct from '../modules/catalog/graphql/types/FeaturedProdu
 // import * as Inventory from '../modules/catalog/graphql/types/Product/Inventory/Inventory.resolvers.js'
 // import * as ProductPrice from '../modules/catalog/graphql/types/Product/Price/ProductPrice.resolvers.js'
 // import * as Variant from '../modules/catalog/graphql/types/Product/Variant/Variant.resolvers.js'
-// import * as Product from '../modules/catalog/graphql/types/Product/Product.resolvers.js'
+import * as Product from '../modules/catalog/graphql/types/Product/Product.resolvers.js'
 // import * as Cart from '../modules/checkout/graphql/types/Cart/Cart.resolvers.js'
 // import * as Checkout from '../modules/checkout/graphql/types/Checkout/Checkout.resolvers.js'
 // import * as DateResolver from '../modules/checkout/graphql/types/Date/Date.resolvers.js'
@@ -102,7 +102,7 @@ returnResolvers.push(FeaturedProduct.default);
 // returnResolvers.push(Inventory.default);
 // returnResolvers.push(ProductPrice.default);
 // returnResolvers.push(Variant.default);
-// returnResolvers.push(Product.default);
+returnResolvers.push(Product.default);
 // returnResolvers.push(Cart.default);
 // returnResolvers.push(Checkout.default);
 // returnResolvers.push(DateResolver.default);

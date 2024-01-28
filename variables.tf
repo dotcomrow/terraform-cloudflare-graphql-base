@@ -51,3 +51,9 @@ variable "storage_admin_credentials" {
   type        = string
   nullable = false
 }
+
+variable "google_dataset" {
+  description = "Google dataset"
+  type        = string
+  nullable = false
+}

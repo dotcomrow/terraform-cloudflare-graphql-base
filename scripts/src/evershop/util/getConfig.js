@@ -9,7 +9,6 @@ import config from '../config.js';
  * @return  {any}                   The configuration value
  */
 function getConfig(path, defaultValue) {
-  console.log(config);
   return config.has(path) ? config.get(path) : defaultValue;
 }
 

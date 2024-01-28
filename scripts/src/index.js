@@ -33,7 +33,12 @@ export default {
       yoga = createYoga({
         schema,
         context: env,
-        logging: 'debug'
+        logging: 'debug',
+        cors: {
+          origin: env.CORS_DOMAINS,
+          credentials: true,
+          methods: ['POST']
+        }
       });
     }
 

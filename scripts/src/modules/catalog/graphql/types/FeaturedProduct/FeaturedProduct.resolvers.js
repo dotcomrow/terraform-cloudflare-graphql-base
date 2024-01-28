@@ -8,13 +8,13 @@ export default {
   Query: {
     featuredProducts: async (root, { limit = 4 }, env) => {
       const query = select(env, 'product.product_id')
-        .select(env, 'product.sku')
-        .select(env,'product.price')
-        .select(env,'product_description.product_description_id')
-        .select(env,'product_description.name')
-        .select(env,'product_description.url_key')
-        .select(env,'product.image')
-        .select(env,'SUM(cart_item.qty)', 'soldQty')
+        .select('product.sku')
+        .select('product.price')
+        .select('product_description.product_description_id')
+        .select('product_description.name')
+        .select('product_description.url_key')
+        .select('product.image')
+        .select('SUM(cart_item.qty)', 'soldQty')
         .from('product');
       query
         .leftJoin('product_description')

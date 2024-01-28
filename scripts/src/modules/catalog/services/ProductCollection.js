@@ -11,7 +11,8 @@ class ProductCollection {
     this.baseQuery = baseQuery;
   }
 
-  async init(args, { filters = [] }, { user }) {
+  async init(args, { filters = [] }, { user,env }) {
+    console.error(env)
     if (!user) {
       this.baseQuery.andWhere('product.status', '=', 1);
       if (getConfig('catalog.showOutOfStockProduct', false) === false) {
@@ -164,7 +165,7 @@ class ProductCollection {
     }
 
     // Attribute filter
-    const filterableAttributes = await select()
+    const filterableAttributes = await select(env)
       .from('attribute')
       .where('type', '=', 'select')
       .and('is_filterable', '=', 1)

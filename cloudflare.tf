@@ -58,6 +58,11 @@ resource "cloudflare_worker_script" "graphql_base" {
         text        =  var.google_project_id
     }
 
+    plain_text_binding {
+      namee = "GOOGLE_DATASET"
+      text = var.google_dataset
+    }
+
     r2_bucket_binding {
       name        = "SCHEMAS_BUCKET"
       bucket_name = var.bucket_name

@@ -1,14 +1,15 @@
 import {select} from '../../../../../evershop/postgres-query-builder/index.js';
-import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import buildUrl from '../../../../../evershop/router/buildUrl.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 import getProductsBaseQuery from '../../../services/getProductsBaseQuery.js';
 import ProductCollection from '../../../services/ProductCollection.js';
+import pool from '../../../../../evershop/db/connection.js';
 
 export default {
   Product: {
-    url: async (product, _, { pool }) => {
+    url: async (product, _, env) => {
       // Get the url rewrite for this product
-      const urlRewrite = await select()
+      const urlRewrite = await select(env)
         .from('url_rewrite')
         .where('entity_uuid', '=', product.uuid)
         .and('entity_type', '=', 'product')
@@ -21,8 +22,8 @@ export default {
     }
   },
   Query: {
-    product: async (_, { id }, { pool }) => {
-      const query = getProductsBaseQuery();
+    product: async (_, { id }, env) => {
+      const query = getProductsBaseQuery(env);
       query.where('product.product_id', '=', id);
       const result = await query.load(pool);
       if (!result) {
@@ -31,10 +32,10 @@ export default {
         return camelCase(result);
       }
     },
-    products: async (_, { filters = [] }, { user }) => {
+    products: async (_, { filters = [] }, { user, env }) => {
       const query = getProductsBaseQuery();
       const root = new ProductCollection(query);
-      await root.init({}, { filters }, { user });
+      await root.init({}, { filters }, { user, env });
       return root;
     }
   }
