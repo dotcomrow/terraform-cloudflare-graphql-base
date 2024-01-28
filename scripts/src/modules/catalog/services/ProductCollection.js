@@ -165,7 +165,9 @@ class ProductCollection {
     }
 
     // Attribute filter
-    const filterableAttributes = await select(env)
+    const copy = this.baseQuery.clone();
+    const filterableAttributes = await copy.select()
+      .limit(0, 1000)
       .from('attribute')
       .where('type', '=', 'select')
       .and('is_filterable', '=', true)
@@ -234,7 +236,8 @@ class ProductCollection {
       const copy = this.baseQuery.clone();
       // Get all group that have at lease 1 item visibile
       const visibleGroups = (
-        await select('variant_group_id')
+        await select(env, 'variant_group_id')
+          .limit(0, 1000)
           .from('variant_group')
           .where('visibility', '=', 't')
           .execute(pool)
@@ -243,12 +246,12 @@ class ProductCollection {
       if (visibleGroups) {
         // Get all invisible variants from current query
         copy
-          .select('bool_or(product.visibility)', 'sumv')
+          .select('logical_or(product.visibility)', 'sumv')
           .select('max(product.product_id)', 'product_id')
           .andWhere('product.variant_group_id', 'IN', visibleGroups);
         copy.groupBy('product.variant_group_id');
         copy.orderBy('product.variant_group_id', 'ASC');
-        copy.having('bool_or(product.visibility)', '=', 'f');
+        copy.having('logical_or(product.visibility)', '=', 'f');
         const invisibleIds = (await copy.execute(pool)).map(
           (v) => v.product_id
         );

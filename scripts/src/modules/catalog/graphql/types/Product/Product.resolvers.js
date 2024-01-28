@@ -33,7 +33,7 @@ export default {
       }
     },
     products: async (_, { filters = [] }, context) => {
-      const query = getProductsBaseQuery();
+      const query = getProductsBaseQuery(context);
       const root = new ProductCollection(query);
       const user= context.user;
       await root.init({}, { filters }, { user, context });

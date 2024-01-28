@@ -3,6 +3,7 @@ import {select} from '../../../evershop/postgres-query-builder/index.js';
 
 const getProductsBaseQuery = (env) => {
   const query = select(env).from('product');
+  query.limit(0, 1000);
   query
     .leftJoin('product_description')
     .on(
