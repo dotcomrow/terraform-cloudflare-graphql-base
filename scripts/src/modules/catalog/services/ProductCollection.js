@@ -11,8 +11,8 @@ class ProductCollection {
     this.baseQuery = baseQuery;
   }
 
-  async init(args, { filters = [] }, { user,env }) {
-    console.error(env)
+  async init(args, { filters = [] }, { user,context }) {
+    const env = context;
     if (!user) {
       this.baseQuery.andWhere('product.status', '=', 1);
       if (getConfig('catalog.showOutOfStockProduct', false) === false) {
