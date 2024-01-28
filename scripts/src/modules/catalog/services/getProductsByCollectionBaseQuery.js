@@ -1,7 +1,7 @@
-import {getProductsBaseQuery} from './getProductsBaseQuery.js';
+import getProductsBaseQuery from './getProductsBaseQuery.js';
 
-export const getProductsByCollectionBaseQuery = (collectionId) => {
-  const query = getProductsBaseQuery();
+export const getProductsByCollectionBaseQuery = (collectionId, env) => {
+  const query = getProductsBaseQuery(env);
   query
     .leftJoin('product_collection')
     .on('product_collection.product_id', '=', 'product.product_id')

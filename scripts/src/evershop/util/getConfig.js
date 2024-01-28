@@ -1,4 +1,4 @@
-import config from './config.json';
+import config from '../config.js';
 
 /**
  * Get the configuration value base on path
@@ -9,6 +9,7 @@ import config from './config.json';
  * @return  {any}                   The configuration value
  */
 function getConfig(path, defaultValue) {
+  console.log(config);
   return config.has(path) ? config.get(path) : defaultValue;
 }
 

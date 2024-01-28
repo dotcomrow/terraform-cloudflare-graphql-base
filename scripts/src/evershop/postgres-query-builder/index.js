@@ -549,7 +549,8 @@ class Query {
         binding.push(this._binding[key]);
         bindingSubmit.push({
           parameterType: {
-            type: isNaN(this._binding[key]) ? "STRING" : "NUMERIC",
+            type: (typeof this._binding[key] === 'boolean') ? "BOOL" : isNaN(this._binding[key]) ? 
+              "STRING" : "NUMERIC",
           },
           parameterValue: {
             value: this._binding[key],
@@ -726,7 +727,8 @@ class SelectQuery extends Query {
         binding.push(this._binding[key]);
         bindingSubmit.push({
           parameterType: {
-            type: isNaN(this._binding[key]) ? "STRING" : "NUMERIC",
+            type: (typeof this._binding[key] === 'boolean') ? "BOOL" : isNaN(this._binding[key]) ? 
+              "STRING" : "NUMERIC",
           },
           parameterValue: {
             value: this._binding[key],

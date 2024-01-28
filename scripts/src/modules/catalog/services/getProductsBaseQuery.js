@@ -1,8 +1,8 @@
 import {select} from '../../../evershop/postgres-query-builder/index.js';
 
 
-const getProductsBaseQuery = () => {
-  const query = select().from('product');
+const getProductsBaseQuery = (env) => {
+  const query = select(env).from('product');
   query
     .leftJoin('product_description')
     .on(

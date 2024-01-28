@@ -50,7 +50,8 @@
     "pg-native":"^3.0.1",
     "dgram":"^1.0.1",
     "babel-polyfill": "^6.26.0",
-    "google-auth-library":"^9.5.0"
+    "google-auth-library":"^9.5.0",
+    "config":"^3.3.3"
   },
   "private": true,
   

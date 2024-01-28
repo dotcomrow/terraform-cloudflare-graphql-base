@@ -21,8 +21,8 @@ export default {
     }
   },
   Collection: {
-    products: async (collection, { filters = [] }, { user }) => {
-      const query = getProductsByCollectionBaseQuery(collection.collectionId);
+    products: async (collection, { filters = [] }, env) => {
+      const query = getProductsByCollectionBaseQuery(collection.collectionId, env);
       const root = new ProductCollection(query);
       await root.init(collection, { filters }, { user });
       return root;
