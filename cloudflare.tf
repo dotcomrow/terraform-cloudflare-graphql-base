@@ -59,7 +59,7 @@ resource "cloudflare_worker_script" "graphql_base" {
     }
 
     plain_text_binding {
-      namee = "GOOGLE_DATASET"
+      name = "GOOGLE_DATASET"
       text = var.google_dataset
     }
 
