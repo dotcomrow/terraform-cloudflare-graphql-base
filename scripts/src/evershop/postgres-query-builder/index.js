@@ -571,8 +571,8 @@ class Query {
       parameterMode: "POSITIONAL",
       queryParameters: bindingSubmit,
       defaultDataset: {
-        datasetId: "ecommerce_dataset",
-        projectId: "ecommerce-20231128-2",
+        datasetId: env.GOOGLE_DATASET,
+        projectId: env.GOOGLE_PROJECT_ID,
       },
     });
     console.error(requestBody);
@@ -749,8 +749,8 @@ class SelectQuery extends Query {
       parameterMode: "POSITIONAL",
       queryParameters: bindingSubmit,
       defaultDataset: {
-        datasetId: "ecommerce_dataset",
-        projectId: "ecommerce-20231128-2",
+        datasetId: env.GOOGLE_DATASET,
+        projectId: env.GOOGLE_PROJECT_ID,
       },
     });
     console.error(requestBody);

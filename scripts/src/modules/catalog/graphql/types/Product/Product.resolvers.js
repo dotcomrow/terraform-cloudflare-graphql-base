@@ -32,10 +32,11 @@ export default {
         return camelCase(result);
       }
     },
-    products: async (_, { filters = [] }, { user, env }) => {
+    products: async (_, { filters = [] }, context) => {
       const query = getProductsBaseQuery();
       const root = new ProductCollection(query);
-      await root.init({}, { filters }, { user, env });
+      const user= context.user;
+      await root.init({}, { filters }, { user, context });
       return root;
     }
   }
