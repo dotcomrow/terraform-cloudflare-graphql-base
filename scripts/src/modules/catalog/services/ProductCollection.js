@@ -168,7 +168,7 @@ class ProductCollection {
     const filterableAttributes = await select(env)
       .from('attribute')
       .where('type', '=', 'select')
-      .and('is_filterable', '=', 1)
+      .and('is_filterable', '=', true)
       .execute(pool);
     // Attribute filters
     filters.forEach((filter) => {
@@ -285,7 +285,7 @@ class ProductCollection {
       operation: '=',
       value: limit.value
     });
-    this.baseQuery.limit(
+    totalQuery.limit(
       (page.value - 1) * parseInt(limit.value, 10),
       parseInt(limit.value, 10)
     );
