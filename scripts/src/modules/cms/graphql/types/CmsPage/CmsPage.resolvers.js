@@ -1,13 +1,14 @@
 import {select} from '../../../../../evershop/postgres-query-builder/index.js';
-import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import buildUrl from '../../../../../evershop/router/buildUrl.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 import { getCmsPagesBaseQuery } from '../../../services/getCmsPagesBaseQuery.js';
 import CMSPageCollection from '../../../services/CMSPageCollection.js';
+import pool from '../../../../../evershop/db/connection.js';
 
 export default {
   Query: {
-    cmsPage: async (root, { id }, { pool }) => {
-      const query = select().from('cms_page');
+    cmsPage: async (root, { id }, env) => {
+      const query = select(env).from('cms_page');
       query
         .leftJoin('cms_page_description')
         .on(
@@ -20,10 +21,10 @@ export default {
       const page = await query.load(pool);
       return page ? camelCase(page) : null;
     },
-    cmsPages: async (_, { filters = [] }, { user }) => {
-      const query = getCmsPagesBaseQuery();
+    cmsPages: async (_, { filters = [] }, context) => {
+      const query = getCmsPagesBaseQuery(context);
       const root = new CMSPageCollection(query);
-      await root.init({}, { filters }, { user });
+      await root.init({}, { filters }, context);
       return root;
     }
   },

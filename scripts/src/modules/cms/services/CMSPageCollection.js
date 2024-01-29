@@ -6,9 +6,10 @@ class CMSPageCollection {
     this.baseQuery = baseQuery;
   }
 
-  async init(args, { filters = [] }, { user }) {
+  async init(args, { filters = [] }, context) {
+    const user = context.user;
     if (!user) {
-      this.baseQuery.andWhere('cms_page.status', '=', 't');
+      this.baseQuery.andWhere('cms_page.status', '=', true);
     }
     const currentFilters = [];
 

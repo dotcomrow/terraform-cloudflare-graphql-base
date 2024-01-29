@@ -85,7 +85,6 @@ class CollectionCollection {
       (page.value - 1) * parseInt(limit.value, 10),
       parseInt(limit.value, 10)
     );
-    console.error('limit', this.baseQuery.limit())
     this.currentFilters = currentFilters;
     this.totalQuery = totalQuery;
   }
