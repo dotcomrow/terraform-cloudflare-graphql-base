@@ -1,4 +1,4 @@
-import getConfig from '@evershop/evershop/src/lib/util/getConfig.js';
+import getConfig from '../../../../../evershop/util/getConfig.js';
 
 export default {
   Setting: {
