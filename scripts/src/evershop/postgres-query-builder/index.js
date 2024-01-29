@@ -47,7 +47,7 @@ class Select {
   }
 
   clone() {
-    let cp = new select();
+    let cp = new Select();
     cp._fields = this._fields;
     return cp;
   }
@@ -671,7 +671,7 @@ class SelectQuery extends Query {
 
   sql() {
     if (!this._table) {
-      throw Error("You must specific table by calling `from` method");
+      throw Error("You must specify table by calling `from` method");
     }
     let from = `${this._table}`;
     if (this._alias) {
