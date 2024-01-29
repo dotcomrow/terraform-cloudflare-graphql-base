@@ -1,9 +1,10 @@
 import {select} from '../../../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../../../evershop/db/connection.js';
 
 export default {
   Query: {
-    setting: async (root, _, { pool }) => {
-      const setting = await select().from('setting').execute(pool);
+    setting: async (root, _, env) => {
+      const setting = await select(env).limit(0,1000).from('setting').execute(pool);
       return setting;
     }
   },

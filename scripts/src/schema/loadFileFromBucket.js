@@ -9,8 +9,6 @@ const loadFileFromBucket = async (env, schemaFile) => {
             return (await fetch("https://storage.googleapis.com/stuff-bucket-schemas/graphql_schema.json")).text();
         if (schemaFile == "graphql_schema_admin.json")
             return (await fetch("https://storage.googleapis.com/stuff-bucket-schemas/graphql_schema_admin.json")).text();
-        if (schemaFile == "config.json")
-            return (await fetch("https://storage.googleapis.com/stuff-bucket-schemas/config.json")).text();
     }
   
 }
