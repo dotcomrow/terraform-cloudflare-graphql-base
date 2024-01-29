@@ -38,7 +38,7 @@ import * as Cart from '../modules/checkout/graphql/types/Cart/Cart.resolvers.js'
 import * as Checkout from '../modules/checkout/graphql/types/Checkout/Checkout.resolvers.js'
 import * as DateResolver from '../modules/checkout/graphql/types/Date/Date.resolvers.js'
 import * as Price from '../modules/checkout/graphql/types/Price/Price.resolvers.js'
-// import * as ShippingMethod from '../modules/checkout/graphql/types/ShippingMethod/ShippingMethod.resolvers.js'
+import * as ShippingMethod from '../modules/checkout/graphql/types/ShippingMethod/ShippingMethod.resolvers.js'
 // import * as ShippingZone from '../modules/checkout/graphql/types/ShippingZone/ShippingZone.resolvers.js'
 import * as Weight from '../modules/checkout/graphql/types/Weight/Weight.resolvers.js'
 // import * as CmsPage from '../modules/cms/graphql/types/CmsPage/CmsPage.resolvers.js'
@@ -84,7 +84,7 @@ returnResolvers.push(Cart.default);
 returnResolvers.push(Checkout.default);
 returnResolvers.push(DateResolver.default);
 returnResolvers.push(Price.default);
-// returnResolvers.push(ShippingMethod.default);
+returnResolvers.push(ShippingMethod.default);
 // returnResolvers.push(ShippingZone).default;
 returnResolvers.push(Weight.default);
 // returnResolvers.push(CmsPage.default);

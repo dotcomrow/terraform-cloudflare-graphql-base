@@ -4,8 +4,9 @@ import pool from '../../../../../evershop/db/connection.js';
 
 export default {
   Query: {
-    shippingMethods: async () => {
-      const shippingMethods = await select()
+    shippingMethods: async (val, _, env) => {
+      const shippingMethods = await select(env)
+        .limit(0, 1000)
         .from('shipping_method')
         .orderBy('shipping_method_id', 'DESC')
         .execute(pool);
