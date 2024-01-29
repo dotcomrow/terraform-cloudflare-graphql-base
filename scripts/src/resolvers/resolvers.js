@@ -50,7 +50,7 @@ import * as Attribute from '../modules/catalog/graphql/types/Attribute/Attribute
 import * as Category from '../modules/catalog/graphql/types/Category/Category.resolvers.js'
 import * as Collection from '../modules/catalog/graphql/types/Collection/Collection.resolvers.js'
 import * as FeaturedProduct from '../modules/catalog/graphql/types/FeaturedProduct/FeaturedProduct.resolvers.js'
-// import * as ProductAttribute from '../modules/catalog/graphql/types/Product/Attribute/ProductAttribute.resolvers.js'
+import * as ProductAttribute from '../modules/catalog/graphql/types/Product/Attribute/ProductAttribute.resolvers.js'
 // import * as CustomOption from '../modules/catalog/graphql/types/Product/CustomOption/CustomOption.resolvers.js'
 // import * as ProductImage from '../modules/catalog/graphql/types/Product/Image/ProductImage.resolvers.js'
 // import * as Inventory from '../modules/catalog/graphql/types/Product/Inventory/Inventory.resolvers.js'
@@ -96,7 +96,7 @@ returnResolvers.push(Attribute.default);
 returnResolvers.push(Category.default);
 returnResolvers.push(Collection.default);
 returnResolvers.push(FeaturedProduct.default);
-// returnResolvers.push(ProductAttribute.default);
+returnResolvers.push(ProductAttribute.default);
 // returnResolvers.push(CustomOption.default);
 // returnResolvers.push(ProductImage.default);
 // returnResolvers.push(Inventory.default);
