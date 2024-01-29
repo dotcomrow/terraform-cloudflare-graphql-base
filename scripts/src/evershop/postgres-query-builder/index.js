@@ -554,7 +554,7 @@ class Query {
         bindingSubmit.push({
           parameterType: {
             type: (typeof this._binding[key] === 'boolean') ? "BOOL" : isNaN(this._binding[key]) ? 
-               "STRING" : "NUMERIC",
+               "STRING" : (this._binding[key].length == 0) ? "STRING" : "NUMERIC",
           },
           parameterValue: {
             value: this._binding[key],

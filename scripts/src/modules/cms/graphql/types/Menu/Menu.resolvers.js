@@ -1,11 +1,13 @@
 import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 import {value} from '../../../../../evershop/postgres-query-builder/index.js';
-import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import buildUrl from '../../../../../evershop/router/buildUrl.js';
+import pool from '../../../../../evershop/db/connection.js';
 
 export default {
   Query: {
-    menu: async (root, _, { pool }) => {
-      const query = select('name')
+    menu: async (root, _, env) => {
+      const query = select(env, 'name')
+        .limit(0, 1000)
         .select('uuid')
         .select('request_path')
         .select('url_key')
@@ -18,8 +20,8 @@ export default {
         .on('url.entity_uuid', '=', 'cat.uuid')
         .and('url.entity_type', '=', value('category'));
       query
-        .where('cat.status', '=', 1)
-        .and('cat.include_in_nav', '=', 1)
+        .where('cat.status', '=', true)
+        .and('cat.include_in_nav', '=', true)
         .and('des.url_key', 'IS NOT NULL', null)
         .and('des.url_key', '!=', '');
 

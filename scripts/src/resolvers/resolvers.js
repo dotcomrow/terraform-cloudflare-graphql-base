@@ -42,7 +42,7 @@ import * as ShippingMethod from '../modules/checkout/graphql/types/ShippingMetho
 import * as ShippingZone from '../modules/checkout/graphql/types/ShippingZone/ShippingZone.resolvers.js'
 import * as Weight from '../modules/checkout/graphql/types/Weight/Weight.resolvers.js'
 import * as CmsPage from '../modules/cms/graphql/types/CmsPage/CmsPage.resolvers.js'
-// import * as Menu from '../modules/cms/graphql/types/Menu/Menu.resolvers.js'
+import * as Menu from '../modules/cms/graphql/types/Menu/Menu.resolvers.js'
 // import * as PageInfo from '../modules/cms/graphql/types/PageInfo/PageInfo.resolvers.js'
 // import * as ThemeConfig from '../modules/cms/graphql/types/ThemeConfig/ThemeConfig.resolvers.js'
 // import * as CODSetting from '../modules/cod/graphql/types/CODSetting/CODSetting.resolvers.js'
@@ -88,7 +88,7 @@ returnResolvers.push(ShippingMethod.default);
 returnResolvers.push(ShippingZone.default);
 returnResolvers.push(Weight.default);
 returnResolvers.push(CmsPage.default);
-// returnResolvers.push(Menu.default);
+returnResolvers.push(Menu.default);
 // returnResolvers.push(PageInfo.default);
 // returnResolvers.push(ThemeConfig.default);
 // returnResolvers.push(CODSetting.default);
