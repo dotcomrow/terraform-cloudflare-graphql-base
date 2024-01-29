@@ -1,7 +1,5 @@
 import { createNewCart as create } from './cart/Cart.js';
 
-export default exports;
-
 /**
  * This function return a Cart object by the session ID and the customer object
  * Use CartFactory.getCart() instead.

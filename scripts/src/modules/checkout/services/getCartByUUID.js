@@ -7,7 +7,7 @@ export default exports;
  * @param {*} id
  * @returns {Promise<Cart>}
  */
-export const getCartByUUID = async (uuid) => {
-  const cart = await getCart(uuid);
+export const getCartByUUID = async (env, uuid) => {
+  const cart = await getCart(env, uuid);
   return cart;
 };

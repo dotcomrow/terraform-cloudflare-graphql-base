@@ -1,13 +1,13 @@
 import {select} from '../../../../../evershop/postgres-query-builder/index.js';
-import { buildUrl } from '../../../../../evershop/router/buildUrl.js';
+import buildUrl from '../../../../../evershop/router/buildUrl.js';
 import camelCase from '../../../../../evershop/util/camelCase.js';
 import { getCartByUUID } from '../../../services/getCartByUUID.js';
 
 export default {
   Query: {
-    cart: async (_, { id }, { cartId }) => {
+    cart: async (_, { id }, context) => {
       try {
-        const cart = await getCartByUUID(id || cartId);
+        const cart = await getCartByUUID(context, id || context.cartId);
         return camelCase(cart.exportData());
       } catch (error) {
         return null;
@@ -22,15 +22,15 @@ export default {
         removeApi: buildUrl('removeMineCartItem', { item_id: item.uuid })
       }));
     },
-    shippingAddress: async ({ shippingAddressId }, _, { pool }) => {
-      const address = await select()
+    shippingAddress: async ({ shippingAddressId }, _,env) => {
+      const address = await select(env)
         .from('cart_address')
         .where('cart_address_id', '=', shippingAddressId)
         .load(pool);
       return address ? camelCase(address) : null;
     },
-    billingAddress: async ({ billingAddressId }, _, { pool }) => {
-      const address = await select()
+    billingAddress: async ({ billingAddressId }, _, env) => {
+      const address = await select(env)
         .from('cart_address')
         .where('cart_address_id', '=', billingAddressId)
         .load(pool);

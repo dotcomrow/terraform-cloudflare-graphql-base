@@ -106,12 +106,12 @@ class Cart extends DataObject {
     }
   }
 
-  async createItem(productID, qty) {
+  async createItem(env, productID, qty) {
     // Make sure the qty is a number and greater than 0
     if (typeof qty !== 'number' || qty <= 0) {
       throw new Error('Invalid quantity');
     }
-    const productQuery = getProductsBaseQuery();
+    const productQuery = getProductsBaseQuery(env);
     const product = await productQuery
       .where('product_id', '=', productID)
       .load(pool);
@@ -168,13 +168,13 @@ class Cart extends DataObject {
 
 export default {
   Cart,
-  createNewCart: async (initialData) => {
+  createNewCart: async (env, initialData) => {
     const cart = new Cart(initialData);
     await cart.build();
     return cart;
   },
-  getCart: async (uuid) => {
-    const cart = await select()
+  getCart: async (env, uuid) => {
+    const cart = await select(env)
       .from('cart')
       .where('uuid', '=', uuid)
       .load(pool);
@@ -183,7 +183,7 @@ export default {
     }
     const cartObject = new Cart(cart);
     // Get the cart items
-    const items = await select()
+    const items = await select(env)
       .from('cart_item')
       .where('cart_id', '=', cart.cart_id)
       .execute(pool);
