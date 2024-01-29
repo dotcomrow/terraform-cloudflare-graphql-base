@@ -599,6 +599,9 @@ class Query {
     obj.rows.forEach((row) => {
       var retObj = {};
       row.f.forEach((field, index) => {
+        if (field.v === 'true' || field.v === 'false') {
+          field.v = (field.v === 'true') ? true : false;
+        }
         retObj[obj.schema.fields[index].name] = field.v;
       });
       retList.push(retObj);
