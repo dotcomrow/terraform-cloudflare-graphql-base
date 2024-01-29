@@ -69,9 +69,9 @@ resource "cloudflare_worker_script" "graphql_base" {
     }
 }
 
-output "api_gateway_namespace_id" {
-  value = cloudflare_workers_kv_namespace.mapping.id
-}
+# output "api_gateway_namespace_id" {
+#   value = cloudflare_workers_kv_namespace.mapping.id
+# }
 
 # resource "cloudflare_d1_database" "batch_args_db" {
 #   account_id = var.cloudflare_account_id
