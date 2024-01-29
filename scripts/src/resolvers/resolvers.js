@@ -44,7 +44,7 @@ import * as Weight from '../modules/checkout/graphql/types/Weight/Weight.resolve
 import * as CmsPage from '../modules/cms/graphql/types/CmsPage/CmsPage.resolvers.js'
 import * as Menu from '../modules/cms/graphql/types/Menu/Menu.resolvers.js'
 import * as PageInfo from '../modules/cms/graphql/types/PageInfo/PageInfo.resolvers.js'
-// import * as ThemeConfig from '../modules/cms/graphql/types/ThemeConfig/ThemeConfig.resolvers.js'
+import * as ThemeConfig from '../modules/cms/graphql/types/ThemeConfig/ThemeConfig.resolvers.js'
 // import * as CODSetting from '../modules/cod/graphql/types/CODSetting/CODSetting.resolvers.js'
 // import * as Customer from '../modules/customer/graphql/types/Customer/Customer.resolvers.js'
 // import * as CustomerSetting from '../modules/customer/graphql/types/Customer/CustomerSetting.resolvers.js'
@@ -90,7 +90,7 @@ returnResolvers.push(Weight.default);
 returnResolvers.push(CmsPage.default);
 returnResolvers.push(Menu.default);
 returnResolvers.push(PageInfo.default);
-// returnResolvers.push(ThemeConfig.default);
+returnResolvers.push(ThemeConfig.default);
 // returnResolvers.push(CODSetting.default);
 // returnResolvers.push(Customer.default);
 // returnResolvers.push(CustomerSetting.default);

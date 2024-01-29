@@ -13,9 +13,9 @@ resource "cloudflare_worker_route" "graphql_base_route" {
   script_name = cloudflare_worker_script.graphql_base.name
 }
 
-resource "cloudflare_workers_kv_namespace" "mapping" {
+resource "cloudflare_workers_kv_namespace" "config" {
   account_id = var.cloudflare_account_id
-  title      = "graphql_base_mapping"
+  title      = "CONFIG"
 }
 
 resource "cloudflare_worker_secret" "google_credentials" {
@@ -44,8 +44,8 @@ resource "cloudflare_worker_script" "graphql_base" {
   module = true
 
     kv_namespace_binding {
-        name         = "MAPPING"
-        namespace_id = cloudflare_workers_kv_namespace.mapping.id
+        name         = "CONFIG"
+        namespace_id = cloudflare_workers_kv_namespace.config.id
     }
 
     plain_text_binding {

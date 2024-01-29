@@ -1,7 +1,7 @@
 import { createYoga, createSchema } from "graphql-yoga";
 import { serializeError } from "serialize-error";
 import resolvers from "./resolvers/resolvers.js";
-import typeDefs from "./schema/typeDefs.js";
+import loadFileFromBucket from "./schema/loadFileFromBucket.js";
 import { GraphQLSchema, 
   GraphQLObjectType,
   GraphQLString, 
@@ -18,7 +18,7 @@ var yoga = undefined;
 export default {
   async fetch(request, env, ctx) {
     if (!schema) {
-      var schemaString = await typeDefs(env, 'graphql_schema.json');
+      var schemaString = await loadFileFromBucket(env, 'graphql_schema.json');
       var schemaObj = buildClientSchema(JSON.parse(schemaString));
       var sdlString = printSchema(schemaObj);
 
@@ -28,6 +28,8 @@ export default {
         context: env,
       });
     }
+
+    let merged = {...env, ...env.CONFIG};
 
     if (!yoga) {
       yoga = createYoga({
