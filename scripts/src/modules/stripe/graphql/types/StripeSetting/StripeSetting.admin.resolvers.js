@@ -3,7 +3,7 @@ import getConfig from '../../../../../evershop/util/getConfig.js';
 export default {
   Setting: {
     stripePublishableKey: (setting) => {
-      const stripeConfig = getConfig('system.stripe', {});
+      const stripeConfig = getConfig(env,'system.stripe', {});
       if (stripeConfig.publishableKey) {
         return stripeConfig.publishableKey;
       }
@@ -17,7 +17,7 @@ export default {
       }
     },
     stripeSecretKey: (setting, _, { user }) => {
-      const stripeConfig = getConfig('system.stripe', {});
+      const stripeConfig = getConfig(env,'system.stripe', {});
       if (stripeConfig.secretKey) {
         return `${stripeConfig.secretKey.substr(
           0,
@@ -38,7 +38,7 @@ export default {
       }
     },
     stripeEndpointSecret: (setting, _, { user }) => {
-      const stripeConfig = getConfig('system.stripe', {});
+      const stripeConfig = getConfig(env,'system.stripe', {});
       if (stripeConfig.endpointSecret) {
         return `${stripeConfig.endpointSecret.substr(
           0,

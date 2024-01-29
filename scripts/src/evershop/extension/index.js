@@ -9,7 +9,7 @@ let extensions = [];
 
 function loadExtensions() {
   const coreModules = getCoreModules();
-  const list = getConfig('system.extensions', []);
+  const list = getConfig(env,'system.extensions', []);
   const extensions = [];
   list.forEach((extension) => {
     if (

@@ -26,7 +26,7 @@ export const registerDefaultCalculators = function registerDefaultCalculators() 
       items.forEach((item, index) => {
         let sharedDiscount = 0;
         if (index === items.length - 1) {
-          const precision = getConfig('pricing.precision', '2');
+          const precision = getConfig(env,'pricing.precision', '2');
           const precisionFix = parseInt(`1${'0'.repeat(precision)}`, 10);
           sharedDiscount =
             (cartDiscountAmount * precisionFix -
@@ -78,7 +78,7 @@ export const registerDefaultCalculators = function registerDefaultCalculators() 
       items.forEach((item, index) => {
         let sharedDiscount = 0;
         if (index === items.length - 1) {
-          const precision = getConfig('pricing.precision', '2');
+          const precision = getConfig(env,'pricing.precision', '2');
           const precisionFix = parseInt(`1${'0'.repeat(precision)}`, 10);
           sharedDiscount =
             (cartDiscountAmount * precisionFix -

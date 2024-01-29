@@ -18,7 +18,7 @@ ajvErrors(ajv);
  * This function validates the address using the schema defined in the configuration {customer: {addressSchema: { ... }}}
  */
 export const validateAddress = function validateAddress(address) {
-  const addressSchema = getConfig('customer.addressSchema', undefined);
+  const addressSchema = getConfig(env,'customer.addressSchema', undefined);
   if (!addressSchema) {
     return true;
   }

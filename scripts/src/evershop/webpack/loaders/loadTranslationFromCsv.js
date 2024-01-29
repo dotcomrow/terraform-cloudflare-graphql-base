@@ -7,7 +7,7 @@ import error from '../../lib/log/debuger.js';
 
 export const loadCsvTranslationFiles = async function loadCsvTranslationFiles() {
   try {
-    const language = getConfig('shop.language', 'en');
+    const language = getConfig(env,'shop.language', 'en');
     const folderPath = path.resolve(
       CONSTANTS.ROOTPATH,
       'translations',

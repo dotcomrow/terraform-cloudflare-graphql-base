@@ -8,7 +8,14 @@ import config from '../config.js';
  *
  * @return  {any}                   The configuration value
  */
-function getConfig(path, defaultValue) {
+
+let configObj = null;
+
+function getConfig(env, path, defaultValue) {
+  if (!configObj) {
+    configObj = new config(env);
+    console.error('configObj', configObj);
+  }
   return config.has(path) ? config.get(path) : defaultValue;
 }
 

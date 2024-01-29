@@ -8,8 +8,8 @@ export const toPrice = function toPrice(value, forDisplay = false) {
   if (Number.isNaN(price)) {
     throw new Error('Price is not a number');
   }
-  const rounding = getConfig('pricing.rounding', 'round');
-  const precision = getConfig('pricing.precision', 2);
+  const rounding = getConfig(env,'pricing.rounding', 'round');
+  const precision = getConfig(env,'pricing.precision', 2);
   const precisionFix = parseInt(`1${'0'.repeat(precision)}`, 10);
   switch (rounding) {
     case 'up':
@@ -28,8 +28,8 @@ export const toPrice = function toPrice(value, forDisplay = false) {
   if (!forDisplay) {
     return price;
   } else {
-    const currency = getConfig('shop.currency', 'USD');
-    const language = getConfig('shop.language', 'en');
+    const currency = getConfig(env,'shop.currency', 'USD');
+    const language = getConfig(env,'shop.language', 'en');
     return new Intl.NumberFormat(language, {
       style: 'currency',
       currency

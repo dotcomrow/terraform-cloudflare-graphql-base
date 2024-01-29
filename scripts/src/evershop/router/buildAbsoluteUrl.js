@@ -17,7 +17,7 @@ export default exports = {};
  */
 export const buildAbsoluteUrl = (routeId, params = {}) => {
   const url = buildUrl(routeId, params).replace(/^\/|\/$/g, '');
-  const homeUrl = getConfig('shop.homeUrl', `http://localhost:${port}`).replace(
+  const homeUrl = getConfig(env,'shop.homeUrl', `http://localhost:${port}`).replace(
     /^\/|\/$/g,
     ''
   );

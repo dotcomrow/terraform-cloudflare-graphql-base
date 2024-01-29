@@ -3,7 +3,7 @@ import getConfig from '../../../../../evershop/util/getConfig.js';
 export default {
   Setting: {
     stripePaymentStatus: (setting) => {
-      const stripeConfig = getConfig('system.stripe', {});
+      const stripeConfig = getConfig(env,'system.stripe', {});
       if (stripeConfig.status) {
         return stripeConfig.status;
       }
@@ -27,7 +27,7 @@ export default {
       }
     },
     stripePublishableKey: (setting) => {
-      const stripeConfig = getConfig('system.stripe', {});
+      const stripeConfig = getConfig(env,'system.stripe', {});
       if (stripeConfig.publishableKey) {
         return stripeConfig.publishableKey;
       }

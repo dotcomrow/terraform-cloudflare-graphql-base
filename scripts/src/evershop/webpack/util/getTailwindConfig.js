@@ -11,7 +11,7 @@ export const getTailwindConfig = function getTailwindConfig(route) {
   let tailwindConfig = {};
   if (!route.isAdmin) {
     // Get the current theme
-    const theme = getConfig('system.theme');
+    const theme = getConfig(env,'system.theme');
     if (
       theme &&
       fs.existsSync(join(CONSTANTS.THEMEPATH, theme, 'tailwind.config.js'))

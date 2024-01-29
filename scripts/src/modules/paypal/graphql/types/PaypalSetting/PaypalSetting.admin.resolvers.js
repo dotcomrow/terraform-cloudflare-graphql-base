@@ -3,7 +3,7 @@ import getConfig from '../../../../../evershop/util/getConfig.js';
 export default {
   Setting: {
     paypalPaymentStatus: (setting) => {
-      const paypalConfig = getConfig('system.paypal', {});
+      const paypalConfig = getConfig(env,'system.paypal', {});
       if (paypalConfig.status) {
         return paypalConfig.status;
       }
@@ -27,7 +27,7 @@ export default {
       }
     },
     paypalClientId: (setting) => {
-      const paypalConfig = getConfig('system.paypal', {});
+      const paypalConfig = getConfig(env,'system.paypal', {});
       if (paypalConfig.clientId) {
         return paypalConfig.clientId;
       }
@@ -39,7 +39,7 @@ export default {
       }
     },
     paypalClientSecret: (setting, _, { user }) => {
-      const paypalConfig = getConfig('system.paypal', {});
+      const paypalConfig = getConfig(env,'system.paypal', {});
       if (paypalConfig.clientSecret) {
         return '*******************************';
       }
@@ -57,7 +57,7 @@ export default {
       }
     },
     paypalWebhookSecret: (setting, _, { user }) => {
-      const paypalConfig = getConfig('system.paypal', {});
+      const paypalConfig = getConfig(env,'system.paypal', {});
       if (paypalConfig.webhookSecret) {
         return '*******************************';
       }

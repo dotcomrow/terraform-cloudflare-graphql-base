@@ -9,7 +9,7 @@ export default {
   Product: {
     price: async (product, _, { user }) => {
       const price = parseFloat(product.price);
-      const taxConfigDisplay = getConfig(
+      const taxConfigDisplay = getConfig(env,
         'pricing.tax.display_catalog_price_including_tax',
         false
       );

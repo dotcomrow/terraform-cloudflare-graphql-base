@@ -1,6 +1,6 @@
 class config {
-    constructor() {
-        this.props = {};
+    constructor(env) {
+        this.props = env.CONFIG;
     }
 
     has(prop) {
@@ -10,10 +10,6 @@ class config {
     get(prop) {
         return this.props[prop];
     }
-
-    set(prop, value) {
-        this.props[prop] = value;
-    }
 }
 
-export default new config();
+export default config;

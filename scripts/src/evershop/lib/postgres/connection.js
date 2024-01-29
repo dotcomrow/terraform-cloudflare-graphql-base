@@ -6,16 +6,16 @@ import getConfig from '../../util/getConfig.js';
 
 // Use env for the database connection, maintain the backward compatibility
 const connectionSetting = {
-  host: process.env.DB_HOST || getConfig('system.database.host'),
-  port: process.env.DB_PORT || getConfig('system.database.port'),
-  user: process.env.DB_USER || getConfig('system.database.user'),
-  password: process.env.DB_PASSWORD || getConfig('system.database.password'),
-  database: process.env.DB_NAME || getConfig('system.database.database'),
+  host: process.env.DB_HOST || getConfig(env,'system.database.host'),
+  port: process.env.DB_PORT || getConfig(env,'system.database.port'),
+  user: process.env.DB_USER || getConfig(env,'system.database.user'),
+  password: process.env.DB_PASSWORD || getConfig(env,'system.database.password'),
+  database: process.env.DB_NAME || getConfig(env,'system.database.database'),
   max: 20
 };
 
 // Support SSL
-const sslMode = process.env.DB_SSLMODE || getConfig('system.database.ssl_mode');
+const sslMode = process.env.DB_SSLMODE || getConfig(env,'system.database.ssl_mode');
 switch (sslMode) {
   case 'disable': {
     connectionSetting.ssl = false;
@@ -58,7 +58,7 @@ switch (sslMode) {
 const pool = new Pool(connectionSetting);
 // Set the timezone
 pool.on('connect', (client) => {
-  const timeZone = getConfig('shop.timezone', 'UTC');
+  const timeZone = getConfig(env,'shop.timezone', 'UTC');
   client.query(`SET TIMEZONE TO "${timeZone}";`);
 });
 

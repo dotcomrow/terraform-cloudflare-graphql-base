@@ -16,7 +16,7 @@ export const deleteFile = async (path) => {
     'fileDeleter',
     localFileDeleter,
     {
-      config: getConfig('system.file_storage')
+      config: getConfig(env,'system.file_storage')
     },
     (value) =>
       // The value must be an object with an delete method

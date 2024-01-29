@@ -4,7 +4,7 @@ import { generateFileName } from './generateFileName';
 import customMemoryStorage from './CustomMemoryStorage';
 
 function fileFilter(request, file, cb) {
-  const allowedMimeTypes = getConfig('system.upload_allowed_mime_types', [
+  const allowedMimeTypes = getConfig(env,'system.upload_allowed_mime_types', [
     'image/jpeg',
     'image/png',
     'image/gif',

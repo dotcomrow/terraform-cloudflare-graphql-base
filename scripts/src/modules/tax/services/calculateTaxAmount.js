@@ -5,9 +5,9 @@ export const calculateTaxAmount = function calculateTaxAmount(
   price,
   quantity
 ) {
-  const rounding = getConfig('pricing.tax.rounding', 'round');
-  const roundingLevel = getConfig('pricing.tax.round_level', 'unit');
-  const precision = getConfig('pricing.tax.precision', '2');
+  const rounding = getConfig(env,'pricing.tax.rounding', 'round');
+  const roundingLevel = getConfig(env,'pricing.tax.round_level', 'unit');
+  const precision = getConfig(env,'pricing.tax.precision', '2');
   const precisionFix = parseInt(`1${'0'.repeat(precision)}`, 10);
 
   // Calculate the total price before tax

@@ -85,8 +85,8 @@ export default exports = {};
 export const createOrder = async function createOrder(cart) {
   // Start creating order
   const connection = await getConnection(pool);
-  const shipmentStatusList = getConfig('oms.order.shipmentStatus', {});
-  const paymentStatusList = getConfig('oms.order.paymentStatus', {});
+  const shipmentStatusList = getConfig(env,'oms.order.shipmentStatus', {});
+  const paymentStatusList = getConfig(env,'oms.order.paymentStatus', {});
   try {
     await startTransaction(connection);
 

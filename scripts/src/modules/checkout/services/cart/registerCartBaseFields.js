@@ -37,7 +37,7 @@ export const registerCartBaseFields = function registerCartBaseFields() {
       key: 'currency',
       resolvers: [
         async function resolver() {
-          const currency = getConfig('shop.currency', 'USD');
+          const currency = getConfig(env,'shop.currency', 'USD');
           return currency;
         }
       ]

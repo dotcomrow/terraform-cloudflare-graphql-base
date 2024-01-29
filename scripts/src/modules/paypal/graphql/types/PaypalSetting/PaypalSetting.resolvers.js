@@ -13,7 +13,7 @@ export default {
       }
     },
     paypalEnvironment: (setting) => {
-      const paypalConfig = getConfig('system.paypal', {});
+      const paypalConfig = getConfig(env,'system.paypal', {});
       if (paypalConfig.environment) {
         return paypalConfig.environment;
       }

@@ -12,6 +12,6 @@ export default {
         return ['US'];
       }
     },
-    weightUnit: () => getConfig('shop.weightUnit', 'kg')
+    weightUnit: () => getConfig(env,'shop.weightUnit', 'kg')
   }
 };

@@ -12,8 +12,8 @@ export const getSessionConfig = (cookieSecret) => {
     cookie: {
       maxAge: 24 * 60 * 60 * 1000
     },
-    resave: getConfig('system.session.resave', false),
-    saveUninitialized: getConfig('system.session.saveUninitialized', false)
+    resave: getConfig(env,'system.session.resave', false),
+    saveUninitialized: getConfig(env,'system.session.saveUninitialized', false)
   };
 
   return sess;

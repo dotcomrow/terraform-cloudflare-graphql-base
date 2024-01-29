@@ -10,7 +10,7 @@ import { loadCsvTranslationFiles } from './loaders/loadTranslationFromCsv';
 export const createBaseConfig = function createBaseConfig(isServer) {
   const extenions = getEnabledExtensions();
   const coreModules = getCoreModules();
-  const theme = getConfig('system.theme', null);
+  const theme = getConfig(env,'system.theme', null);
 
   const loaders = [
     {
