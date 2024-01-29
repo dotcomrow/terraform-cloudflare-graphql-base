@@ -165,10 +165,10 @@ class ProductCollection {
     }
 
     // Attribute filter
-    const copy = this.baseQuery.clone();
-    const filterableAttributes = await copy.select()
-      .limit(0, 1000)
+    // const copy = this.baseQuery.clone();
+    const filterableAttributes = await select(env)
       .from('attribute')
+      .limit(0, 1000)
       .where('type', '=', 'select')
       .and('is_filterable', '=', true)
       .execute(pool);

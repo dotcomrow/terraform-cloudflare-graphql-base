@@ -14,7 +14,6 @@ class Select {
   select(field, alias) {
     // Resolve field name
     let f = "";
-    console.error(field)
     if (isValueASQL(field) || field === "*") {
       // If field is an object has property "isSQL" and it's true
       // or field is a string and it's "*"
@@ -44,6 +43,7 @@ class Select {
       });
     }
     return stm.slice(0, -2);
+    
   }
 
   clone() {
@@ -1037,9 +1037,8 @@ export { value };
 
 function select(env) {
   let select = new SelectQuery(env);
-  let args = [arguments];
+  let args = [...arguments];
   if (args.length === 1) {
-    select.select("*");
     return select;
   }
   if (args[1] === "*") {
