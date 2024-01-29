@@ -28,16 +28,16 @@ import * as Category from '../modules/catalog/graphql/types/Category/Category.re
 import * as Collection from '../modules/catalog/graphql/types/Collection/Collection.resolvers.js'
 import * as FeaturedProduct from '../modules/catalog/graphql/types/FeaturedProduct/FeaturedProduct.resolvers.js'
 import * as ProductAttribute from '../modules/catalog/graphql/types/Product/Attribute/ProductAttribute.resolvers.js'
-// import * as CustomOption from '../modules/catalog/graphql/types/Product/CustomOption/CustomOption.resolvers.js'
-// import * as ProductImage from '../modules/catalog/graphql/types/Product/Image/ProductImage.resolvers.js'
-// import * as Inventory from '../modules/catalog/graphql/types/Product/Inventory/Inventory.resolvers.js'
-// import * as ProductPrice from '../modules/catalog/graphql/types/Product/Price/ProductPrice.resolvers.js'
-// import * as Variant from '../modules/catalog/graphql/types/Product/Variant/Variant.resolvers.js'
+import * as CustomOption from '../modules/catalog/graphql/types/Product/CustomOption/CustomOption.resolvers.js'
+import * as ProductImage from '../modules/catalog/graphql/types/Product/Image/ProductImage.resolvers.js'
+import * as Inventory from '../modules/catalog/graphql/types/Product/Inventory/Inventory.resolvers.js'
+import * as ProductPrice from '../modules/catalog/graphql/types/Product/Price/ProductPrice.resolvers.js'
+import * as Variant from '../modules/catalog/graphql/types/Product/Variant/Variant.resolvers.js'
 import * as Product from '../modules/catalog/graphql/types/Product/Product.resolvers.js'
 // import * as Cart from '../modules/checkout/graphql/types/Cart/Cart.resolvers.js'
 // import * as Checkout from '../modules/checkout/graphql/types/Checkout/Checkout.resolvers.js'
 // import * as DateResolver from '../modules/checkout/graphql/types/Date/Date.resolvers.js'
-// import * as Price from '../modules/checkout/graphql/types/Price/Price.resolvers.js'
+import * as Price from '../modules/checkout/graphql/types/Price/Price.resolvers.js'
 // import * as ShippingMethod from '../modules/checkout/graphql/types/ShippingMethod/ShippingMethod.resolvers.js'
 // import * as ShippingZone from '../modules/checkout/graphql/types/ShippingZone/ShippingZone.resolvers.js'
 // import * as Weight from '../modules/checkout/graphql/types/Weight/Weight.resolvers.js'
@@ -74,16 +74,16 @@ returnResolvers.push(Category.default);
 returnResolvers.push(Collection.default);
 returnResolvers.push(FeaturedProduct.default);
 returnResolvers.push(ProductAttribute.default);
-// returnResolvers.push(CustomOption.default);
-// returnResolvers.push(ProductImage.default);
-// returnResolvers.push(Inventory.default);
-// returnResolvers.push(ProductPrice.default);
-// returnResolvers.push(Variant.default);
+returnResolvers.push(CustomOption.default);
+returnResolvers.push(ProductImage.default);
+returnResolvers.push(Inventory.default);
+returnResolvers.push(ProductPrice.default);
+returnResolvers.push(Variant.default);
 returnResolvers.push(Product.default);
 // returnResolvers.push(Cart.default);
 // returnResolvers.push(Checkout.default);
 // returnResolvers.push(DateResolver.default);
-// returnResolvers.push(Price.default);
+returnResolvers.push(Price.default);
 // returnResolvers.push(ShippingMethod.default);
 // returnResolvers.push(ShippingZone).default;
 // returnResolvers.push(Weight.default);

@@ -1,17 +1,18 @@
 import {select} from '../../../../../../evershop/postgres-query-builder/index.js';
 import uniqid from 'uniqid';
-import { buildUrl } from '../../../../../../evershop/router/buildUrl.js';
+import buildUrl from '../../../../../../evershop/router/buildUrl.js';
 import camelCase from '../../../../../../evershop/util/camelCase.js';
 import getProductsBaseQuery from '../../../../services/getProductsBaseQuery.js';
+import pool from '../../../../../../evershop/db/connection.js';
 
 export default {
   Product: {
-    variantGroup: async (product, _, { pool, user }) => {
+    variantGroup: async (product, _, context) => {
       const { variantGroupId } = product;
       if (!variantGroupId) {
         return null;
       } else {
-        const group = await select()
+        const group = await select(context)
           .from('variant_group')
           .select('uuid')
           .select('attribute_one')
@@ -23,7 +24,7 @@ export default {
           .load(pool);
 
         const variants = [];
-        const query = select();
+        const query = select(context);
         query
           .from('product')
           .select('product.product_id')
@@ -74,7 +75,7 @@ export default {
           filteredVs = vs;
         }
 
-        let attributes = await select()
+        let attributes = await select(context)
           .from('attribute')
           .where(
             'attribute_id',
@@ -90,7 +91,7 @@ export default {
         }));
 
         const promises = attributes.map(async (attribute) => {
-          const options = await select()
+          const options = await select(context)
             .from('attribute_option')
             .where('attribute_id', '=', attribute.attributeId)
             .execute(pool);
