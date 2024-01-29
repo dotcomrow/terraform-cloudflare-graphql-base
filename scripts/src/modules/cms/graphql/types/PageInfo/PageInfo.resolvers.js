@@ -5,7 +5,7 @@ import {select} from '../../../../../evershop/postgres-query-builder/index.js';
 export default {
   Query: {
     pageInfo: (root, args, context) => ({
-      url: get(context, 'currentUrl'),
+      url: get(context, 'request.url'),
       title: get(context, 'pageInfo.title', ''),
       description: get(context, 'pageInfo.description', ''),
       keywords: get(context, 'pageInfo.keywords', '')
@@ -24,7 +24,7 @@ export default {
         .replace(/\./g, '');
 
       // Check if the path is existed in the url_rewrite table
-      const rewriteRule = await select()
+      const rewriteRule = await select(context)
         .from('url_rewrite')
         .where('request_path', '=', `/${path}`)
         .load(context.pool);
@@ -56,7 +56,7 @@ export default {
             continue;
           }
           const urlKey = paths[i];
-          const categoryQuery = select().from('category');
+          const categoryQuery = select(context).from('category');
           categoryQuery
             .leftJoin('category_description')
             .on(

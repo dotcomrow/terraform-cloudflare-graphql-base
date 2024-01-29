@@ -24,4 +24,4 @@ function get(obj, path, defaultValue) {
 }
 
 // eslint-disable-next-line no-multi-assign
-export default exports = { get };
+export default  get ;
