@@ -12,7 +12,11 @@ async function getConfig(env, path, defaultValue) {
   var kv = env.CONFIG;
   await kv.get(path).then((value) => {
       console.error('getConfig', path, value);
-      obj.value = value;
+      if (value === null) {
+        obj.value = defaultValue;
+      } else {
+        obj.value = value;
+      }
   });
   return JSON.parse(obj.value)
 }

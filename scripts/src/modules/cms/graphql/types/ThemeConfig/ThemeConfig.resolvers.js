@@ -2,6 +2,6 @@ import getConfig from '../../../../../evershop/util/getConfig.js';
 
 export default {
   Query: {
-    themeConfig: () => getConfig(env,'themeConfig')
+    themeConfig:async (obj, _, env) => await getConfig(env,'themeConfig')
   }
 };

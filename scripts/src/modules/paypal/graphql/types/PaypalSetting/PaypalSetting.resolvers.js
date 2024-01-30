@@ -12,8 +12,8 @@ export default {
         return 'Paypal';
       }
     },
-    paypalEnvironment: (setting) => {
-      const paypalConfig = getConfig(env,'system.paypal', {});
+    paypalEnvironment: async (setting, _, env) => {
+      const paypalConfig = await getConfig(env,'system.paypal', {});
       if (paypalConfig.environment) {
         return paypalConfig.environment;
       }

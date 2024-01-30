@@ -15,7 +15,7 @@ class ProductCollection {
     const env = context;
     if (!user) {
       this.baseQuery.andWhere('product.status', '=', true);
-      if (getConfig(env,'catalog.showOutOfStockProduct', false) === false) {
+      if (await getConfig(env,'catalog.showOutOfStockProduct', false) === false) {
         this.baseQuery
           .andWhere('product_inventory.manage_stock', '=', false)
           .addNode(

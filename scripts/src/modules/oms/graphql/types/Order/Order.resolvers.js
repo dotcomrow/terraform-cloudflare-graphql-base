@@ -15,8 +15,8 @@ export default {
         return camelCase(order);
       }
     },
-    shipmentStatusList: () => getConfig(env,'oms.order.shipmentStatus', {}),
-    paymentStatusList: () => getConfig(env,'oms.order.paymentStatus', {})
+    shipmentStatusList: async(obj, _, env) => await getConfig(env,'oms.order.shipmentStatus', {}),
+    paymentStatusList: async(obj, _, env) => await getConfig(env,'oms.order.paymentStatus', {})
   },
   Order: {
     items: async ({ orderId }, _, { pool }) => {
@@ -56,8 +56,8 @@ export default {
         .load(pool);
       return shipment ? { ...camelCase(shipment), orderUuid: uuid } : null;
     },
-    shipmentStatus: ({ shipmentStatus }) => {
-      const statusList = getConfig(env,'oms.order.shipmentStatus', {});
+    shipmentStatus: async({ shipmentStatus }, _, env) => {
+      const statusList = await getConfig(env,'oms.order.shipmentStatus', {});
       const status = statusList[shipmentStatus] || {
         name: 'Unknown',
         code: shipmentStatus,
@@ -70,8 +70,8 @@ export default {
         code: shipmentStatus
       };
     },
-    paymentStatus: ({ paymentStatus }) => {
-      const statusList = getConfig(env,'oms.order.paymentStatus', {});
+    paymentStatus: async({ paymentStatus }, _, env) => {
+      const statusList = await getConfig(env,'oms.order.paymentStatus', {});
       const status = statusList[paymentStatus] || {
         name: 'Unknown',
         code: paymentStatus,
