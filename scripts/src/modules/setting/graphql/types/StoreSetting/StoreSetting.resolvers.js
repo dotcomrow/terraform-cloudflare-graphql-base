@@ -20,8 +20,8 @@ export default {
         return 'An Amazing EverShop Store';
       }
     },
-    storeLanguage: () => getConfig(env,'shop.language', 'en'),
-    storeCurrency: () => getConfig(env,'shop.currency', 'USD'),
+    storeLanguage: async (obj, _, env) => await getConfig(env,'shop.language', 'en'),
+    storeCurrency: async (obj, _, env) => await getConfig(env,'shop.currency', 'USD'),
     storeTimeZone: (setting) => {
       const storeTimeZone = setting.find((s) => s.name === 'storeTimeZone');
       if (storeTimeZone) {

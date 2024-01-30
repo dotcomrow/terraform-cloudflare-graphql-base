@@ -12,6 +12,6 @@ export default {
         return ['US'];
       }
     },
-    weightUnit: () => getConfig(env,'shop.weightUnit', 'kg')
+    weightUnit: async (obj, _, env) => await getConfig(env,'shop.weightUnit', 'kg')
   }
 };

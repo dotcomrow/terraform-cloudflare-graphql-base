@@ -2,8 +2,8 @@ import getConfig from '../../../../../evershop/util/getConfig.js';
 
 export default {
   Setting: {
-    stripePaymentStatus: (setting) => {
-      const stripeConfig = getConfig(env,'system.stripe', {});
+    stripePaymentStatus: async (setting, _, env) => {
+      const stripeConfig = await getConfig(env,'system.stripe', {});
       if (stripeConfig.status) {
         return stripeConfig.status;
       }
@@ -26,8 +26,8 @@ export default {
         return 'Credit Card';
       }
     },
-    stripePublishableKey: (setting) => {
-      const stripeConfig = getConfig(env,'system.stripe', {});
+    stripePublishableKey: async (setting, _, env) => {
+      const stripeConfig = await getConfig(env,'system.stripe', {});
       if (stripeConfig.publishableKey) {
         return stripeConfig.publishableKey;
       }
