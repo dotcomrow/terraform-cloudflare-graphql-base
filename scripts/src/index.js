@@ -29,8 +29,6 @@ export default {
       });
     }
 
-    let merged = {...env, ...env.CONFIG};
-
     if (!yoga) {
       yoga = createYoga({
         schema,

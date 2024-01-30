@@ -1,5 +1,3 @@
-import config from '../config.js';
-
 /**
  * Get the configuration value base on path
  *
@@ -12,11 +10,7 @@ import config from '../config.js';
 let configObj = null;
 
 async function getConfig(env, path, defaultValue) {
-  if (!configObj) {
-    configObj = new config(env);
-    console.error('configObj',  JSON.stringify(await env.CONFIG.get('test')));
-  }
-  return  (await configObj.has(path) ? await configObj.get(path) : defaultValue);
+  return env.CONFIG.get(path) ? env.CONFIG.get(path) : defaultValue;
 }
 
 // eslint-disable-next-line no-multi-assign
