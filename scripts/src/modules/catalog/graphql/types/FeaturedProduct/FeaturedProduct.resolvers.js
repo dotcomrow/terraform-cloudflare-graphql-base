@@ -35,7 +35,7 @@ export default {
         .on('cart_item.product_id', '=', 'product.product_id');
       query.where('product.status', '=', 1);
       query.andWhere('product.visibility', '=', 1);
-      if (getConfig(env,'catalog.showOutOfStockProduct', false) === false) {
+      if (await getConfig(env,'catalog.showOutOfStockProduct', false) === false) {
         query
           .andWhere('product_inventory.manage_stock', '=', false)
           .addNode(
