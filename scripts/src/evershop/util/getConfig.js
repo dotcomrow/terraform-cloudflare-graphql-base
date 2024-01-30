@@ -11,12 +11,14 @@ import config from '../config.js';
 
 let configObj = null;
 
-function getConfig(env, path, defaultValue) {
+async function getConfig(env, path, defaultValue) {
   if (!configObj) {
     configObj = new config(env);
-    console.error('configObj', configObj);
+    console.error('env', env);
+    console.error('CONFIG', env.CONFIG);
+    console.error('configObj', await env.CONFIG.list());
   }
-  return configObj.has(path) ? configObj.get(path) : defaultValue;
+  return  (await configObj.has(path) ? await configObj.get(path) : defaultValue);
 }
 
 // eslint-disable-next-line no-multi-assign

@@ -3,12 +3,12 @@ class config {
         this.props = env.CONFIG ? env.CONFIG : {};
     }
 
-    has(prop) {
-        return this.props[prop] !== undefined;
+    async has(prop) {
+        return await this.props.list()[prop] !== undefined;
     }
 
-    get(prop) {
-        return this.props[prop];
+    async get(prop) {
+        return await this.props.get(prop);
     }
 }
 
