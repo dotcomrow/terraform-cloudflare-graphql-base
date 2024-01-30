@@ -10,10 +10,8 @@ export default {
         }));
     },
     paymentStatusList: async (obj, _, env) => {
-      console.error(await getConfig(env,'test', "fail"));
-      console.error(await getConfig(env,'test.test', "fail2"));
-      console.error(await getConfig(env,'oms.order.paymentStatus', "fail"));
       const statusList = await getConfig(env,'oms.order.paymentStatus', {});
+      console.error(Object.keys(statusList));
       return Object.keys(statusList).map((key) => ({
           ...statusList[key],
           code: key
