@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import {select} from '../../../../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../../../../evershop/db/connection.js';
 
 export default {
   Product: {
