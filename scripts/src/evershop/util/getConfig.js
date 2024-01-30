@@ -10,7 +10,7 @@
 let configObj = null;
 
 async function getConfig(env, path, defaultValue) {
-  return env.CONFIG.get(path) ? env.CONFIG.get(path) : defaultValue;
+  return await env.CONFIG.get(path) ? await env.CONFIG.get(path) : defaultValue;
 }
 
 // eslint-disable-next-line no-multi-assign
