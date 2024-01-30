@@ -10,11 +10,11 @@ export default {
     price: async (product, _, { user }, env) => {
       const price = parseFloat(product.price);
       const taxConfigDisplay = await getConfig(env,
-        'pricing.tax.display_catalog_price_including_tax',
+        'pricing',
         false
       );
       const taxClassId = product.taxClass;
-      if (!taxClassId || !taxConfigDisplay || user) {
+      if (!taxClassId || !taxConfigDisplay.tax.display_catalog_price_including_tax || user) {
         return {
           regular: price,
           special: price // TODO: implement special price

@@ -52,12 +52,12 @@ import * as CustomerGroup from '../modules/customer/graphql/types/CustomerGroup/
 import * as Order from '../modules/oms/graphql/types/Order/Order.resolvers.js'
 import * as Status from '../modules/oms/graphql/types/Status/Status.resolvers.js'
 import * as PaypalSetting from '../modules/paypal/graphql/types/PaypalSetting/PaypalSetting.resolvers.js'
-// import * as Coupon from '../modules/promotion/graphql/types/Coupon/Coupon.resolvers.js'
+import * as Coupon from '../modules/promotion/graphql/types/Coupon/Coupon.resolvers.js'
 import * as Setting from '../modules/setting/graphql/types/Setting/Setting.resolvers.js'
 import * as ShippingSetting from '../modules/setting/graphql/types/ShippingSetting/ShippingSetting.resolvers.js'
 import * as StoreSetting from '../modules/setting/graphql/types/StoreSetting/StoreSetting.resolvers.js'
 import * as StripeSetting from '../modules/stripe/graphql/types/StripeSetting/StripeSetting.resolvers.js'
-// import * as ProductPriceTax from '../modules/tax/graphql/types/Product/Price/ProductPrice.resolvers.js'
+import * as ProductPriceTax from '../modules/tax/graphql/types/Product/Price/ProductPrice.resolvers.js'
 import * as TaxSetting from '../modules/tax/graphql/types/TaxSetting/TaxSetting.resolvers.js'
 
 
@@ -99,12 +99,12 @@ returnResolvers.push(CustomerGroup.default);
 returnResolvers.push(Order.default);
 returnResolvers.push(Status.default);
 returnResolvers.push(PaypalSetting.default);
-// returnResolvers.push(Coupon.default);
+returnResolvers.push(Coupon.default);
 returnResolvers.push(Setting.default);
 returnResolvers.push(ShippingSetting.default);
 returnResolvers.push(StoreSetting.default);
 returnResolvers.push(StripeSetting.default);
-// returnResolvers.push(ProductPriceTax.default);
+returnResolvers.push(ProductPriceTax.default);
 returnResolvers.push(TaxSetting.default);
 
 
