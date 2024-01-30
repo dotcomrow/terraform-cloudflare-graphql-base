@@ -10,7 +10,7 @@ export default {
         }));
     },
     paymentStatusList: async (obj, _, env) => {
-      const statusList = await getConfig(env,'oms.order.paymentStatus', {});
+      const statusList = JSON.parse(await getConfig(env,'oms.order.paymentStatus', {}));
       console.error(Object.keys(statusList));
       return Object.keys(statusList).map((key) => ({
           ...statusList[key],
