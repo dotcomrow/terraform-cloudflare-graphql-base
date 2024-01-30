@@ -7,7 +7,7 @@ import { calculateTaxAmount } from '../../../../services/calculateTaxAmount.js';
 
 export default {
   Product: {
-    price: async (product, _, { user }, env) => {
+    price: async (product, _, env) => {
       const price = parseFloat(product.price);
       const taxConfigDisplay = await getConfig(env,
         'pricing',
