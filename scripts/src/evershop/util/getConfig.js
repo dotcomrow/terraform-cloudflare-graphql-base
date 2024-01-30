@@ -6,11 +6,15 @@
  *
  * @return  {any}                   The configuration value
  */
-
-let configObj = null;
+var obj = {};
 
 async function getConfig(env, path, defaultValue) {
-  return await env.CONFIG.get(path) ? await env.CONFIG.get(path) : defaultValue;
+  var kv = env.CONFIG;
+  await kv.get(path).then((value) => {
+      console.error('getConfig', path, value);
+      obj.value = value;
+  });
+  return JSON.parse(obj.value)
 }
 
 // eslint-disable-next-line no-multi-assign
