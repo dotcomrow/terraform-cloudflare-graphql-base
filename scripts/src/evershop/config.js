@@ -4,7 +4,9 @@ class config {
     }
 
     async has(prop) {
-        return (await this.props.list())[prop] !== undefined;
+        return (await this.props.list()).keys.find((entry) => {
+            return entry.name === prop;
+        }) !== undefined;
     }
 
     async get(prop) {
