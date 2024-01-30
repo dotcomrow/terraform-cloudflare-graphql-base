@@ -21,6 +21,7 @@ export default {
         };
       } else {
         const taxRates = await getTaxRates(
+          env,
           taxClassId,
           await getSetting('storeCountry', null),
           await getSetting('storeProvince', null),

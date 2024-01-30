@@ -1,4 +1,4 @@
-export const getTaxPercent = function getTaxPercent(rates) {
+const getTaxPercent = function getTaxPercent(rates) {
   let taxPercent = 0;
 
   rates.forEach((rate) => {
@@ -12,3 +12,5 @@ export const getTaxPercent = function getTaxPercent(rates) {
 
   return taxPercent * 100;
 };
+
+export { getTaxPercent };

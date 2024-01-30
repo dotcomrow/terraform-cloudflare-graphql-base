@@ -1,9 +1,8 @@
 import getConfig from '../../../evershop/util/getConfig.js';
 
 // eslint-disable-next-line no-multi-assign
-export default exports = {};
 
-export const toPrice = function toPrice(value, forDisplay = false) {
+const toPrice = function toPrice(value, forDisplay = false) {
   let price = parseFloat(value || 0);
   if (Number.isNaN(price)) {
     throw new Error('Price is not a number');
@@ -36,3 +35,4 @@ export const toPrice = function toPrice(value, forDisplay = false) {
     }).format(price);
   }
 };
+export { toPrice };

@@ -3,7 +3,8 @@ import pool from '../../../evershop/db/connection.js';
 
 import {select} from '../../../evershop/postgres-query-builder/index.js';
 
-export const getTaxRates = async function getTaxRates(
+const getTaxRates = async function getTaxRates(
+  env,
   taxClassId,
   country,
   province,
@@ -12,7 +13,7 @@ export const getTaxRates = async function getTaxRates(
   if (!country) {
     return [];
   }
-  const taxRatesQuery = select().from('tax_rate');
+  const taxRatesQuery = select(env).from('tax_rate');
   taxRatesQuery.where('tax_class_id', '=', taxClassId);
   taxRatesQuery.orderBy('priority', 'ASC');
   let taxRates = await taxRatesQuery.execute(pool);
@@ -65,3 +66,5 @@ export const getTaxRates = async function getTaxRates(
     return taxRates;
   }
 };
+
+export { getTaxRates };

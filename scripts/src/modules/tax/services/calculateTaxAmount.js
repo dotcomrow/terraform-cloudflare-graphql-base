@@ -1,13 +1,16 @@
 import getConfig from '../../../evershop/util/getConfig.js';
 
-export const calculateTaxAmount = function calculateTaxAmount(
+const calculateTaxAmount = async function calculateTaxAmount(
   taxPercentage,
   price,
   quantity
 ) {
-  const rounding = getConfig(env,'pricing.tax.rounding', 'round');
-  const roundingLevel = getConfig(env,'pricing.tax.round_level', 'unit');
-  const precision = getConfig(env,'pricing.tax.precision', '2');
+  const roundingres = await getConfig(env,'pricing', 'round');
+  constrounding = roundingres.tax.rounding
+  const roundingLevelres = getConfig(env,'pricing', 'unit');
+  const roundingLevel = roundingLevelres.tax.round_level;
+  const precisionres = getConfig(env,'pricing', '2');
+  const precision = precisionres.tax.precision;
   const precisionFix = parseInt(`1${'0'.repeat(precision)}`, 10);
 
   // Calculate the total price before tax
@@ -52,3 +55,5 @@ export const calculateTaxAmount = function calculateTaxAmount(
     return taxAmount;
   }
 };
+
+export { calculateTaxAmount };

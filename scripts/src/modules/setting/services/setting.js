@@ -1,9 +1,10 @@
 import {select} from '../../../evershop/postgres-query-builder/index.js';
 import pool from '../../../evershop/db/connection.js';
+import { get } from 'lodash';
 
 let setting;
 
-export const getSetting = async (env, name, defaultValue) => {
+const getSetting = async (env, name, defaultValue) => {
   if (!setting) {
     setting = await select(env).limit(0, 1000).from('setting').execute(pool);
   }
@@ -15,6 +16,9 @@ export const getSetting = async (env, name, defaultValue) => {
   }
 };
 
-export const refreshSetting = async (env) => {
+const refreshSetting = async (env) => {
   setting = await select(env).limit(0, 1000).from('setting').execute(pool);
 };
+
+export {getSetting};
+export {refreshSetting};
