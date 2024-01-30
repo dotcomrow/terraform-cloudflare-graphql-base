@@ -61,7 +61,7 @@ export default {
         max: result.max || 0
       };
     },
-    url: async (category, _, ) => {
+    url: async (category, _, env) => {
       // Get the url rewrite for this category
       const urlRewrite = await select(env)
         .from('url_rewrite')

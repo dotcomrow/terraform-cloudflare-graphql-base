@@ -7,7 +7,7 @@ export default {
   Query: {
     attribute: async (_, { id },env) => {
       const attribute = await select(env)
-        .limit(0, 1)
+        .limit(0, 1000)
         .from('attribute')
         .where('attribute_id', '=', id)
         .load(pool);
@@ -21,7 +21,7 @@ export default {
   Attribute: {
     options: async (attribute, _, env) => {
       const results = await select(env)
-        .limit(0, 100)
+        .limit(0, 1000)
         .from('attribute_option')
         .where('attribute_id', '=', attribute.attributeId)
         .execute(pool);
