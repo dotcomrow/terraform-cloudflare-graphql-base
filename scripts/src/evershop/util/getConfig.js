@@ -10,6 +10,7 @@ var obj = {};
 
 async function getConfig(env, path, defaultValue) {
   var kv = env.CONFIG;
+  console.error('getConfig', path);
   await kv.get(path).then((value) => {
       console.error('getConfig', path, value);
       if (value === null) {

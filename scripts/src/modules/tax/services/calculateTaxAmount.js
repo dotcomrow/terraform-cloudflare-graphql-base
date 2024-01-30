@@ -6,7 +6,7 @@ const calculateTaxAmount = async function calculateTaxAmount(
   quantity
 ) {
   const roundingres = await getConfig(env,'pricing', 'round');
-  constrounding = roundingres.tax.rounding
+  const rounding = roundingres.tax.rounding
   const roundingLevelres = getConfig(env,'pricing', 'unit');
   const roundingLevel = roundingLevelres.tax.round_level;
   const precisionres = getConfig(env,'pricing', '2');

@@ -13,6 +13,7 @@ export default {
         'pricing',
         false
       );
+      console.error('taxConfigDisplay', taxConfigDisplay)
       const taxClassId = product.taxClass;
       if (!taxClassId || !taxConfigDisplay.tax.display_catalog_price_including_tax || user) {
         return {
