@@ -50,7 +50,7 @@ import * as CODSetting from '../modules/cod/graphql/types/CODSetting/CODSetting.
 import * as CustomerSetting from '../modules/customer/graphql/types/Customer/CustomerSetting.resolvers.js'
 // import * as CustomerGroup from '../modules/customer/graphql/types/CustomerGroup/CustomerGroup.resolvers.js'
 // import * as Order from '../modules/oms/graphql/types/Order/Order.resolvers.js'
-// import * as Status from '../modules/oms/graphql/types/Status/Status.resolvers.js'
+import * as Status from '../modules/oms/graphql/types/Status/Status.resolvers.js'
 import * as PaypalSetting from '../modules/paypal/graphql/types/PaypalSetting/PaypalSetting.resolvers.js'
 // import * as Coupon from '../modules/promotion/graphql/types/Coupon/Coupon.resolvers.js'
 import * as Setting from '../modules/setting/graphql/types/Setting/Setting.resolvers.js'
@@ -97,8 +97,7 @@ returnResolvers.push(CODSetting.default);
 returnResolvers.push(CustomerSetting.default);
 // returnResolvers.push(CustomerGroup.default);
 // returnResolvers.push(Order.default);
-// returnResolvers.push(PaymentTransaction.default);
-// returnResolvers.push(Status.default);
+returnResolvers.push(Status.default);
 returnResolvers.push(PaypalSetting.default);
 // returnResolvers.push(Coupon.default);
 returnResolvers.push(Setting.default);

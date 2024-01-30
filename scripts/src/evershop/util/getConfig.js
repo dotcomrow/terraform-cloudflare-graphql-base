@@ -16,7 +16,7 @@ function getConfig(env, path, defaultValue) {
     configObj = new config(env);
     console.error('configObj', configObj);
   }
-  return config.has(path) ? config.get(path) : defaultValue;
+  return configObj.has(path) ? configObj.get(path) : defaultValue;
 }
 
 // eslint-disable-next-line no-multi-assign

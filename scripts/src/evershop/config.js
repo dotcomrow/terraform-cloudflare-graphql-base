@@ -1,6 +1,6 @@
 class config {
     constructor(env) {
-        this.props = env.CONFIG;
+        this.props = env.CONFIG ? env.CONFIG : {};
     }
 
     has(prop) {
