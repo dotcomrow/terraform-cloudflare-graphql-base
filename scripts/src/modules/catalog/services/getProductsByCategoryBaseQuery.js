@@ -4,7 +4,8 @@ import getProductsBaseQuery from './getProductsBaseQuery.js';
 
 export const getProductsByCategoryBaseQuery = async (
   categoryId,
-  fromSubCategories = false
+  fromSubCategories = false,
+  env
 ) => {
   const query = getProductsBaseQuery();
 
@@ -13,15 +14,15 @@ export const getProductsByCategoryBaseQuery = async (
   } else {
     // Get all the sub categories recursively
     const subCategoriesQuery = await execute(
-      pool,
+      env,
       `WITH RECURSIVE sub_categories AS (
         SELECT * FROM category WHERE category_id = ${categoryId}
-        UNION
+        UNION ALL
         SELECT c.* FROM category c
         INNER JOIN sub_categories sc ON c.parent_id = sc.category_id
       ) SELECT * FROM sub_categories`
     );
-    const subCategories = subCategoriesQuery.rows;
+    const subCategories = subCategoriesQuery;
     const categoryIds = subCategories.map((category) => category.category_id);
     query.where('product.category_id', 'IN', categoryIds);
   }

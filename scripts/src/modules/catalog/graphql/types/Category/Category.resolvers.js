@@ -23,21 +23,24 @@ export default {
       const result = await query.load();
       return result ? camelCase(result) : null;
     },
-    categories: async (_, { filters = [] }, { user }) => {
-      const query = getCategoriesBaseQuery();
+    categories: async (_, { filters = [] }, context) => {
+      const query = getCategoriesBaseQuery(context);
       const root = new CategoryCollection(query);
-      await root.init({}, { filters }, { user });
+      const user = context.user;
+      await root.init({}, { filters }, { user,context });
       return root;
     }
   },
   Category: {
-    products: async (category, { filters = [] }, { user }) => {
+    products: async (category, { filters = [] }, context) => {
       const query = await getProductsByCategoryBaseQuery(
         category.categoryId,
-        !user
+        !user,
+        context
       );
       const root = new ProductCollection(query);
-      await root.init(category, { filters }, { user });
+      const user = context.user
+      await root.init(category, { filters }, { user,context });
       return root;
     },
     availableAttributes: async (category) => {

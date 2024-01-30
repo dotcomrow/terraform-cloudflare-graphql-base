@@ -161,8 +161,8 @@ export default {
     }
   },
   Variant: {
-    product: async ({ productId }, _, { pool }) => {
-      const query = getProductsBaseQuery();
+    product: async ({ productId }, _, env) => {
+      const query = getProductsBaseQuery(env);
       query.where('product_id', '=', productId);
       const result = await query.load(pool);
       if (!result) {

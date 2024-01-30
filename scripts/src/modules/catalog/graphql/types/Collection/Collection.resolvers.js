@@ -13,18 +13,20 @@ export default {
       const result = await query.load();
       return result ? camelCase(result) : null;
     },
-    collections: async (_, { filters = [] }, env) => {
-      const query = getCollectionsBaseQuery(env);
+    collections: async (_, { filters = [] }, context) => {
+      const query = getCollectionsBaseQuery(context);
       const root = new CollectionCollection(query);
-      await root.init({}, { filters });
+      const user = context.user;
+      await root.init({}, { filters }, {user,context });
       return root;
     }
   },
   Collection: {
-    products: async (collection, { filters = [] }, env) => {
-      const query = getProductsByCollectionBaseQuery(collection.collectionId, env);
+    products: async (collection, { filters = [] }, context) => {
+      const query = getProductsByCollectionBaseQuery(collection.collectionId, context);
       const root = new ProductCollection(query);
-      await root.init(collection, { filters }, { user });
+      const user = context.user;
+      await root.init(collection, { filters }, { user,context });
       return root;
     }
   },

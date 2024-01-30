@@ -8,7 +8,7 @@ class CategoryCollection {
 
   async init(args, { filters = [] }, { user }) {
     if (!user) {
-      this.baseQuery.andWhere('category.status', '=', 1);
+      this.baseQuery.andWhere('category.status', '=', true);
     }
     const currentFilters = [];
 

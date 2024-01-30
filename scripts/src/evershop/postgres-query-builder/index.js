@@ -43,7 +43,6 @@ class Select {
       });
     }
     return stm.slice(0, -2);
-    
   }
 
   clone() {
@@ -320,9 +319,7 @@ class Join {
 
     let stm = "";
     this._joins.forEach((join) => {
-      stm += `${join.type} ${join.table} AS ${
-        join.alias
-      } ${join.on.render()} `;
+      stm += `${join.type} ${join.table} AS ${join.alias} ${join.on.render()} `;
       Object.assign(this._query._binding, join.on.getBinding());
     });
     return stm;
@@ -480,7 +477,7 @@ class OrderBy {
 
 class Query {
   constructor(env) {
-    this.env=env;
+    this.env = env;
     this._where = new Where(this);
     this._where._link = "AND";
     this._binding = [];
@@ -547,14 +544,20 @@ class Query {
       i += 1;
       if (this._binding.hasOwnProperty(key)) {
         sql = sql.replace(`:${key}`, `?`);
-        if (this._binding[key] === 't' || this._binding[key] === 'f') {
-            this._binding[key] = (this._binding[key] === 't') ? true : false;
+        if (this._binding[key] === "t" || this._binding[key] === "f") {
+          this._binding[key] = this._binding[key] === "t" ? true : false;
         }
         binding.push(this._binding[key]);
         bindingSubmit.push({
           parameterType: {
-            type: (typeof this._binding[key] === 'boolean') ? "BOOL" : isNaN(this._binding[key]) ? 
-               "STRING" : (this._binding[key].length == 0) ? "STRING" : "NUMERIC",
+            type:
+              typeof this._binding[key] === "boolean"
+                ? "BOOL"
+                : isNaN(this._binding[key])
+                ? "STRING"
+                : this._binding[key].length == 0
+                ? "STRING"
+                : "NUMERIC",
           },
           parameterValue: {
             value: this._binding[key],
@@ -562,6 +565,7 @@ class Query {
         });
       }
     }
+    console.error(sql)
     const auth = new GoogleAuth({
       scopes: "https://www.googleapis.com/auth/cloud-platform",
       credentials: this.getGoogleCredentials(this.env),
@@ -580,7 +584,9 @@ class Query {
     });
     console.log(requestBody);
     const response = await fetch(
-      "https://bigquery.googleapis.com/bigquery/v2/projects/" + this.env.GOOGLE_PROJECT_ID + "/queries",
+      "https://bigquery.googleapis.com/bigquery/v2/projects/" +
+        this.env.GOOGLE_PROJECT_ID +
+        "/queries",
       {
         body: requestBody,
         headers: {
@@ -591,16 +597,16 @@ class Query {
     );
 
     var obj = await response.json();
-    console.error(obj)
+    console.error(obj);
     if (!obj.rows) {
       obj.rows = [];
     }
-    var retList=[];
+    var retList = [];
     obj.rows.forEach((row) => {
       var retObj = {};
       row.f.forEach((field, index) => {
-        if (field.v === 'true' || field.v === 'false') {
-          field.v = (field.v === 'true') ? true : false;
+        if (field.v === "true" || field.v === "false") {
+          field.v = field.v === "true" ? true : false;
         }
         retObj[obj.schema.fields[index].name] = field.v;
       });
@@ -1107,8 +1113,63 @@ async function rollback(connection) {
 
 function release(connection) {}
 
-async function execute(connection, query) {
-  return await connection.query(query);
+async function execute(env, query) {
+  const base64Data = env.STORAGE_ADMIN_CREDENTIALS;
+  // Convert the base64 string back to a Buffer
+  const bufferData = Buffer.from(base64Data, "base64");
+
+  // Convert the Buffer back to a JSON string
+  const jsonData = bufferData.toString("utf-8");
+
+  // Parse the JSON string to get the JavaScript object
+  const jsonObject = JSON.parse(jsonData);
+
+  const auth = new GoogleAuth({
+    scopes: "https://www.googleapis.com/auth/cloud-platform",
+    credentials: {
+      private_key: jsonObject.private_key,
+      client_email: jsonObject.client_email,
+    },
+  });
+  const token = await auth.getAccessToken();
+  const requestBody = JSON.stringify({
+    query: query,
+    useLegacySql: false,
+    defaultDataset: {
+        datasetId: env.GOOGLE_DATASET,
+        projectId: env.GOOGLE_PROJECT_ID,
+      },
+  });
+  console.log(requestBody);
+  const response = await fetch(
+    "https://bigquery.googleapis.com/bigquery/v2/projects/" +
+      env.GOOGLE_PROJECT_ID +
+      "/queries",
+    {
+      body: requestBody,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      method: "POST",
+    }
+  );
+  var obj = await response.json();
+  console.error(obj);
+  if (!obj.rows) {
+    obj.rows = [];
+  }
+  var retList = [];
+  obj.rows.forEach((row) => {
+    var retObj = {};
+    row.f.forEach((field, index) => {
+      if (field.v === "true" || field.v === "false") {
+        field.v = field.v === "true" ? true : false;
+      }
+      retObj[obj.schema.fields[index].name] = field.v;
+    });
+    retList.push(retObj);
+  });
+  return retList;
 }
 
 function sql(value) {

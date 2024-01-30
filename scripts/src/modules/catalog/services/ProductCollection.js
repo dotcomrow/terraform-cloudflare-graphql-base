@@ -234,12 +234,13 @@ class ProductCollection {
     if (!user) {
       // Visibility. For variant group
       const copy = this.baseQuery.clone();
+      copy.env = env;
       // Get all group that have at lease 1 item visibile
       const visibleGroups = (
         await select(env, 'variant_group_id')
           .limit(0, 1000)
           .from('variant_group')
-          .where('visibility', '=', 't')
+          .where('visibility', '=', true)
           .execute(pool)
       ).map((v) => v.variant_group_id);
 
@@ -251,7 +252,7 @@ class ProductCollection {
           .andWhere('product.variant_group_id', 'IN', visibleGroups);
         copy.groupBy('product.variant_group_id');
         copy.orderBy('product.variant_group_id', 'ASC');
-        copy.having('logical_or(product.visibility)', '=', 'f');
+        copy.having('logical_or(product.visibility)', '=', false);
         const invisibleIds = (await copy.execute(pool)).map(
           (v) => v.product_id
         );
@@ -271,6 +272,7 @@ class ProductCollection {
 
     // Clone the main query for getting total right before doing the paging
     const totalQuery = this.baseQuery.clone();
+    totalQuery.env = env;
     totalQuery.select('COUNT(product.product_id)', 'total');
     totalQuery.removeOrderBy();
     // Paging
