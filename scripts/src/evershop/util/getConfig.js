@@ -14,7 +14,7 @@ let configObj = null;
 async function getConfig(env, path, defaultValue) {
   if (!configObj) {
     configObj = new config(env);
-    console.error('configObj',  JSON.stringify(await env.CONFIG.get('oms.order.paymentStatus')));
+    console.error('configObj',  JSON.stringify(await env.CONFIG.get('test')));
   }
   return  (await configObj.has(path) ? await configObj.get(path) : defaultValue);
 }
