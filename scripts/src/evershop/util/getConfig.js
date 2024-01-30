@@ -18,7 +18,11 @@ async function getConfig(env, path, defaultValue) {
         obj.value = value;
       }
   });
-  return JSON.parse(obj.value)
+  try {
+    return JSON.parse(obj.value)
+  } catch (e) {
+    return obj.value
+  }
 }
 
 // eslint-disable-next-line no-multi-assign
