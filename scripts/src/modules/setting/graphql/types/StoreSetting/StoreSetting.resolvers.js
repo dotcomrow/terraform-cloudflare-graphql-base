@@ -4,6 +4,7 @@ export default {
   Setting: {
     storeName: (setting) => {
       const storeName = setting.find((s) => s.name === 'storeName');
+      console.error(setting)
       if (storeName) {
         return storeName.value;
       } else {
@@ -20,8 +21,14 @@ export default {
         return 'An Amazing EverShop Store';
       }
     },
-    storeLanguage: async (obj, _, env) => await getConfig(env,'shop.language', 'en'),
-    storeCurrency: async (obj, _, env) => await getConfig(env,'shop.currency', 'USD'),
+    storeLanguage: async (obj, _, env) => {
+      const config = await getConfig(env,'shop', 'en')
+      return config.language
+    },
+    storeCurrency: async (obj, _, env) => {
+      const config = await getConfig(env,'shop', 'USD')
+      return config.currency
+    },
     storeTimeZone: (setting) => {
       const storeTimeZone = setting.find((s) => s.name === 'storeTimeZone');
       if (storeTimeZone) {

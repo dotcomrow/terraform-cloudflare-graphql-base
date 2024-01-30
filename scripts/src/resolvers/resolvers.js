@@ -46,10 +46,10 @@ import * as Menu from '../modules/cms/graphql/types/Menu/Menu.resolvers.js'
 import * as PageInfo from '../modules/cms/graphql/types/PageInfo/PageInfo.resolvers.js'
 import * as ThemeConfig from '../modules/cms/graphql/types/ThemeConfig/ThemeConfig.resolvers.js'
 import * as CODSetting from '../modules/cod/graphql/types/CODSetting/CODSetting.resolvers.js'
-// import * as Customer from '../modules/customer/graphql/types/Customer/Customer.resolvers.js'
+import * as Customer from '../modules/customer/graphql/types/Customer/Customer.resolvers.js'
 import * as CustomerSetting from '../modules/customer/graphql/types/Customer/CustomerSetting.resolvers.js'
-// import * as CustomerGroup from '../modules/customer/graphql/types/CustomerGroup/CustomerGroup.resolvers.js'
-// import * as Order from '../modules/oms/graphql/types/Order/Order.resolvers.js'
+import * as CustomerGroup from '../modules/customer/graphql/types/CustomerGroup/CustomerGroup.resolvers.js'
+import * as Order from '../modules/oms/graphql/types/Order/Order.resolvers.js'
 import * as Status from '../modules/oms/graphql/types/Status/Status.resolvers.js'
 import * as PaypalSetting from '../modules/paypal/graphql/types/PaypalSetting/PaypalSetting.resolvers.js'
 // import * as Coupon from '../modules/promotion/graphql/types/Coupon/Coupon.resolvers.js'
@@ -93,10 +93,10 @@ returnResolvers.push(Menu.default);
 returnResolvers.push(PageInfo.default);
 returnResolvers.push(ThemeConfig.default);
 returnResolvers.push(CODSetting.default);
-// returnResolvers.push(Customer.default);
+returnResolvers.push(Customer.default);
 returnResolvers.push(CustomerSetting.default);
-// returnResolvers.push(CustomerGroup.default);
-// returnResolvers.push(Order.default);
+returnResolvers.push(CustomerGroup.default);
+returnResolvers.push(Order.default);
 returnResolvers.push(Status.default);
 returnResolvers.push(PaypalSetting.default);
 // returnResolvers.push(Coupon.default);

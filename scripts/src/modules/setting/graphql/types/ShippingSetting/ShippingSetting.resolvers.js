@@ -12,6 +12,9 @@ export default {
         return ['US'];
       }
     },
-    weightUnit: async (obj, _, env) => await getConfig(env,'shop.weightUnit', 'kg')
+    weightUnit: async (obj, _, env) => {
+      const shop = await getConfig(env,'shop', 'kg')
+      return shop.weightUnit
+    }
   }
 };
