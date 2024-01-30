@@ -580,7 +580,7 @@ class Query {
     });
     console.log(requestBody);
     const response = await fetch(
-      "https://bigquery.googleapis.com/bigquery/v2/projects/ecommerce-20231128-2/queries",
+      "https://bigquery.googleapis.com/bigquery/v2/projects/" + this.env.GOOGLE_PROJECT_ID + "/queries",
       {
         body: requestBody,
         headers: {

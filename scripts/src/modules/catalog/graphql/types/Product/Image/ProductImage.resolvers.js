@@ -17,8 +17,8 @@ export default {
           }
         : null;
     },
-    gallery: async (product, _, { pool }) => {
-      const gallery = await select()
+    gallery: async (product, _, env) => {
+      const gallery = await select(env)
         .from('product_image')
         .where('product_image_product_id', '=', product.productId)
         .and('is_main', '=', false)

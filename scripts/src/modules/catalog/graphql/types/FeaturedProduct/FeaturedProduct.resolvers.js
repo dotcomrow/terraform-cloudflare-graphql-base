@@ -13,7 +13,7 @@ export default {
         .select('product_description.product_description_id')
         .select('product_description.name')
         .select('product_description.url_key')
-        .select('product.image')
+        .select('product_image.origin_image')
         .select('SUM(cart_item.qty)', 'soldQty')
         .from('product');
       query
@@ -33,9 +33,16 @@ export default {
       query
         .leftJoin('cart_item')
         .on('cart_item.product_id', '=', 'product.product_id');
-      query.where('product.status', '=', 1);
-      query.andWhere('product.visibility', '=', 1);
-      if (await getConfig(env,'catalog.showOutOfStockProduct', false) === false) {
+
+      query
+        .leftJoin('product_image')
+        .on('product_image.product_image_product_id', '=', 'product.product_id')
+        .and('product_image.is_main', '=', true);
+
+      query.where('product.status', '=', true);
+      query.andWhere('product.visibility', '=', true);
+      const showOOS = await getConfig(env,'catalog', false);
+      if (showOOS.showOutOfStockProduct === false) {
         query
           .andWhere('product_inventory.manage_stock', '=', false)
           .addNode(
@@ -46,7 +53,12 @@ export default {
       }
       query.groupBy(
         'product.product_id',
-        'product_description.product_description_id'
+        'product_description.product_description_id',
+        'product.sku',
+        'product.price',
+        'product_description.name',
+        'product_description.url_key',
+        'product_image.origin_image'
       );
       query.orderBy('SUM(cart_item.qty)', 'desc');
       query.limit(0, parseInt(limit, 10));
