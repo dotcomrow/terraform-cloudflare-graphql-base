@@ -1,0 +1,31 @@
+import {execute} from '../../../evershop/postgres-query-builder/index.js';
+import pool from '../../../evershop/db/connection.js';
+import getProductsBaseQuery from './getProductsBaseQuery.js';
+
+export const getProductsByCategoryBaseQuery = async (
+  categoryId,
+  fromSubCategories = false,
+  env
+) => {
+  const query = getProductsBaseQuery();
+
+  if (!fromSubCategories) {
+    query.where('product.category_id', '=', categoryId);
+  } else {
+    // Get all the sub categories recursively
+    const subCategoriesQuery = await execute(
+      env,
+      `WITH RECURSIVE sub_categories AS (
+        SELECT * FROM category WHERE category_id = ${categoryId}
+        UNION ALL
+        SELECT c.* FROM category c
+        INNER JOIN sub_categories sc ON c.parent_id = sc.category_id
+      ) SELECT * FROM sub_categories`
+    );
+    const subCategories = subCategoriesQuery;
+    const categoryIds = subCategories.map((category) => category.category_id);
+    query.where('product.category_id', 'IN', categoryIds);
+  }
+
+  return query;
+};
